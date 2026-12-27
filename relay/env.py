@@ -33,6 +33,7 @@ class Observation(NamedTuple):
     reading: int = -1
     dial: int = 0
     gear: int = 0
+    tickets: int = 2
 
 
 class Step(NamedTuple):
@@ -71,7 +72,7 @@ def move(dial, action, gear):
 
 
 def actions(obs):
-    return range(3 if obs.phase == INSPECT else 2)
+    return range(3 if obs.phase == INSPECT and obs.tickets else (1 if obs.phase == INSPECT else 2))
 
 
 class Trial:
@@ -86,12 +87,13 @@ class Trial:
                     or s == d or shift not in range(4) or price not in FEES or gear not in (-1, 1)):
                 raise ValueError('invalid order')
         self._world = world
+        self._tickets = 2
         self.obs = self._start(0)
 
     def _start(self, i):
         w = self._world
         s, d, shift, price, _ = w.orders[i]
-        return Observation(len(w.clocks) - 1, len(w.orders), i, s, d, shift, price)
+        return Observation(len(w.clocks) - 1, len(w.orders), i, s, d, shift, price, tickets=self._tickets)
 
     def step(self, action: int) -> Step:
         o = self.obs
@@ -103,7 +105,8 @@ class Trial:
         if o.phase == INSPECT:
             station = (None, o.src, o.dst)[action]
             read = -1 if station is None else self._world.clocks[station]
-            self.obs = o._replace(phase=FIRST, reading=read)
+            self._tickets -= int(bool(action))
+            self.obs = o._replace(phase=FIRST, reading=read, tickets=self._tickets)
             return Step(self.obs, -o.fee if action else 0, False, False)
         if o.phase == FIRST:
             self.obs = o._replace(phase=SECOND, dial=move(0, action, 1), gear=order.gear)

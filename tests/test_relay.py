@@ -14,7 +14,7 @@ class Mechanics(unittest.TestCase):
             order = Order(0, 1, 0, 4, gear)
             env = Trial(World((0, c), (order, order)))
             for e in range(2):
-                self.assertEqual(env.obs, Observation(1, 2, e, 0, 1, 0, 4))
+                self.assertEqual(env.obs, Observation(1, 2, e, 0, 1, 0, 4, tickets=2-e*bool(inspect)))
                 obs, r, end, done = env.step(inspect)
                 self.assertEqual((obs.reading, r, end, done), ((-1, 0, c)[inspect], -4 if inspect else 0, False, False))
                 obs, r, end, done = env.step(first)

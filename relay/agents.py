@@ -5,7 +5,7 @@ from itertools import product
 from .env import FIRST, INSPECT, SECOND, actions, goal, move
 
 PUBLIC = ('random', 'coupon', 'simple', 'blind', 'reset', 'myopic', 'active',
-          'script', 'never', 'timed', 'fixed', 'replay')
+          'script', 'never', 'timed', 'fixed', 'replay', 'rush', 'cheap', 'never_reset')
 PRIVILEGED = ('oracle', 'greedy')
 
 
@@ -97,7 +97,13 @@ class Player:
 
     def inspect(self, o):
         name = self.name
-        if name in PRIVILEGED + ('coupon', 'never', 'replay'):
+        if name in PRIVILEGED + ('coupon', 'never', 'replay', 'never_reset'):
+            return 0
+        if name in ('rush', 'cheap'):
+            for i, station in enumerate((o.src, o.dst), 1):
+                if station not in self.known and (name == 'rush' or o.fee == 1):
+                    self.known[station] = None
+                    return i
             return 0
         if name == 'simple':
             for i, station in enumerate((o.src, o.dst), 1):
@@ -134,9 +140,9 @@ class Player:
             return self.choose(actions(o))
         if o.phase == INSPECT:
             if name not in PRIVILEGED + ('coupon', 'simple', 'replay'):
-                if self.belief is None or name in ('blind', 'reset'):
+                if self.belief is None or name in ('blind', 'reset', 'never_reset'):
                     self.belief = Belief(o.n)
-            self.scan = self.inspect(o)
+            self.scan = self.inspect(o) if o.tickets else 0
             return self.scan
         if name == 'replay':
             return self.sequence[o.phase - 1] if self.sequence else self.choose(actions(o))

@@ -15,3 +15,7 @@ Keep Alchemy's persistent hidden relations, changing situations, irreversible ex
 ## D002 · 2026-12-27 · Challenge cheap coverage
 
 Unlimited inspections let an acquire-once script come close to active play. Keep this pilot, then test a two-reading allowance to create competition between orders. Also change the burst of orders only via n when varying difficulty. Do not select particular worlds. Reconsider the budget if the first two available inspections dominate.
+
+## D003 · 2026-12-27 · Vary delivery stakes
+
+P1 gave weak separation. Add public values 4, 8, 16 with probabilities 1/2, 1/4, 1/4, preserving mean delivery value 8. Use a separate stream so old orders stay paired. This varies the value of expertise within a trial without further latent variables. The danger is shifting the shortcut from coverage to a public price rule. Test that directly. Keep the exact repeated-order case at 8.
