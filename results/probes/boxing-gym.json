@@ -1,0 +1,12 @@
+{
+  "worlds": 256,
+  "resets": 1024,
+  "experiments": 12288,
+  "experiment_s": 0.20192598197809275,
+  "loop_s": 0.5121339400002398,
+  "imports_s": 1.478630367999358,
+  "peak_kib": 188740,
+  "python": "3.12.14",
+  "study": true,
+  "upstream": "b43e38cb03d09c13efa9cf4d9bae740d51157bfd"
+}

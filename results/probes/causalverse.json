@@ -1,0 +1,24 @@
+{
+  "policy_s": {
+    "passive": 1.0679718839983252,
+    "first_cycle": 6.019718620999811,
+    "random": 1.3328775390027658,
+    "round_robin": 1.3795800059979229,
+    "undirected_degree": 1.618878335003501,
+    "uncertainty": 1.46971043200665,
+    "eig": 61.6847849939968
+  },
+  "master_seed": 301,
+  "split": "val",
+  "episode": 0,
+  "worlds": 96,
+  "episodes": 672,
+  "batches_per_episode": 11,
+  "raw_5000_batches_s": 0.15601503899961244,
+  "loop_s": 74.80897604100028,
+  "imports_s": 0.26944582000032824,
+  "peak_kib": 59828,
+  "python": "3.12.14",
+  "study": true,
+  "upstream": "1363d900927ccf1144c46d1cc8ba7ff38b083214"
+}

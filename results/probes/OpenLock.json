@@ -1,0 +1,13 @@
+{
+  "seed": 19,
+  "resets": 147,
+  "steps": 441,
+  "step_s": 0.2065292090019284,
+  "reset_s": 0.046109712998259056,
+  "loop_s": 0.32850525800040487,
+  "imports_s": 0.38316363000012643,
+  "peak_kib": 67148,
+  "python": "3.11.18",
+  "study": true,
+  "upstream": "9fcc831aab91c877cb9563c7c6dfc3801b96deeb"
+}
