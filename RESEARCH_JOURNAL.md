@@ -30,3 +30,11 @@ From bcf0503 added variable stakes and public price/value attacks. Same 500 deve
 ## V1 · 2026-12-27 22:27:48–22:28:54 UTC · results/v1
 
 Clean revision 36ed190, plan reports/plan.md, CPython 3.12.14, one worker. python -m unittest, python -m relay.study --validation --out scratch/v1, python -m relay.analyze scratch/v1, python -m relay.timing --out scratch/v1/timing.json. Process wall times in wall.json (perf_counter around each invocation). 10,240 paired tapes on 4,352 labeled worlds, no exclusions. Study plus analysis took 60.15 s. Both n=6 splits passed the practical memory, composition, timing, script and order checks. Active vs reset +19.16/+19.55 and timed vs fixed +2.99/+3.01. Exact expensive repeat reversal is rare. Although active changed its decision as predicted, forcing the expensive read vs skipping on a 12-order tape lost 1.43/1.55 on average. No candidate revisions from these data. Next use independent tapes to separate information from ticket depletion. No algorithm search.
+
+## T1 · 2026-12-27 22:30–22:31 UTC · results/ticket
+
+Clean d04967b. Follow-up specified in reports/followup.md after V1, independent tapes, no reference or benchmark change. python -m relay.ticket. 4,352 labeled worlds, 16 repetitions per rule at four and four at six. One CPU worker, 27.19 s. At six the depot reading's equal-quota benefit was 3.02/3.17 but losing a ticket cost 4.61/4.75. In contrast the cheap non-depot reading lost exactly one initially and eventually gained 0.61/0.41 net. Intervals and limitations in reports/benchmark.md. No further settings selected.
+
+## R1 · 2026-12-27 22:31–22:33 UTC · reproduction
+
+Fresh local clone of d04967b, empty venv without pip. Ran 18 unit tests, smoke with analysis, full V1 with analysis and T1. Both compressed result tables and V1 summary matched byte-for-byte, 90.73 s including clone and setup. No untracked checkout changes. SVG rendering check used Inkscape after ImageMagick lacked its delegate and CairoSVG and the GI Rsvg binding were unavailable. Figure generation needs only Python. Ready for review. No external files required.

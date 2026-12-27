@@ -1,5 +1,9 @@
 # Current handoff
 
-- Window 2026-12-27 22:15:26 to 2026-12-28 00:15:26 UTC. About 105 minutes left. Branch `codex/benchmark-v1`, previously verified 36ed190.
-- CPython 3.12.14, standard library. Run `python3 -m unittest`, `python3 -m relay.study` and `python3 -m relay.analyze scratch/smoke`. 17 tests pass. V1 complete, both splits and sizes inspected. See README and RESEARCH_JOURNAL.md.
-- No pending runs or uncommitted deliverables. Next isolate lost tickets in the horizon diagnostic, reproduce from a clean export and report.
+**Ready for review.** [Report and evidence](reports/benchmark.md) · [commands and public protocol](README.md) · [journal](RESEARCH_JOURNAL.md).
+
+- Research branch `codex/benchmark-v1` from 6bc6b86. Previously verified d04967b5eeb53d957b16e6c4ceb196ef34aeb5b2. Verify this checkout with `python3 tools/verify_checkpoint.py`. No changes to main.
+- Run window 2026-12-27 22:15:26 to 2026-12-28 00:15:26 UTC. Finished early around 22:34 UTC with about 101 minutes unused. No pending runs or unsaved deliverables.
+- CPython 3.12.14, Linux, standard library. Run `python3 -m unittest`, `python3 -m relay.study` and `python3 -m relay.analyze scratch/smoke`. All 18 tests passed. R1 reproduced both studies from a clean clone.
+- P0–P2 used development instances. V1 and T1 are complete and exposed at both sizes and both parities. Preserve them as historical validation. Treat them as development evidence for any revision they inform. No final sample or algorithm search.
+- Next review the six-station regime, especially the small margin over acquisition scripts, parity split and costly depot failure. The researcher decides whether to freeze a revision before independently generating a private test sample.

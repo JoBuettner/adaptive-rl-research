@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="360" viewBox="0 0 950 360">
+<title>Six-station Relay. Retained memory improves returns. Cheap and costly inspections have opposite net effects.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="24" y="32" text-anchor="start" font-size="18" font-weight="bold" fill="#17324a">Does memory help?</text>
+<text x="24" y="56" text-anchor="start" font-size="13" font-weight="normal" fill="#17324a">Held-out combinations · mean net points per order</text>
+<path d="M52 287 L405 287" stroke="#dae3ea" stroke-width="1"/>
+<text x="40" y="292" text-anchor="end" font-size="13" font-weight="normal" fill="#17324a">0</text>
+<path d="M52 237 L405 237" stroke="#dae3ea" stroke-width="1"/>
+<text x="40" y="242" text-anchor="end" font-size="13" font-weight="normal" fill="#17324a">2</text>
+<path d="M52 187 L405 187" stroke="#dae3ea" stroke-width="1"/>
+<text x="40" y="192" text-anchor="end" font-size="13" font-weight="normal" fill="#17324a">4</text>
+<path d="M52 137 L405 137" stroke="#dae3ea" stroke-width="1"/>
+<text x="40" y="142" text-anchor="end" font-size="13" font-weight="normal" fill="#17324a">6</text>
+<path d="M52 87 L405 87" stroke="#dae3ea" stroke-width="1"/>
+<text x="40" y="92" text-anchor="end" font-size="13" font-weight="normal" fill="#17324a">8</text>
+<text x="52" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">1</text>
+<text x="84" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">2</text>
+<text x="116" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">3</text>
+<text x="148" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">4</text>
+<text x="180" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">5</text>
+<text x="212" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">6</text>
+<text x="244" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">7</text>
+<text x="276" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">8</text>
+<text x="308" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">9</text>
+<text x="340" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">10</text>
+<text x="372" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">11</text>
+<text x="404" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">12</text>
+<text x="228" y="338" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">Order</text>
+<circle cx="52" cy="201.1975" r="3.5" fill="#006d77"/>
+<path d="M52 201.1975 L84 190.39249999999998" stroke="#006d77" stroke-width="3"/>
+<circle cx="84" cy="190.39249999999998" r="3.5" fill="#006d77"/>
+<path d="M84 190.39249999999998 L116 187.5975" stroke="#006d77" stroke-width="3"/>
+<circle cx="116" cy="187.5975" r="3.5" fill="#006d77"/>
+<path d="M116 187.5975 L148 188.8625" stroke="#006d77" stroke-width="3"/>
+<circle cx="148" cy="188.8625" r="3.5" fill="#006d77"/>
+<path d="M148 188.8625 L180 177.88750000000002" stroke="#006d77" stroke-width="3"/>
+<circle cx="180" cy="177.88750000000002" r="3.5" fill="#006d77"/>
+<path d="M180 177.88750000000002 L212 172.505" stroke="#006d77" stroke-width="3"/>
+<circle cx="212" cy="172.505" r="3.5" fill="#006d77"/>
+<path d="M212 172.505 L244 162.805" stroke="#006d77" stroke-width="3"/>
+<circle cx="244" cy="162.805" r="3.5" fill="#006d77"/>
+<path d="M244 162.805 L276 159.9675" stroke="#006d77" stroke-width="3"/>
+<circle cx="276" cy="159.9675" r="3.5" fill="#006d77"/>
+<path d="M276 159.9675 L308 152.2525" stroke="#006d77" stroke-width="3"/>
+<circle cx="308" cy="152.2525" r="3.5" fill="#006d77"/>
+<path d="M308 152.2525 L340 147.78" stroke="#006d77" stroke-width="3"/>
+<circle cx="340" cy="147.78" r="3.5" fill="#006d77"/>
+<path d="M340 147.78 L372 141.705" stroke="#006d77" stroke-width="3"/>
+<circle cx="372" cy="141.705" r="3.5" fill="#006d77"/>
+<path d="M372 141.705 L404 136.70000000000002" stroke="#006d77" stroke-width="3"/>
+<circle cx="404" cy="136.70000000000002" r="3.5" fill="#006d77"/>
+<text x="414" y="140.70000000000002" text-anchor="start" font-size="13" font-weight="bold" fill="#006d77">active</text>
+<circle cx="52" cy="201.1975" r="3.5" fill="#a23b20"/>
+<path d="M52 201.1975 L84 202.64249999999998" stroke="#a23b20" stroke-width="3"/>
+<circle cx="84" cy="202.64249999999998" r="3.5" fill="#a23b20"/>
+<path d="M84 202.64249999999998 L116 204.4925" stroke="#a23b20" stroke-width="3"/>
+<circle cx="116" cy="204.4925" r="3.5" fill="#a23b20"/>
+<path d="M116 204.4925 L148 211.45" stroke="#a23b20" stroke-width="3"/>
+<circle cx="148" cy="211.45" r="3.5" fill="#a23b20"/>
+<path d="M148 211.45 L180 209.6375" stroke="#a23b20" stroke-width="3"/>
+<circle cx="180" cy="209.6375" r="3.5" fill="#a23b20"/>
+<path d="M180 209.6375 L212 210.005" stroke="#a23b20" stroke-width="3"/>
+<circle cx="212" cy="210.005" r="3.5" fill="#a23b20"/>
+<path d="M212 210.005 L244 209.20999999999998" stroke="#a23b20" stroke-width="3"/>
+<circle cx="244" cy="209.20999999999998" r="3.5" fill="#a23b20"/>
+<path d="M244 209.20999999999998 L276 211.10250000000002" stroke="#a23b20" stroke-width="3"/>
+<circle cx="276" cy="211.10250000000002" r="3.5" fill="#a23b20"/>
+<path d="M276 211.10250000000002 L308 209.76" stroke="#a23b20" stroke-width="3"/>
+<circle cx="308" cy="209.76" r="3.5" fill="#a23b20"/>
+<path d="M308 209.76 L340 213.4775" stroke="#a23b20" stroke-width="3"/>
+<circle cx="340" cy="213.4775" r="3.5" fill="#a23b20"/>
+<path d="M340 213.4775 L372 213.55" stroke="#a23b20" stroke-width="3"/>
+<circle cx="372" cy="213.55" r="3.5" fill="#a23b20"/>
+<path d="M372 213.55 L404 211.83499999999998" stroke="#a23b20" stroke-width="3"/>
+<circle cx="404" cy="211.83499999999998" r="3.5" fill="#a23b20"/>
+<text x="414" y="215.83499999999998" text-anchor="start" font-size="13" font-weight="bold" fill="#a23b20">reset</text>
+<path d="M480 25 L480 335" stroke="#dae3ea" stroke-width="1"/>
+<text x="508" y="32" text-anchor="start" font-size="18" font-weight="bold" fill="#17324a">Is the first reading worth its ticket?</text>
+<text x="508" y="56" text-anchor="start" font-size="13" font-weight="normal" fill="#17324a">Read minus skip · net points over 12 orders</text>
+<path d="M635 90 L635 287" stroke="#dae3ea" stroke-width="1"/>
+<text x="635" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">-2</text>
+<path d="M726 90 L726 287" stroke="#dae3ea" stroke-width="1"/>
+<text x="726" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">-1</text>
+<path d="M817 90 L817 287" stroke="#17324a" stroke-width="1"/>
+<text x="817" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">0</text>
+<path d="M908 90 L908 287" stroke="#dae3ea" stroke-width="1"/>
+<text x="908" y="310" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">1</text>
+<text x="508" y="96" text-anchor="start" font-size="14" font-weight="bold" fill="#006d77">Fee 1 · two unknown stations</text>
+<text x="508" y="133" text-anchor="start" font-size="13" font-weight="normal" fill="#17324a">Familiar</text>
+<path d="M852.846629 129 L892.259639 129" stroke="#006d77" stroke-width="3"/>
+<path d="M852.846629 124 L852.846629 134" stroke="#006d77" stroke-width="2"/>
+<path d="M892.259639 124 L892.259639 134" stroke="#006d77" stroke-width="2"/>
+<circle cx="872.553134" cy="129" r="5" fill="#006d77"/>
+<text x="508" y="166" text-anchor="start" font-size="13" font-weight="normal" fill="#17324a">Held out</text>
+<path d="M833.455166 162 L875.85971 162" stroke="#006d77" stroke-width="3"/>
+<path d="M833.455166 157 L833.455166 167" stroke="#006d77" stroke-width="2"/>
+<path d="M875.85971 157 L875.85971 167" stroke="#006d77" stroke-width="2"/>
+<circle cx="854.657438" cy="162" r="5" fill="#006d77"/>
+<text x="508" y="209" text-anchor="start" font-size="14" font-weight="bold" fill="#a23b20">Fee 5 · depot to station 1</text>
+<text x="508" y="246" text-anchor="start" font-size="13" font-weight="normal" fill="#17324a">Familiar</text>
+<path d="M644.833824 242 L700.147901 242" stroke="#a23b20" stroke-width="3"/>
+<path d="M644.833824 237 L644.833824 247" stroke="#a23b20" stroke-width="2"/>
+<path d="M700.147901 237 L700.147901 247" stroke="#a23b20" stroke-width="2"/>
+<circle cx="672.490817" cy="242" r="5" fill="#a23b20"/>
+<text x="508" y="279" text-anchor="start" font-size="13" font-weight="normal" fill="#17324a">Held out</text>
+<path d="M645.127117 275 L701.587521 275" stroke="#a23b20" stroke-width="3"/>
+<path d="M645.127117 270 L645.127117 280" stroke="#a23b20" stroke-width="2"/>
+<path d="M701.587521 270 L701.587521 280" stroke="#a23b20" stroke-width="2"/>
+<circle cx="673.357319" cy="275" r="5" fill="#a23b20"/>
+<text x="754" y="338" text-anchor="middle" font-size="13" font-weight="normal" fill="#17324a">Paired means with 95% world intervals</text>
+</g></svg>

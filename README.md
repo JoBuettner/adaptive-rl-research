@@ -61,3 +61,15 @@ All other rewards are zero. `Trial.step` returns the next observation, reward an
 - [Study runner](relay/study.py) writes compressed per-instance CSV and metadata. One row per (n, split, j, rep). Keep clocks and action strings as strings, including leading zeroes. Unadorned agent names are total returns. `fit0…2` are individual frozen fits. `*_count` counts inspections. `*_curve` encodes space-separated net points by order. `scans` and `moves` are active action digits, in chronological order. Matched controls have separate scan strings. `link` and `control` contain fractional prediction credit. `*_loss` and `*_hits` are Brier score and prefix successes. `readH/skipH` are forced returns, `buyH` the active decision. Other indicators are defined in collect. Use `instance((0, *map(int, row['clocks'])), key)` with the [registered key](reports/plan.md) to reconstruct a tape.
 - [Analysis](relay/analyze.py) audits support, tape overlap and raw row counts. [Timing](relay/timing.py) uses Linux resource counters. All external literature is background only. No upstream source, artwork or model files are required.
 - The public interface is a scientific convention, not a security sandbox. For a future blind test keep evaluator seeds and tapes private, isolate submitted code, freeze a reviewed revision and generate new data independently.
+
+## Ticket intervention and figure
+
+[Follow-up plan](reports/followup.md) and [implementation](relay/ticket.py). Each row in ticket.csv.gz is a paired initial decision for one rule/tape and case. The three returns are forced read, skip and skip with a reserved ticket (burn). Immediate is the read-minus-skip first-order difference.
+
+```sh
+python3 -m relay.ticket --out scratch/ticket
+cmp scratch/ticket/ticket.csv.gz results/ticket/ticket.csv.gz
+python3 tools/plot.py
+```
+
+The plotting script regenerates the SVG from the tracked summary files with standard-library Python. See [the report](reports/benchmark.md) for all comparisons and limitations.

@@ -1,0 +1,421 @@
+{
+  "revision": "d04967b5eeb53d957b16e6c4ceb196ef34aeb5b2",
+  "dirty": false,
+  "trial_starts": 122880,
+  "episodes": 1474560,
+  "transitions": 4423680,
+  "workers": 1,
+  "batch": 1,
+  "seconds": 27.189686564999874,
+  "peak_kib": 18304,
+  "results": {
+    "4-even-depot": {
+      "read": {
+        "mean": 66.620605,
+        "low": 65.342487,
+        "high": 67.898724,
+        "reflection_halfwidth": 1.479814,
+        "census_halfwidth": 0.786438
+      },
+      "skip": {
+        "mean": 67.70752,
+        "low": 65.991943,
+        "high": 69.423096,
+        "reflection_halfwidth": 1.91447,
+        "census_halfwidth": 0.766969
+      },
+      "burn": {
+        "mean": 62.536621,
+        "low": 60.799287,
+        "high": 64.273955,
+        "reflection_halfwidth": 2.038871,
+        "census_halfwidth": 0.785085
+      },
+      "immediate": {
+        "mean": -0.558594,
+        "low": -1.037326,
+        "high": -0.079862,
+        "reflection_halfwidth": 0.44381,
+        "census_halfwidth": 0.107133
+      },
+      "read-skip": {
+        "mean": -1.086914,
+        "low": -2.129532,
+        "high": -0.044296,
+        "reflection_halfwidth": 0.947213,
+        "census_halfwidth": 0.411687
+      },
+      "read-burn": {
+        "mean": 4.083984,
+        "low": 3.10243,
+        "high": 5.065539,
+        "reflection_halfwidth": 1.002735,
+        "census_halfwidth": 0.355634
+      },
+      "skip-burn": {
+        "mean": 5.170898,
+        "low": 4.740765,
+        "high": 5.601032,
+        "reflection_halfwidth": 0.437767,
+        "census_halfwidth": 0.399477
+      }
+    },
+    "4-even-pair": {
+      "read": {
+        "mean": 69.76123,
+        "low": 68.389732,
+        "high": 71.132729,
+        "reflection_halfwidth": 1.61759,
+        "census_halfwidth": 0.794615
+      },
+      "skip": {
+        "mean": 67.774902,
+        "low": 66.402484,
+        "high": 69.147321,
+        "reflection_halfwidth": 1.618371,
+        "census_halfwidth": 0.79716
+      },
+      "burn": {
+        "mean": 62.697754,
+        "low": 61.261891,
+        "high": 64.133616,
+        "reflection_halfwidth": 1.738593,
+        "census_halfwidth": 0.821862
+      },
+      "immediate": {
+        "mean": -1.0,
+        "low": -1.0,
+        "high": -1.0,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "read-skip": {
+        "mean": 1.986328,
+        "low": 1.583946,
+        "high": 2.38871,
+        "reflection_halfwidth": 0.404643,
+        "census_halfwidth": 0.390145
+      },
+      "read-burn": {
+        "mean": 7.063477,
+        "low": 6.571992,
+        "high": 7.554961,
+        "reflection_halfwidth": 0.510421,
+        "census_halfwidth": 0.441509
+      },
+      "skip-burn": {
+        "mean": 5.077148,
+        "low": 4.668358,
+        "high": 5.485939,
+        "reflection_halfwidth": 0.440695,
+        "census_halfwidth": 0.411321
+      }
+    },
+    "4-odd-depot": {
+      "read": {
+        "mean": 66.398438,
+        "low": 65.266301,
+        "high": 67.530574,
+        "reflection_halfwidth": 1.377046,
+        "census_halfwidth": 0.772349
+      },
+      "skip": {
+        "mean": 67.648926,
+        "low": 66.094879,
+        "high": 69.202972,
+        "reflection_halfwidth": 1.750062,
+        "census_halfwidth": 0.764834
+      },
+      "burn": {
+        "mean": 62.247559,
+        "low": 60.581139,
+        "high": 63.913978,
+        "reflection_halfwidth": 1.929667,
+        "census_halfwidth": 0.769552
+      },
+      "immediate": {
+        "mean": -0.546875,
+        "low": -1.026448,
+        "high": -0.067302,
+        "reflection_halfwidth": 0.478051,
+        "census_halfwidth": 0.106859
+      },
+      "read-skip": {
+        "mean": -1.250488,
+        "low": -2.244397,
+        "high": -0.25658,
+        "reflection_halfwidth": 0.988699,
+        "census_halfwidth": 0.416704
+      },
+      "read-burn": {
+        "mean": 4.150879,
+        "low": 3.132237,
+        "high": 5.169521,
+        "reflection_halfwidth": 1.031335,
+        "census_halfwidth": 0.369583
+      },
+      "skip-burn": {
+        "mean": 5.401367,
+        "low": 4.955246,
+        "high": 5.847488,
+        "reflection_halfwidth": 0.51047,
+        "census_halfwidth": 0.402077
+      }
+    },
+    "4-odd-pair": {
+      "read": {
+        "mean": 69.645508,
+        "low": 68.49575,
+        "high": 70.795265,
+        "reflection_halfwidth": 1.398566,
+        "census_halfwidth": 0.828011
+      },
+      "skip": {
+        "mean": 68.038086,
+        "low": 66.885568,
+        "high": 69.190604,
+        "reflection_halfwidth": 1.389347,
+        "census_halfwidth": 0.814098
+      },
+      "burn": {
+        "mean": 62.775391,
+        "low": 61.508578,
+        "high": 64.042203,
+        "reflection_halfwidth": 1.574825,
+        "census_halfwidth": 0.823838
+      },
+      "immediate": {
+        "mean": -1.0,
+        "low": -1.0,
+        "high": -1.0,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "read-skip": {
+        "mean": 1.607422,
+        "low": 1.214901,
+        "high": 1.999942,
+        "reflection_halfwidth": 0.370126,
+        "census_halfwidth": 0.394656
+      },
+      "read-burn": {
+        "mean": 6.870117,
+        "low": 6.431144,
+        "high": 7.30909,
+        "reflection_halfwidth": 0.43539,
+        "census_halfwidth": 0.436792
+      },
+      "skip-burn": {
+        "mean": 5.262695,
+        "low": 4.86551,
+        "high": 5.659881,
+        "reflection_halfwidth": 0.424347,
+        "census_halfwidth": 0.404157
+      }
+    },
+    "6-even-depot": {
+      "read": {
+        "mean": 54.337036,
+        "low": 53.890567,
+        "high": 54.783505,
+        "reflection_halfwidth": 0.485929,
+        "census_halfwidth": 0.381835
+      },
+      "skip": {
+        "mean": 55.925049,
+        "low": 55.411061,
+        "high": 56.439036,
+        "reflection_halfwidth": 0.562635,
+        "census_halfwidth": 0.37665
+      },
+      "burn": {
+        "mean": 51.317505,
+        "low": 50.805254,
+        "high": 51.829756,
+        "reflection_halfwidth": 0.564646,
+        "census_halfwidth": 0.377187
+      },
+      "immediate": {
+        "mean": -0.50293,
+        "low": -0.631082,
+        "high": -0.374778,
+        "reflection_halfwidth": 0.124444,
+        "census_halfwidth": 0.052963
+      },
+      "read-skip": {
+        "mean": -1.588013,
+        "low": -1.891936,
+        "high": -1.284089,
+        "reflection_halfwidth": 0.294086,
+        "census_halfwidth": 0.208119
+      },
+      "read-burn": {
+        "mean": 3.019531,
+        "low": 2.756911,
+        "high": 3.282152,
+        "reflection_halfwidth": 0.25839,
+        "census_halfwidth": 0.164041
+      },
+      "skip-burn": {
+        "mean": 4.607544,
+        "low": 4.414197,
+        "high": 4.800891,
+        "reflection_halfwidth": 0.196275,
+        "census_halfwidth": 0.189063
+      }
+    },
+    "6-even-pair": {
+      "read": {
+        "mean": 56.4198,
+        "low": 55.952675,
+        "high": 56.886925,
+        "reflection_halfwidth": 0.51221,
+        "census_halfwidth": 0.402196
+      },
+      "skip": {
+        "mean": 55.809326,
+        "low": 55.342653,
+        "high": 56.275999,
+        "reflection_halfwidth": 0.511454,
+        "census_halfwidth": 0.399607
+      },
+      "burn": {
+        "mean": 51.076538,
+        "low": 50.606509,
+        "high": 51.546567,
+        "reflection_halfwidth": 0.517236,
+        "census_halfwidth": 0.398024
+      },
+      "immediate": {
+        "mean": -1.0,
+        "low": -1.0,
+        "high": -1.0,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "read-skip": {
+        "mean": 0.610474,
+        "low": 0.393919,
+        "high": 0.827029,
+        "reflection_halfwidth": 0.217699,
+        "census_halfwidth": 0.219831
+      },
+      "read-burn": {
+        "mean": 5.343262,
+        "low": 5.130647,
+        "high": 5.555877,
+        "reflection_halfwidth": 0.216022,
+        "census_halfwidth": 0.209598
+      },
+      "skip-burn": {
+        "mean": 4.732788,
+        "low": 4.536082,
+        "high": 4.929494,
+        "reflection_halfwidth": 0.195607,
+        "census_halfwidth": 0.196001
+      }
+    },
+    "6-odd-depot": {
+      "read": {
+        "mean": 54.935303,
+        "low": 54.497888,
+        "high": 55.372717,
+        "reflection_halfwidth": 0.473755,
+        "census_halfwidth": 0.392173
+      },
+      "skip": {
+        "mean": 56.513794,
+        "low": 56.012268,
+        "high": 57.01532,
+        "reflection_halfwidth": 0.549503,
+        "census_halfwidth": 0.388921
+      },
+      "burn": {
+        "mean": 51.762329,
+        "low": 51.259729,
+        "high": 52.26493,
+        "reflection_halfwidth": 0.563378,
+        "census_halfwidth": 0.386942
+      },
+      "immediate": {
+        "mean": -0.486328,
+        "low": -0.614672,
+        "high": -0.357985,
+        "reflection_halfwidth": 0.127269,
+        "census_halfwidth": 0.05279
+      },
+      "read-skip": {
+        "mean": -1.578491,
+        "low": -1.888713,
+        "high": -1.268269,
+        "reflection_halfwidth": 0.297515,
+        "census_halfwidth": 0.218234
+      },
+      "read-burn": {
+        "mean": 3.172974,
+        "low": 2.903784,
+        "high": 3.442164,
+        "reflection_halfwidth": 0.277355,
+        "census_halfwidth": 0.170415
+      },
+      "skip-burn": {
+        "mean": 4.751465,
+        "low": 4.554163,
+        "high": 4.948766,
+        "reflection_halfwidth": 0.195635,
+        "census_halfwidth": 0.194398
+      }
+    },
+    "6-odd-pair": {
+      "read": {
+        "mean": 56.874512,
+        "low": 56.41917,
+        "high": 57.329854,
+        "reflection_halfwidth": 0.505205,
+        "census_halfwidth": 0.415488
+      },
+      "skip": {
+        "mean": 56.460693,
+        "low": 56.004519,
+        "high": 56.916868,
+        "reflection_halfwidth": 0.500936,
+        "census_halfwidth": 0.409774
+      },
+      "burn": {
+        "mean": 51.522461,
+        "low": 51.057402,
+        "high": 51.98752,
+        "reflection_halfwidth": 0.518738,
+        "census_halfwidth": 0.407535
+      },
+      "immediate": {
+        "mean": -1.0,
+        "low": -1.0,
+        "high": -1.0,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "read-skip": {
+        "mean": 0.413818,
+        "low": 0.180826,
+        "high": 0.64681,
+        "reflection_halfwidth": 0.235635,
+        "census_halfwidth": 0.223114
+      },
+      "read-burn": {
+        "mean": 5.352051,
+        "low": 5.130523,
+        "high": 5.573578,
+        "reflection_halfwidth": 0.222023,
+        "census_halfwidth": 0.215424
+      },
+      "skip-burn": {
+        "mean": 4.938232,
+        "low": 4.734705,
+        "high": 5.14176,
+        "reflection_halfwidth": 0.206883,
+        "census_halfwidth": 0.198647
+      }
+    }
+  }
+}
