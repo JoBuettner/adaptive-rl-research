@@ -57,7 +57,10 @@ def main():
     parser.add_argument('--out', type=Path, default=Path('scratch/alchemy-timing.json'))
     args = parser.parse_args()
     args.out.parent.mkdir(exist_ok=True, parents=True)
-    data = dict(revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+    rev = None
+    if Path('.git').exists():
+        rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    data = dict(revision=rev,
                 workers=1, python=platform.python_version(), imports=IMPORT,
                 affinity=len(os.sched_getaffinity(0)))
     for key in ('cpu.max', 'memory.max'):

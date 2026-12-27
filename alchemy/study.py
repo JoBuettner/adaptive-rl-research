@@ -135,7 +135,9 @@ def main():
             for j, level in enumerate(LEVELS) for i in range(count)]
     def git(*args):
         return subprocess.check_output(['git', *args], text=True).strip()
-    meta = dict(revision=git('rev-parse', 'HEAD'), dirty=bool(git('status', '--porcelain')),
+    checkout = Path('.git').exists()
+    meta = dict(revision=git('rev-parse', 'HEAD') if checkout else None,
+                dirty=bool(git('status', '--porcelain')) if checkout else None,
                 upstream=git('-C', 'scratch/symbolic/source', 'rev-parse', 'HEAD'),
                 python=platform.python_version(), workers=2, batch=1, levels=LEVELS,
                 resets=len(jobs)*len(NAMES), trials=len(jobs)*len(NAMES)*10,
