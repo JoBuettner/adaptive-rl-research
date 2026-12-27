@@ -7,3 +7,7 @@
 - CPython 3.12.14, Linux, standard library. Run `python3 -m unittest`, `python3 -m relay.study` and `python3 -m relay.analyze scratch/smoke`. All 18 tests passed. R1 reproduced both studies from a clean clone.
 - P0–P2 used development instances. V1 and T1 are complete and exposed at both sizes and both parities. Preserve them as historical validation. Treat them as development evidence for any revision they inform. No final sample or algorithm search.
 - Next review the six-station regime, especially the small margin over acquisition scripts, parity split and costly depot failure. The researcher decides whether to freeze a revision before independently generating a private test sample.
+
+## Symbolic Alchemy follow-up
+
+Started 2026-12-27 23:13 UTC, using 00:15 UTC as a conservative local stop. Local follow-up from d4870c3. Check unmodified upstream, CPU cost including resets and whether simple public memory explains the scores. No new remote write requested. Keep Relay results unchanged.

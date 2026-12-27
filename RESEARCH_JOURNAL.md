@@ -38,3 +38,7 @@ Clean d04967b. Follow-up specified in reports/followup.md after V1, independent 
 ## R1 · 2026-12-27 22:31–22:33 UTC · reproduction
 
 Fresh local clone of d04967b, empty venv without pip. Ran 18 unit tests, smoke with analysis, full V1 with analysis and T1. Both compressed result tables and V1 summary matched byte-for-byte, 90.73 s including clone and setup. No untracked checkout changes. SVG rendering check used Inkscape after ImageMagick lacked its delegate and CairoSVG and the GI Rsvg binding were unavailable. Figure generation needs only Python. Ready for review. No external files required.
+
+## A0 · 2026-12-27 23:13 UTC · installation
+
+Official google-deepmind/dm_alchemy revision 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0. Use the source and build its protobufs directly because legacy setup.py imports imp. Initial environment lacked dm-tree, then dm-env-rpc generated messages required a newer protobuf. Pinned compatible dependencies. CPython 3.12 with NumPy 1.26 ran the ordinary simulator but gave ten upstream test errors (np.stack on generators in observer code). Moved to isolated CPython 3.11 and NumPy 1.23.5 without modifying upstream. Initial timings suggest graph sampling dominates the cost of random bottleneck resets. Check reference comparisons and measured throughput before choosing a primary task.
