@@ -1,0 +1,2550 @@
+{
+  "4-even": {
+    "worlds": 128,
+    "tapes": 1024,
+    "scores": {
+      "random": {
+        "mean": 23.549805,
+        "low": 22.658914,
+        "high": 24.440696,
+        "reflection_halfwidth": 0.911104,
+        "census_halfwidth": 0.925762
+      },
+      "coupon": {
+        "mean": 36.066406,
+        "low": 34.256299,
+        "high": 37.876513,
+        "reflection_halfwidth": 2.273896,
+        "census_halfwidth": 0.888968
+      },
+      "simple": {
+        "mean": 58.606445,
+        "low": 56.836136,
+        "high": 60.376755,
+        "reflection_halfwidth": 2.109955,
+        "census_halfwidth": 1.313492
+      },
+      "blind": {
+        "mean": 42.570312,
+        "low": 40.931828,
+        "high": 44.208797,
+        "reflection_halfwidth": 2.00594,
+        "census_halfwidth": 0.881346
+      },
+      "reset": {
+        "mean": 38.819336,
+        "low": 37.078815,
+        "high": 40.559857,
+        "reflection_halfwidth": 2.160652,
+        "census_halfwidth": 0.905294
+      },
+      "myopic": {
+        "mean": 67.671875,
+        "low": 66.305239,
+        "high": 69.038511,
+        "reflection_halfwidth": 1.573062,
+        "census_halfwidth": 1.138602
+      },
+      "active": {
+        "mean": 69.269531,
+        "low": 67.920414,
+        "high": 70.618648,
+        "reflection_halfwidth": 1.532712,
+        "census_halfwidth": 1.11956
+      },
+      "script": {
+        "mean": 67.356445,
+        "low": 65.982235,
+        "high": 68.730656,
+        "reflection_halfwidth": 1.589808,
+        "census_halfwidth": 1.147131
+      },
+      "never": {
+        "mean": 56.779297,
+        "low": 55.221063,
+        "high": 58.33753,
+        "reflection_halfwidth": 1.872696,
+        "census_halfwidth": 1.167297
+      },
+      "replay": {
+        "mean": 31.075195,
+        "low": 30.096574,
+        "high": 32.053817,
+        "reflection_halfwidth": 0.909218,
+        "census_halfwidth": 1.032618
+      },
+      "rush": {
+        "mean": 66.472656,
+        "low": 65.1673,
+        "high": 67.778012,
+        "reflection_halfwidth": 1.498114,
+        "census_halfwidth": 1.15308
+      },
+      "cheap": {
+        "mean": 65.967773,
+        "low": 64.520574,
+        "high": 67.414973,
+        "reflection_halfwidth": 1.651429,
+        "census_halfwidth": 1.153163
+      },
+      "never_reset": {
+        "mean": 36.066406,
+        "low": 34.256299,
+        "high": 37.876513,
+        "reflection_halfwidth": 2.273896,
+        "census_halfwidth": 0.888968
+      },
+      "express": {
+        "mean": 63.520508,
+        "low": 62.099048,
+        "high": 64.941967,
+        "reflection_halfwidth": 1.614994,
+        "census_halfwidth": 1.157435
+      },
+      "tariff": {
+        "mean": 67.353516,
+        "low": 66.028851,
+        "high": 68.67818,
+        "reflection_halfwidth": 1.485149,
+        "census_halfwidth": 1.135
+      },
+      "hits": {
+        "mean": 62.119141,
+        "low": 60.384399,
+        "high": 63.853882,
+        "reflection_halfwidth": 2.088107,
+        "census_halfwidth": 1.26293
+      },
+      "pair": {
+        "mean": 49.680664,
+        "low": 48.048945,
+        "high": 51.312383,
+        "reflection_halfwidth": 1.924982,
+        "census_halfwidth": 1.110356
+      },
+      "oracle": {
+        "mean": 90.649414,
+        "low": 89.50456,
+        "high": 91.794268,
+        "reflection_halfwidth": 1.134446,
+        "census_halfwidth": 1.083841
+      },
+      "greedy": {
+        "mean": 60.128906,
+        "low": 58.689354,
+        "high": 61.568458,
+        "reflection_halfwidth": 1.722527,
+        "census_halfwidth": 1.075225
+      },
+      "timed": {
+        "mean": 62.407227,
+        "low": 61.022299,
+        "high": 63.792154,
+        "reflection_halfwidth": 1.582621,
+        "census_halfwidth": 1.114442
+      },
+      "fixed": {
+        "mean": 60.173828,
+        "low": 58.809996,
+        "high": 61.53766,
+        "reflection_halfwidth": 1.509953,
+        "census_halfwidth": 1.139573
+      },
+      "premium": {
+        "mean": 60.338867,
+        "low": 58.920991,
+        "high": 61.756744,
+        "reflection_halfwidth": 1.616815,
+        "census_halfwidth": 1.125099
+      },
+      "histogram": {
+        "mean": 35.352865,
+        "low": 34.358431,
+        "high": 36.347298,
+        "reflection_halfwidth": 1.135578,
+        "census_halfwidth": 0.621863
+      },
+      "read1": {
+        "mean": 2.585938,
+        "low": 2.37124,
+        "high": 2.800635,
+        "reflection_halfwidth": 0.202327,
+        "census_halfwidth": 0.147214
+      },
+      "skip1": {
+        "mean": 3.0,
+        "low": 2.397517,
+        "high": 3.602483,
+        "reflection_halfwidth": 0.565305,
+        "census_halfwidth": 0.0
+      },
+      "read12": {
+        "mean": 67.360352,
+        "low": 66.111749,
+        "high": 68.608954,
+        "reflection_halfwidth": 1.397799,
+        "census_halfwidth": 1.091215
+      },
+      "skip12": {
+        "mean": 67.615234,
+        "low": 66.004288,
+        "high": 69.226181,
+        "reflection_halfwidth": 1.758078,
+        "census_halfwidth": 1.03735
+      },
+      "link": {
+        "mean": 0.375,
+        "low": 0.307407,
+        "high": 0.442593,
+        "reflection_halfwidth": 0.073098,
+        "census_halfwidth": 0.0
+      },
+      "control": {
+        "mean": 0.25,
+        "low": 0.25,
+        "high": 0.25,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "link_loss": {
+        "mean": 0.666667,
+        "low": 0.633195,
+        "high": 0.700138,
+        "reflection_halfwidth": 0.033961,
+        "census_halfwidth": 0.0
+      },
+      "control_loss": {
+        "mean": 0.75,
+        "low": 0.75,
+        "high": 0.75,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      }
+    },
+    "diff": {
+      "active-reset": {
+        "mean": 30.450195,
+        "low": 29.15691,
+        "high": 31.74348,
+        "reflection_halfwidth": 1.471947,
+        "census_halfwidth": 0.956196
+      },
+      "active-blind": {
+        "mean": 26.699219,
+        "low": 25.5426,
+        "high": 27.855838,
+        "reflection_halfwidth": 1.313175,
+        "census_halfwidth": 0.896189
+      },
+      "active-never": {
+        "mean": 12.490234,
+        "low": 11.642654,
+        "high": 13.337814,
+        "reflection_halfwidth": 0.931346,
+        "census_halfwidth": 0.790515
+      },
+      "active-simple": {
+        "mean": 10.663086,
+        "low": 9.631167,
+        "high": 11.695005,
+        "reflection_halfwidth": 1.154684,
+        "census_halfwidth": 0.861088
+      },
+      "active-myopic": {
+        "mean": 1.597656,
+        "low": 1.146588,
+        "high": 2.048725,
+        "reflection_halfwidth": 0.463293,
+        "census_halfwidth": 0.453303
+      },
+      "active-rush": {
+        "mean": 2.796875,
+        "low": 2.288973,
+        "high": 3.304777,
+        "reflection_halfwidth": 0.555822,
+        "census_halfwidth": 0.512703
+      },
+      "active-cheap": {
+        "mean": 3.301758,
+        "low": 2.699615,
+        "high": 3.903901,
+        "reflection_halfwidth": 0.568226,
+        "census_halfwidth": 0.565192
+      },
+      "active-express": {
+        "mean": 5.749023,
+        "low": 5.098418,
+        "high": 6.399629,
+        "reflection_halfwidth": 0.635644,
+        "census_halfwidth": 0.601014
+      },
+      "active-tariff": {
+        "mean": 1.916016,
+        "low": 1.45792,
+        "high": 2.374112,
+        "reflection_halfwidth": 0.443893,
+        "census_halfwidth": 0.450887
+      },
+      "active-script": {
+        "mean": 1.913086,
+        "low": 1.41251,
+        "high": 2.413662,
+        "reflection_halfwidth": 0.485132,
+        "census_halfwidth": 0.500879
+      },
+      "active-hits": {
+        "mean": 7.150391,
+        "low": 6.256099,
+        "high": 8.044682,
+        "reflection_halfwidth": 1.033879,
+        "census_halfwidth": 0.645623
+      },
+      "active-histogram": {
+        "mean": 33.916667,
+        "low": 32.703743,
+        "high": 35.12959,
+        "reflection_halfwidth": 1.282884,
+        "census_halfwidth": 0.974727
+      },
+      "active-replay": {
+        "mean": 38.194336,
+        "low": 36.699868,
+        "high": 39.688804,
+        "reflection_halfwidth": 1.544361,
+        "census_halfwidth": 1.321656
+      },
+      "never-never_reset": {
+        "mean": 20.712891,
+        "low": 19.684076,
+        "high": 21.741706,
+        "reflection_halfwidth": 1.158859,
+        "census_halfwidth": 0.877391
+      },
+      "never-pair": {
+        "mean": 7.098633,
+        "low": 6.429317,
+        "high": 7.767949,
+        "reflection_halfwidth": 0.603377,
+        "census_halfwidth": 0.663226
+      },
+      "oracle-greedy": {
+        "mean": 30.520508,
+        "low": 29.305074,
+        "high": 31.735942,
+        "reflection_halfwidth": 1.351026,
+        "census_halfwidth": 0.962175
+      },
+      "oracle-active": {
+        "mean": 21.379883,
+        "low": 20.408251,
+        "high": 22.351514,
+        "reflection_halfwidth": 1.058715,
+        "census_halfwidth": 0.799839
+      },
+      "timed-fixed": {
+        "mean": 2.233398,
+        "low": 1.626681,
+        "high": 2.840116,
+        "reflection_halfwidth": 0.598408,
+        "census_halfwidth": 0.548027
+      },
+      "timed-premium": {
+        "mean": 2.068359,
+        "low": 1.546651,
+        "high": 2.590067,
+        "reflection_halfwidth": 0.520635,
+        "census_halfwidth": 0.510093
+      },
+      "read1-skip1": {
+        "mean": -0.414062,
+        "low": -0.901901,
+        "high": 0.073776,
+        "reflection_halfwidth": 0.453295,
+        "census_halfwidth": 0.147214
+      },
+      "read12-skip12": {
+        "mean": -0.254883,
+        "low": -1.403631,
+        "high": 0.893865,
+        "reflection_halfwidth": 1.024899,
+        "census_halfwidth": 0.584287
+      },
+      "link-control": {
+        "mean": 0.125,
+        "low": 0.057407,
+        "high": 0.192593,
+        "reflection_halfwidth": 0.073098,
+        "census_halfwidth": 0.0
+      },
+      "control_loss-link_loss": {
+        "mean": 0.083333,
+        "low": 0.049862,
+        "high": 0.116805,
+        "reflection_halfwidth": 0.033961,
+        "census_halfwidth": 0.0
+      }
+    },
+    "fits": [
+      35.6630859375,
+      35.5634765625,
+      34.83203125
+    ],
+    "fit_sd": 0.45379624032191584,
+    "rates": {
+      "random_count": 2,
+      "coupon_count": 0,
+      "simple_count": 1.9912109375,
+      "blind_count": 1.7783203125,
+      "reset_count": 1.986328125,
+      "myopic_count": 1.716796875,
+      "novel": 6.5908203125,
+      "certain": 1.7099609375,
+      "active_count": 1.9453125,
+      "script_count": 1.9853515625,
+      "never_count": 0,
+      "replay_count": 0,
+      "rush_count": 2,
+      "cheap_count": 1.908203125,
+      "never_reset_count": 0,
+      "express_count": 1.791015625,
+      "tariff_count": 2,
+      "hits_count": 1.9697265625,
+      "pair_count": 0,
+      "oracle_count": 0,
+      "greedy_count": 0,
+      "case": 0.037109375,
+      "repeat": 0.001953125,
+      "first_scan": 0.458984375,
+      "buy1": 0,
+      "buy12": 1
+    },
+    "first": {
+      "4/1": [
+        171,
+        171
+      ],
+      "4/4": [
+        177,
+        0
+      ],
+      "4/5": [
+        158,
+        0
+      ],
+      "8/1": [
+        82,
+        82
+      ],
+      "8/4": [
+        97,
+        41
+      ],
+      "8/5": [
+        90,
+        38
+      ],
+      "16/1": [
+        78,
+        78
+      ],
+      "16/4": [
+        79,
+        31
+      ],
+      "16/5": [
+        92,
+        29
+      ]
+    },
+    "curves": {
+      "simple": [
+        2.7939,
+        3.6387,
+        4.2314,
+        4.4512,
+        4.6523,
+        4.8145,
+        5.207,
+        5.3682,
+        5.8301,
+        5.6016,
+        5.9014,
+        6.1162
+      ],
+      "blind": [
+        3.9971,
+        3.9736,
+        3.7773,
+        3.4844,
+        3.6602,
+        3.3906,
+        3.4941,
+        3.4053,
+        3.4922,
+        3.3076,
+        3.1602,
+        3.4277
+      ],
+      "reset": [
+        3.7988,
+        3.7881,
+        3.3496,
+        3.1807,
+        3.2139,
+        2.9785,
+        3.1445,
+        2.9834,
+        3.1914,
+        3.1172,
+        2.9355,
+        3.1377
+      ],
+      "active": [
+        3.7988,
+        4.4092,
+        4.6572,
+        4.7598,
+        5.3184,
+        5.5879,
+        5.9531,
+        6.3721,
+        6.957,
+        6.7422,
+        7.251,
+        7.4629
+      ],
+      "never": [
+        3.1836,
+        3.3486,
+        3.3828,
+        3.5693,
+        3.9355,
+        4.2334,
+        4.8174,
+        5.2441,
+        5.8203,
+        5.7061,
+        6.5986,
+        6.9395
+      ],
+      "oracle": [
+        7.7402,
+        7.7588,
+        7.585,
+        7.5586,
+        7.4189,
+        7.1006,
+        7.4229,
+        7.5,
+        7.6855,
+        7.3945,
+        7.6748,
+        7.8096
+      ],
+      "timed_scans": [
+        0.2109,
+        0.1582,
+        0.127,
+        0.0986,
+        0.1055,
+        0.2998,
+        0.248,
+        0.1426,
+        0.1006,
+        0.0791,
+        0.0381,
+        0.3916
+      ],
+      "fixed_scans": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "premium_scans": [
+        0.2432,
+        0.21,
+        0.1475,
+        0.1064,
+        0.0781,
+        0.2148,
+        0.2324,
+        0.1855,
+        0.1523,
+        0.1094,
+        0.0791,
+        0.2412
+      ],
+      "scans": [
+        0.459,
+        0.4717,
+        0.3516,
+        0.2422,
+        0.1562,
+        0.1064,
+        0.0664,
+        0.04,
+        0.0225,
+        0.0176,
+        0.0098,
+        0.002
+      ]
+    },
+    "link_two_hits": [
+      8,
+      1.0
+    ],
+    "control_two_hits": [
+      8,
+      0.25
+    ],
+    "extremes": {
+      "worst": {
+        "clocks": "2301",
+        "j": "88",
+        "rep": "5",
+        "active": "21",
+        "oracle": "76",
+        "reset": "13",
+        "active_curve": "8 -5 1 1 1 0 1 1 1 0 8 4",
+        "scans": "210000000000",
+        "moves": "011000000010000100101110"
+      },
+      "best": {
+        "clocks": "0000",
+        "j": "0",
+        "rep": "1",
+        "active": "136",
+        "oracle": "137",
+        "reset": "103",
+        "active_curve": "5 -1 17 5 5 5 17 16 17 17 16 17",
+        "scans": "010000000000",
+        "moves": "001001000000001000001100"
+      }
+    },
+    "active_beats_reset": 0.9853515625,
+    "audit": {
+      "reflection": 72,
+      "unordered": 19
+    }
+  },
+  "4-odd": {
+    "worlds": 128,
+    "tapes": 1024,
+    "scores": {
+      "random": {
+        "mean": 24.070312,
+        "low": 23.171707,
+        "high": 24.968918,
+        "reflection_halfwidth": 0.973394,
+        "census_halfwidth": 0.952521
+      },
+      "coupon": {
+        "mean": 37.167969,
+        "low": 35.534364,
+        "high": 38.801573,
+        "reflection_halfwidth": 2.070572,
+        "census_halfwidth": 0.903136
+      },
+      "simple": {
+        "mean": 59.422852,
+        "low": 57.545103,
+        "high": 61.3006,
+        "reflection_halfwidth": 2.193757,
+        "census_halfwidth": 1.361527
+      },
+      "blind": {
+        "mean": 43.206055,
+        "low": 41.696934,
+        "high": 44.715176,
+        "reflection_halfwidth": 1.850286,
+        "census_halfwidth": 0.936131
+      },
+      "reset": {
+        "mean": 39.585938,
+        "low": 38.035526,
+        "high": 41.136349,
+        "reflection_halfwidth": 1.924236,
+        "census_halfwidth": 0.938602
+      },
+      "myopic": {
+        "mean": 68.532227,
+        "low": 67.129725,
+        "high": 69.934728,
+        "reflection_halfwidth": 1.619199,
+        "census_halfwidth": 1.208005
+      },
+      "active": {
+        "mean": 69.651367,
+        "low": 68.331024,
+        "high": 70.971711,
+        "reflection_halfwidth": 1.505755,
+        "census_halfwidth": 1.187729
+      },
+      "script": {
+        "mean": 68.004883,
+        "low": 66.529158,
+        "high": 69.480607,
+        "reflection_halfwidth": 1.689503,
+        "census_halfwidth": 1.229
+      },
+      "never": {
+        "mean": 57.400391,
+        "low": 55.735571,
+        "high": 59.06521,
+        "reflection_halfwidth": 2.051566,
+        "census_halfwidth": 1.21465
+      },
+      "replay": {
+        "mean": 31.386719,
+        "low": 30.364272,
+        "high": 32.409165,
+        "reflection_halfwidth": 0.904308,
+        "census_halfwidth": 0.996758
+      },
+      "rush": {
+        "mean": 66.581055,
+        "low": 65.174136,
+        "high": 67.987973,
+        "reflection_halfwidth": 1.598371,
+        "census_halfwidth": 1.197887
+      },
+      "cheap": {
+        "mean": 66.892578,
+        "low": 65.375073,
+        "high": 68.410083,
+        "reflection_halfwidth": 1.768761,
+        "census_halfwidth": 1.172856
+      },
+      "never_reset": {
+        "mean": 37.167969,
+        "low": 35.534364,
+        "high": 38.801573,
+        "reflection_halfwidth": 2.070572,
+        "census_halfwidth": 0.903136
+      },
+      "express": {
+        "mean": 64.227539,
+        "low": 62.762396,
+        "high": 65.692682,
+        "reflection_halfwidth": 1.634184,
+        "census_halfwidth": 1.218421
+      },
+      "tariff": {
+        "mean": 67.893555,
+        "low": 66.478384,
+        "high": 69.308725,
+        "reflection_halfwidth": 1.579657,
+        "census_halfwidth": 1.183462
+      },
+      "hits": {
+        "mean": 62.476562,
+        "low": 60.812731,
+        "high": 64.140394,
+        "reflection_halfwidth": 2.021505,
+        "census_halfwidth": 1.307834
+      },
+      "pair": {
+        "mean": 50.09082,
+        "low": 48.422433,
+        "high": 51.759208,
+        "reflection_halfwidth": 2.084445,
+        "census_halfwidth": 1.130564
+      },
+      "oracle": {
+        "mean": 91.370117,
+        "low": 90.213578,
+        "high": 92.526656,
+        "reflection_halfwidth": 1.204461,
+        "census_halfwidth": 1.106083
+      },
+      "greedy": {
+        "mean": 61.078125,
+        "low": 59.475402,
+        "high": 62.680848,
+        "reflection_halfwidth": 1.933229,
+        "census_halfwidth": 1.122455
+      },
+      "timed": {
+        "mean": 63.135742,
+        "low": 61.808703,
+        "high": 64.462782,
+        "reflection_halfwidth": 1.5161,
+        "census_halfwidth": 1.174955
+      },
+      "fixed": {
+        "mean": 60.960938,
+        "low": 59.568908,
+        "high": 62.352967,
+        "reflection_halfwidth": 1.644973,
+        "census_halfwidth": 1.16834
+      },
+      "premium": {
+        "mean": 60.750977,
+        "low": 59.278488,
+        "high": 62.223465,
+        "reflection_halfwidth": 1.681313,
+        "census_halfwidth": 1.169989
+      },
+      "histogram": {
+        "mean": 35.755859,
+        "low": 34.711054,
+        "high": 36.800664,
+        "reflection_halfwidth": 1.207446,
+        "census_halfwidth": 0.636217
+      },
+      "read1": {
+        "mean": 2.53125,
+        "low": 2.300212,
+        "high": 2.762288,
+        "reflection_halfwidth": 0.251595,
+        "census_halfwidth": 0.149808
+      },
+      "skip1": {
+        "mean": 3.0,
+        "low": 2.397517,
+        "high": 3.602483,
+        "reflection_halfwidth": 0.604869,
+        "census_halfwidth": 0.0
+      },
+      "read12": {
+        "mean": 67.786133,
+        "low": 66.385194,
+        "high": 69.187072,
+        "reflection_halfwidth": 1.637438,
+        "census_halfwidth": 1.109123
+      },
+      "skip12": {
+        "mean": 68.708984,
+        "low": 66.91177,
+        "high": 70.506198,
+        "reflection_halfwidth": 1.964874,
+        "census_halfwidth": 1.111566
+      },
+      "link": {
+        "mean": 0.375,
+        "low": 0.307407,
+        "high": 0.442593,
+        "reflection_halfwidth": 0.057287,
+        "census_halfwidth": 0.0
+      },
+      "control": {
+        "mean": 0.25,
+        "low": 0.25,
+        "high": 0.25,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "link_loss": {
+        "mean": 0.666667,
+        "low": 0.633195,
+        "high": 0.700138,
+        "reflection_halfwidth": 0.031015,
+        "census_halfwidth": 0.0
+      },
+      "control_loss": {
+        "mean": 0.75,
+        "low": 0.75,
+        "high": 0.75,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      }
+    },
+    "diff": {
+      "active-reset": {
+        "mean": 30.06543,
+        "low": 29.045661,
+        "high": 31.085199,
+        "reflection_halfwidth": 1.098738,
+        "census_halfwidth": 0.954219
+      },
+      "active-blind": {
+        "mean": 26.445312,
+        "low": 25.451875,
+        "high": 27.43875,
+        "reflection_halfwidth": 1.027695,
+        "census_halfwidth": 0.909901
+      },
+      "active-never": {
+        "mean": 12.250977,
+        "low": 11.325745,
+        "high": 13.176208,
+        "reflection_halfwidth": 1.003783,
+        "census_halfwidth": 0.824082
+      },
+      "active-simple": {
+        "mean": 10.228516,
+        "low": 9.183559,
+        "high": 11.273472,
+        "reflection_halfwidth": 1.089273,
+        "census_halfwidth": 0.886251
+      },
+      "active-myopic": {
+        "mean": 1.119141,
+        "low": 0.635147,
+        "high": 1.603134,
+        "reflection_halfwidth": 0.504466,
+        "census_halfwidth": 0.471774
+      },
+      "active-rush": {
+        "mean": 3.070312,
+        "low": 2.565907,
+        "high": 3.574718,
+        "reflection_halfwidth": 0.472495,
+        "census_halfwidth": 0.563703
+      },
+      "active-cheap": {
+        "mean": 2.758789,
+        "low": 2.166797,
+        "high": 3.350781,
+        "reflection_halfwidth": 0.660776,
+        "census_halfwidth": 0.550838
+      },
+      "active-express": {
+        "mean": 5.423828,
+        "low": 4.742128,
+        "high": 6.105529,
+        "reflection_halfwidth": 0.624138,
+        "census_halfwidth": 0.671635
+      },
+      "active-tariff": {
+        "mean": 1.757812,
+        "low": 1.377351,
+        "high": 2.138274,
+        "reflection_halfwidth": 0.374,
+        "census_halfwidth": 0.442418
+      },
+      "active-script": {
+        "mean": 1.646484,
+        "low": 1.113654,
+        "high": 2.179315,
+        "reflection_halfwidth": 0.582215,
+        "census_halfwidth": 0.537034
+      },
+      "active-hits": {
+        "mean": 7.174805,
+        "low": 6.336676,
+        "high": 8.012934,
+        "reflection_halfwidth": 0.899597,
+        "census_halfwidth": 0.658258
+      },
+      "active-histogram": {
+        "mean": 33.895508,
+        "low": 32.773275,
+        "high": 35.01774,
+        "reflection_halfwidth": 1.192924,
+        "census_halfwidth": 1.028623
+      },
+      "active-replay": {
+        "mean": 38.264648,
+        "low": 36.900775,
+        "high": 39.628522,
+        "reflection_halfwidth": 1.290799,
+        "census_halfwidth": 1.352544
+      },
+      "never-never_reset": {
+        "mean": 20.232422,
+        "low": 19.316128,
+        "high": 21.148716,
+        "reflection_halfwidth": 0.903582,
+        "census_halfwidth": 0.86738
+      },
+      "never-pair": {
+        "mean": 7.30957,
+        "low": 6.584128,
+        "high": 8.035013,
+        "reflection_halfwidth": 0.652298,
+        "census_halfwidth": 0.650676
+      },
+      "oracle-greedy": {
+        "mean": 30.291992,
+        "low": 29.087252,
+        "high": 31.496732,
+        "reflection_halfwidth": 1.355036,
+        "census_halfwidth": 0.972417
+      },
+      "oracle-active": {
+        "mean": 21.71875,
+        "low": 20.903283,
+        "high": 22.534217,
+        "reflection_halfwidth": 0.945399,
+        "census_halfwidth": 0.807428
+      },
+      "timed-fixed": {
+        "mean": 2.174805,
+        "low": 1.552773,
+        "high": 2.796836,
+        "reflection_halfwidth": 0.645806,
+        "census_halfwidth": 0.569141
+      },
+      "timed-premium": {
+        "mean": 2.384766,
+        "low": 1.842936,
+        "high": 2.926595,
+        "reflection_halfwidth": 0.529733,
+        "census_halfwidth": 0.50076
+      },
+      "read1-skip1": {
+        "mean": -0.46875,
+        "low": -0.957271,
+        "high": 0.019771,
+        "reflection_halfwidth": 0.484562,
+        "census_halfwidth": 0.149808
+      },
+      "read12-skip12": {
+        "mean": -0.922852,
+        "low": -2.00798,
+        "high": 0.162277,
+        "reflection_halfwidth": 0.998807,
+        "census_halfwidth": 0.545107
+      },
+      "link-control": {
+        "mean": 0.125,
+        "low": 0.057407,
+        "high": 0.192593,
+        "reflection_halfwidth": 0.057287,
+        "census_halfwidth": 0.0
+      },
+      "control_loss-link_loss": {
+        "mean": 0.083333,
+        "low": 0.049862,
+        "high": 0.116805,
+        "reflection_halfwidth": 0.031015,
+        "census_halfwidth": 0.0
+      }
+    },
+    "fits": [
+      36.2607421875,
+      35.6669921875,
+      35.33984375
+    ],
+    "fit_sd": 0.46683671214687633,
+    "rates": {
+      "random_count": 2,
+      "coupon_count": 0,
+      "simple_count": 1.98828125,
+      "blind_count": 1.7578125,
+      "reset_count": 1.986328125,
+      "myopic_count": 1.712890625,
+      "novel": 6.5888671875,
+      "certain": 1.7509765625,
+      "active_count": 1.9443359375,
+      "script_count": 1.982421875,
+      "never_count": 0,
+      "replay_count": 0,
+      "rush_count": 2,
+      "cheap_count": 1.9091796875,
+      "never_reset_count": 0,
+      "express_count": 1.8095703125,
+      "tariff_count": 2,
+      "hits_count": 1.9765625,
+      "pair_count": 0,
+      "oracle_count": 0,
+      "greedy_count": 0,
+      "case": 0.029296875,
+      "repeat": 0,
+      "first_scan": 0.46875,
+      "buy1": 0,
+      "buy12": 1
+    },
+    "first": {
+      "4/1": [
+        184,
+        184
+      ],
+      "4/4": [
+        166,
+        0
+      ],
+      "4/5": [
+        157,
+        0
+      ],
+      "8/1": [
+        81,
+        81
+      ],
+      "8/4": [
+        88,
+        28
+      ],
+      "8/5": [
+        73,
+        30
+      ],
+      "16/1": [
+        87,
+        87
+      ],
+      "16/4": [
+        96,
+        32
+      ],
+      "16/5": [
+        92,
+        38
+      ]
+    },
+    "curves": {
+      "simple": [
+        2.4619,
+        3.9014,
+        4.3955,
+        4.7441,
+        4.9131,
+        5.0205,
+        5.2773,
+        5.4199,
+        5.5947,
+        5.6758,
+        6.2305,
+        5.7881
+      ],
+      "blind": [
+        3.7969,
+        4.0996,
+        3.9131,
+        3.7842,
+        3.8076,
+        3.4561,
+        3.46,
+        3.4268,
+        3.3701,
+        3.2451,
+        3.5352,
+        3.3115
+      ],
+      "reset": [
+        3.5801,
+        3.8516,
+        3.5615,
+        3.3994,
+        3.3477,
+        3.1396,
+        3.1201,
+        3.0752,
+        3.0615,
+        2.9951,
+        3.3467,
+        3.1074
+      ],
+      "active": [
+        3.5801,
+        4.4346,
+        4.791,
+        5.1924,
+        5.4375,
+        5.5859,
+        6.0303,
+        6.459,
+        6.7393,
+        6.9111,
+        7.4375,
+        7.0527
+      ],
+      "never": [
+        3.1133,
+        3.3252,
+        3.7412,
+        3.8965,
+        4.1367,
+        4.3564,
+        4.6543,
+        5.2881,
+        5.6885,
+        5.9482,
+        6.6953,
+        6.5566
+      ],
+      "oracle": [
+        7.6611,
+        7.7402,
+        7.6348,
+        7.6064,
+        7.5752,
+        7.6133,
+        7.6006,
+        7.5234,
+        7.627,
+        7.5303,
+        7.8848,
+        7.373
+      ],
+      "timed_scans": [
+        0.1934,
+        0.1709,
+        0.1387,
+        0.0977,
+        0.0977,
+        0.3018,
+        0.2305,
+        0.1416,
+        0.1074,
+        0.0762,
+        0.0439,
+        0.4004
+      ],
+      "fixed_scans": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "premium_scans": [
+        0.2686,
+        0.1934,
+        0.1338,
+        0.1064,
+        0.0684,
+        0.2295,
+        0.248,
+        0.166,
+        0.1465,
+        0.1094,
+        0.1035,
+        0.2266
+      ],
+      "scans": [
+        0.4688,
+        0.4707,
+        0.3457,
+        0.2539,
+        0.165,
+        0.0908,
+        0.0703,
+        0.0332,
+        0.0264,
+        0.0088,
+        0.0078,
+        0.0029
+      ]
+    },
+    "link_two_hits": [
+      8,
+      1.0
+    ],
+    "control_two_hits": [
+      8,
+      0.25
+    ],
+    "extremes": {
+      "worst": {
+        "clocks": "2322",
+        "j": "93",
+        "rep": "0",
+        "active": "16",
+        "oracle": "65",
+        "reset": "18",
+        "active_curve": "1 -4 1 5 1 1 0 1 1 0 4 5",
+        "scans": "010100000000",
+        "moves": "001000000000100000101000"
+      },
+      "best": {
+        "clocks": "0331",
+        "j": "30",
+        "rep": "5",
+        "active": "131",
+        "oracle": "133",
+        "reset": "73",
+        "active_curve": "15 5 16 17 5 9 16 8 9 5 9 17",
+        "scans": "200000100000",
+        "moves": "100010000001001100010101"
+      }
+    },
+    "active_beats_reset": 0.986328125,
+    "audit": {
+      "reflection": 64,
+      "unordered": 16
+    }
+  },
+  "6-even": {
+    "worlds": 2048,
+    "tapes": 4096,
+    "scores": {
+      "random": {
+        "mean": 22.86792,
+        "low": 22.418034,
+        "high": 23.317806,
+        "reflection_halfwidth": 0.453608,
+        "census_halfwidth": 0.444069
+      },
+      "coupon": {
+        "mean": 36.083984,
+        "low": 35.572112,
+        "high": 36.595857,
+        "reflection_halfwidth": 0.548801,
+        "census_halfwidth": 0.437421
+      },
+      "simple": {
+        "mean": 46.557617,
+        "low": 45.912027,
+        "high": 47.203208,
+        "reflection_halfwidth": 0.67024,
+        "census_halfwidth": 0.583472
+      },
+      "blind": {
+        "mean": 41.296631,
+        "low": 40.79153,
+        "high": 41.801732,
+        "reflection_halfwidth": 0.535593,
+        "census_halfwidth": 0.451729
+      },
+      "reset": {
+        "mean": 37.660156,
+        "low": 37.15202,
+        "high": 38.168293,
+        "reflection_halfwidth": 0.537194,
+        "census_halfwidth": 0.460954
+      },
+      "myopic": {
+        "mean": 55.964355,
+        "low": 55.352266,
+        "high": 56.576445,
+        "reflection_halfwidth": 0.635584,
+        "census_halfwidth": 0.565209
+      },
+      "active": {
+        "mean": 56.820557,
+        "low": 56.206894,
+        "high": 57.434219,
+        "reflection_halfwidth": 0.629093,
+        "census_halfwidth": 0.564475
+      },
+      "script": {
+        "mean": 54.246094,
+        "low": 53.617896,
+        "high": 54.874292,
+        "reflection_halfwidth": 0.64436,
+        "census_halfwidth": 0.576407
+      },
+      "never": {
+        "mean": 47.029053,
+        "low": 46.408694,
+        "high": 47.649411,
+        "reflection_halfwidth": 0.654508,
+        "census_halfwidth": 0.54874
+      },
+      "replay": {
+        "mean": 30.192383,
+        "low": 29.702887,
+        "high": 30.681878,
+        "reflection_halfwidth": 0.494484,
+        "census_halfwidth": 0.476325
+      },
+      "rush": {
+        "mean": 52.76123,
+        "low": 52.140576,
+        "high": 53.381885,
+        "reflection_halfwidth": 0.64751,
+        "census_halfwidth": 0.580137
+      },
+      "cheap": {
+        "mean": 54.877197,
+        "low": 54.256309,
+        "high": 55.498085,
+        "reflection_halfwidth": 0.650806,
+        "census_halfwidth": 0.563182
+      },
+      "never_reset": {
+        "mean": 36.083984,
+        "low": 35.572112,
+        "high": 36.595857,
+        "reflection_halfwidth": 0.548801,
+        "census_halfwidth": 0.437421
+      },
+      "express": {
+        "mean": 52.668213,
+        "low": 52.046846,
+        "high": 53.289579,
+        "reflection_halfwidth": 0.643223,
+        "census_halfwidth": 0.576986
+      },
+      "tariff": {
+        "mean": 54.779053,
+        "low": 54.167638,
+        "high": 55.390468,
+        "reflection_halfwidth": 0.636011,
+        "census_halfwidth": 0.567965
+      },
+      "hits": {
+        "mean": 50.941162,
+        "low": 50.298967,
+        "high": 51.583358,
+        "reflection_halfwidth": 0.671359,
+        "census_halfwidth": 0.581179
+      },
+      "pair": {
+        "mean": 43.835938,
+        "low": 43.265531,
+        "high": 44.406344,
+        "reflection_halfwidth": 0.604787,
+        "census_halfwidth": 0.511767
+      },
+      "oracle": {
+        "mean": 89.824951,
+        "low": 89.263276,
+        "high": 90.386626,
+        "reflection_halfwidth": 0.558904,
+        "census_halfwidth": 0.572052
+      },
+      "greedy": {
+        "mean": 60.141602,
+        "low": 59.543548,
+        "high": 60.739655,
+        "reflection_halfwidth": 0.616271,
+        "census_halfwidth": 0.560219
+      },
+      "timed": {
+        "mean": 52.305176,
+        "low": 51.697214,
+        "high": 52.913138,
+        "reflection_halfwidth": 0.630306,
+        "census_halfwidth": 0.577058
+      },
+      "fixed": {
+        "mean": 49.318848,
+        "low": 48.708718,
+        "high": 49.928977,
+        "reflection_halfwidth": 0.639802,
+        "census_halfwidth": 0.571369
+      },
+      "premium": {
+        "mean": 50.435791,
+        "low": 49.818618,
+        "high": 51.052964,
+        "reflection_halfwidth": 0.6436,
+        "census_halfwidth": 0.560994
+      },
+      "histogram": {
+        "mean": 35.967936,
+        "low": 35.581887,
+        "high": 36.353986,
+        "reflection_halfwidth": 0.39224,
+        "census_halfwidth": 0.33907
+      },
+      "read1": {
+        "mean": 2.541016,
+        "low": 2.453236,
+        "high": 2.628795,
+        "reflection_halfwidth": 0.089703,
+        "census_halfwidth": 0.073136
+      },
+      "skip1": {
+        "mean": 3.0,
+        "low": 2.849932,
+        "high": 3.150068,
+        "reflection_halfwidth": 0.147738,
+        "census_halfwidth": 0.0
+      },
+      "read12": {
+        "mean": 54.898193,
+        "low": 54.309441,
+        "high": 55.486946,
+        "reflection_halfwidth": 0.613726,
+        "census_halfwidth": 0.547088
+      },
+      "skip12": {
+        "mean": 56.325684,
+        "low": 55.699982,
+        "high": 56.951385,
+        "reflection_halfwidth": 0.653507,
+        "census_halfwidth": 0.543504
+      },
+      "link": {
+        "mean": 0.375,
+        "low": 0.358164,
+        "high": 0.391836,
+        "reflection_halfwidth": 0.016575,
+        "census_halfwidth": 0.0
+      },
+      "control": {
+        "mean": 0.25,
+        "low": 0.25,
+        "high": 0.25,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "link_loss": {
+        "mean": 0.666667,
+        "low": 0.65833,
+        "high": 0.675004,
+        "reflection_halfwidth": 0.008208,
+        "census_halfwidth": 0.0
+      },
+      "control_loss": {
+        "mean": 0.75,
+        "low": 0.75,
+        "high": 0.75,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      }
+    },
+    "diff": {
+      "active-reset": {
+        "mean": 19.1604,
+        "low": 18.728549,
+        "high": 19.592252,
+        "reflection_halfwidth": 0.424787,
+        "census_halfwidth": 0.416701
+      },
+      "active-blind": {
+        "mean": 15.523926,
+        "low": 15.102273,
+        "high": 15.945578,
+        "reflection_halfwidth": 0.414921,
+        "census_halfwidth": 0.404703
+      },
+      "active-never": {
+        "mean": 9.791504,
+        "low": 9.415966,
+        "high": 10.167042,
+        "reflection_halfwidth": 0.394096,
+        "census_halfwidth": 0.37132
+      },
+      "active-simple": {
+        "mean": 10.262939,
+        "low": 9.85498,
+        "high": 10.670899,
+        "reflection_halfwidth": 0.413585,
+        "census_halfwidth": 0.398476
+      },
+      "active-myopic": {
+        "mean": 0.856201,
+        "low": 0.58201,
+        "high": 1.130393,
+        "reflection_halfwidth": 0.27726,
+        "census_halfwidth": 0.272377
+      },
+      "active-rush": {
+        "mean": 4.059326,
+        "low": 3.757013,
+        "high": 4.361639,
+        "reflection_halfwidth": 0.298402,
+        "census_halfwidth": 0.309398
+      },
+      "active-cheap": {
+        "mean": 1.943359,
+        "low": 1.678166,
+        "high": 2.208553,
+        "reflection_halfwidth": 0.268815,
+        "census_halfwidth": 0.260951
+      },
+      "active-express": {
+        "mean": 4.152344,
+        "low": 3.817052,
+        "high": 4.487635,
+        "reflection_halfwidth": 0.329216,
+        "census_halfwidth": 0.336699
+      },
+      "active-tariff": {
+        "mean": 2.041504,
+        "low": 1.800954,
+        "high": 2.282054,
+        "reflection_halfwidth": 0.235316,
+        "census_halfwidth": 0.243403
+      },
+      "active-script": {
+        "mean": 2.574463,
+        "low": 2.294972,
+        "high": 2.853954,
+        "reflection_halfwidth": 0.283182,
+        "census_halfwidth": 0.279472
+      },
+      "active-hits": {
+        "mean": 5.879395,
+        "low": 5.570962,
+        "high": 6.187827,
+        "reflection_halfwidth": 0.314308,
+        "census_halfwidth": 0.302102
+      },
+      "active-histogram": {
+        "mean": 20.85262,
+        "low": 20.340705,
+        "high": 21.364536,
+        "reflection_halfwidth": 0.507182,
+        "census_halfwidth": 0.482379
+      },
+      "active-replay": {
+        "mean": 26.628174,
+        "low": 25.945128,
+        "high": 27.31122,
+        "reflection_halfwidth": 0.683654,
+        "census_halfwidth": 0.6438
+      },
+      "never-never_reset": {
+        "mean": 10.945068,
+        "low": 10.566543,
+        "high": 11.323594,
+        "reflection_halfwidth": 0.373598,
+        "census_halfwidth": 0.365588
+      },
+      "never-pair": {
+        "mean": 3.193115,
+        "low": 2.927029,
+        "high": 3.459202,
+        "reflection_halfwidth": 0.272685,
+        "census_halfwidth": 0.273179
+      },
+      "oracle-greedy": {
+        "mean": 29.68335,
+        "low": 29.177579,
+        "high": 30.18912,
+        "reflection_halfwidth": 0.504678,
+        "census_halfwidth": 0.494362
+      },
+      "oracle-active": {
+        "mean": 33.004395,
+        "low": 32.495837,
+        "high": 33.512952,
+        "reflection_halfwidth": 0.516028,
+        "census_halfwidth": 0.490926
+      },
+      "timed-fixed": {
+        "mean": 2.986328,
+        "low": 2.676587,
+        "high": 3.296069,
+        "reflection_halfwidth": 0.307727,
+        "census_halfwidth": 0.324986
+      },
+      "timed-premium": {
+        "mean": 1.869385,
+        "low": 1.589512,
+        "high": 2.149257,
+        "reflection_halfwidth": 0.277082,
+        "census_halfwidth": 0.280175
+      },
+      "read1-skip1": {
+        "mean": -0.458984,
+        "low": -0.597813,
+        "high": -0.320156,
+        "reflection_halfwidth": 0.135656,
+        "census_halfwidth": 0.073136
+      },
+      "read12-skip12": {
+        "mean": -1.42749,
+        "low": -1.796916,
+        "high": -1.058064,
+        "reflection_halfwidth": 0.35597,
+        "census_halfwidth": 0.296244
+      },
+      "link-control": {
+        "mean": 0.125,
+        "low": 0.108164,
+        "high": 0.141836,
+        "reflection_halfwidth": 0.016575,
+        "census_halfwidth": 0.0
+      },
+      "control_loss-link_loss": {
+        "mean": 0.083333,
+        "low": 0.074996,
+        "high": 0.09167,
+        "reflection_halfwidth": 0.008208,
+        "census_halfwidth": 0.0
+      }
+    },
+    "fits": [
+      36.017822265625,
+      35.742919921875,
+      36.14306640625
+    ],
+    "fit_sd": 0.2046845549936984,
+    "rates": {
+      "random_count": 1.999755859375,
+      "coupon_count": 0,
+      "simple_count": 1.99951171875,
+      "blind_count": 1.501708984375,
+      "reset_count": 1.96875,
+      "myopic_count": 1.672119140625,
+      "novel": 8.385009765625,
+      "certain": 1.2138671875,
+      "active_count": 1.976318359375,
+      "script_count": 1.998291015625,
+      "never_count": 0,
+      "replay_count": 0,
+      "rush_count": 2,
+      "cheap_count": 1.927490234375,
+      "never_reset_count": 0,
+      "express_count": 1.77783203125,
+      "tariff_count": 1.999267578125,
+      "hits_count": 1.980224609375,
+      "pair_count": 0,
+      "oracle_count": 0,
+      "greedy_count": 0,
+      "case": 0.02783203125,
+      "repeat": 0.000244140625,
+      "first_scan": 0.429443359375,
+      "buy1": 0,
+      "buy12": 1
+    },
+    "first": {
+      "4/1": [
+        675,
+        675
+      ],
+      "4/4": [
+        694,
+        0
+      ],
+      "4/5": [
+        694,
+        0
+      ],
+      "8/1": [
+        353,
+        353
+      ],
+      "8/4": [
+        351,
+        121
+      ],
+      "8/5": [
+        344,
+        114
+      ],
+      "16/1": [
+        326,
+        326
+      ],
+      "16/4": [
+        327,
+        83
+      ],
+      "16/5": [
+        332,
+        87
+      ]
+    },
+    "curves": {
+      "simple": [
+        2.2466,
+        2.9609,
+        3.4226,
+        3.7012,
+        3.9275,
+        3.9302,
+        4.1621,
+        4.2854,
+        4.3711,
+        4.4084,
+        4.5359,
+        4.6057
+      ],
+      "blind": [
+        3.6123,
+        3.6306,
+        3.6316,
+        3.5015,
+        3.5317,
+        3.3398,
+        3.4055,
+        3.4575,
+        3.3718,
+        3.3,
+        3.3027,
+        3.2114
+      ],
+      "reset": [
+        3.3682,
+        3.3618,
+        3.3223,
+        3.2007,
+        3.1479,
+        2.9451,
+        3.064,
+        3.1074,
+        3.0928,
+        3.0195,
+        3.0396,
+        2.991
+      ],
+      "active": [
+        3.3682,
+        3.7622,
+        4.0181,
+        4.1301,
+        4.4265,
+        4.5432,
+        4.7781,
+        5.0593,
+        5.3499,
+        5.5417,
+        5.7612,
+        6.082
+      ],
+      "never": [
+        3.0664,
+        3.1411,
+        3.3164,
+        3.3533,
+        3.5969,
+        3.5764,
+        4.0139,
+        4.1118,
+        4.3311,
+        4.5933,
+        4.8477,
+        5.0808
+      ],
+      "oracle": [
+        7.4402,
+        7.5083,
+        7.5452,
+        7.2961,
+        7.5588,
+        7.4536,
+        7.5818,
+        7.5408,
+        7.4749,
+        7.5164,
+        7.4402,
+        7.4688
+      ],
+      "timed_scans": [
+        0.1462,
+        0.1375,
+        0.1079,
+        0.0896,
+        0.0774,
+        0.4414,
+        0.2356,
+        0.1875,
+        0.1279,
+        0.0938,
+        0.0723,
+        0.283
+      ],
+      "fixed_scans": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "premium_scans": [
+        0.2405,
+        0.1912,
+        0.1411,
+        0.0959,
+        0.0786,
+        0.2527,
+        0.251,
+        0.189,
+        0.1348,
+        0.104,
+        0.0774,
+        0.2439
+      ],
+      "scans": [
+        0.4294,
+        0.4485,
+        0.3477,
+        0.2656,
+        0.1699,
+        0.1218,
+        0.0828,
+        0.0508,
+        0.0283,
+        0.0144,
+        0.01,
+        0.0071
+      ]
+    },
+    "link_two_hits": [
+      128,
+      1.0
+    ],
+    "control_two_hits": [
+      128,
+      0.25
+    ],
+    "extremes": {
+      "worst": {
+        "clocks": "211123",
+        "j": "1197",
+        "rep": "1",
+        "active": "5",
+        "oracle": "39",
+        "reset": "5",
+        "active_curve": "1 1 0 1 1 1 1 1 1 1 1 -5",
+        "scans": "001000000001",
+        "moves": "000000000000010000000010"
+      },
+      "best": {
+        "clocks": "200200",
+        "j": "1040",
+        "rep": "0",
+        "active": "134",
+        "oracle": "142",
+        "reset": "110",
+        "active_curve": "5 9 17 12 5 5 13 17 17 9 17 8",
+        "scans": "000100100000",
+        "moves": "000001100100000000000011"
+      }
+    },
+    "active_beats_reset": 0.93701171875,
+    "audit": {
+      "reflection": 1056,
+      "unordered": 44
+    }
+  },
+  "6-odd": {
+    "worlds": 2048,
+    "tapes": 4096,
+    "scores": {
+      "random": {
+        "mean": 23.346436,
+        "low": 22.875564,
+        "high": 23.817307,
+        "reflection_halfwidth": 0.469505,
+        "census_halfwidth": 0.469747
+      },
+      "coupon": {
+        "mean": 35.830078,
+        "low": 35.332738,
+        "high": 36.327418,
+        "reflection_halfwidth": 0.550169,
+        "census_halfwidth": 0.447203
+      },
+      "simple": {
+        "mean": 46.734375,
+        "low": 46.083802,
+        "high": 47.384948,
+        "reflection_halfwidth": 0.694181,
+        "census_halfwidth": 0.593829
+      },
+      "blind": {
+        "mean": 41.123047,
+        "low": 40.615144,
+        "high": 41.63095,
+        "reflection_halfwidth": 0.547469,
+        "census_halfwidth": 0.458332
+      },
+      "reset": {
+        "mean": 37.425537,
+        "low": 36.914162,
+        "high": 37.936912,
+        "reflection_halfwidth": 0.560891,
+        "census_halfwidth": 0.457693
+      },
+      "myopic": {
+        "mean": 56.026367,
+        "low": 55.422019,
+        "high": 56.630716,
+        "reflection_halfwidth": 0.639189,
+        "census_halfwidth": 0.563652
+      },
+      "active": {
+        "mean": 56.973877,
+        "low": 56.368682,
+        "high": 57.579072,
+        "reflection_halfwidth": 0.639468,
+        "census_halfwidth": 0.568012
+      },
+      "script": {
+        "mean": 54.703369,
+        "low": 54.082226,
+        "high": 55.324512,
+        "reflection_halfwidth": 0.662076,
+        "census_halfwidth": 0.582015
+      },
+      "never": {
+        "mean": 47.024902,
+        "low": 46.419616,
+        "high": 47.630189,
+        "reflection_halfwidth": 0.659299,
+        "census_halfwidth": 0.553492
+      },
+      "replay": {
+        "mean": 30.330322,
+        "low": 29.841325,
+        "high": 30.81932,
+        "reflection_halfwidth": 0.498812,
+        "census_halfwidth": 0.490407
+      },
+      "rush": {
+        "mean": 53.116455,
+        "low": 52.498248,
+        "high": 53.734663,
+        "reflection_halfwidth": 0.659633,
+        "census_halfwidth": 0.56805
+      },
+      "cheap": {
+        "mean": 55.056396,
+        "low": 54.444821,
+        "high": 55.667972,
+        "reflection_halfwidth": 0.651756,
+        "census_halfwidth": 0.574671
+      },
+      "never_reset": {
+        "mean": 35.830078,
+        "low": 35.332738,
+        "high": 36.327418,
+        "reflection_halfwidth": 0.550169,
+        "census_halfwidth": 0.447203
+      },
+      "express": {
+        "mean": 53.046875,
+        "low": 52.417417,
+        "high": 53.676333,
+        "reflection_halfwidth": 0.664808,
+        "census_halfwidth": 0.573834
+      },
+      "tariff": {
+        "mean": 55.203369,
+        "low": 54.590004,
+        "high": 55.816734,
+        "reflection_halfwidth": 0.647833,
+        "census_halfwidth": 0.564794
+      },
+      "hits": {
+        "mean": 50.48999,
+        "low": 49.84102,
+        "high": 51.138961,
+        "reflection_halfwidth": 0.685296,
+        "census_halfwidth": 0.590968
+      },
+      "pair": {
+        "mean": 43.473877,
+        "low": 42.919052,
+        "high": 44.028702,
+        "reflection_halfwidth": 0.598321,
+        "census_halfwidth": 0.510161
+      },
+      "oracle": {
+        "mean": 90.200928,
+        "low": 89.623108,
+        "high": 90.778748,
+        "reflection_halfwidth": 0.578913,
+        "census_halfwidth": 0.552148
+      },
+      "greedy": {
+        "mean": 60.176758,
+        "low": 59.591516,
+        "high": 60.762,
+        "reflection_halfwidth": 0.62334,
+        "census_halfwidth": 0.564408
+      },
+      "timed": {
+        "mean": 52.553955,
+        "low": 51.933878,
+        "high": 53.174032,
+        "reflection_halfwidth": 0.655018,
+        "census_halfwidth": 0.570437
+      },
+      "fixed": {
+        "mean": 49.540283,
+        "low": 48.929714,
+        "high": 50.150853,
+        "reflection_halfwidth": 0.649776,
+        "census_halfwidth": 0.570607
+      },
+      "premium": {
+        "mean": 50.411133,
+        "low": 49.797928,
+        "high": 51.024337,
+        "reflection_halfwidth": 0.64076,
+        "census_halfwidth": 0.566977
+      },
+      "histogram": {
+        "mean": 36.05485,
+        "low": 35.681273,
+        "high": 36.428428,
+        "reflection_halfwidth": 0.384533,
+        "census_halfwidth": 0.339717
+      },
+      "read1": {
+        "mean": 2.498047,
+        "low": 2.409088,
+        "high": 2.587006,
+        "reflection_halfwidth": 0.088877,
+        "census_halfwidth": 0.074722
+      },
+      "skip1": {
+        "mean": 3.0,
+        "low": 2.849932,
+        "high": 3.150068,
+        "reflection_halfwidth": 0.150105,
+        "census_halfwidth": 0.0
+      },
+      "read12": {
+        "mean": 54.969482,
+        "low": 54.389368,
+        "high": 55.549597,
+        "reflection_halfwidth": 0.613532,
+        "census_halfwidth": 0.550824
+      },
+      "skip12": {
+        "mean": 56.516602,
+        "low": 55.884169,
+        "high": 57.149034,
+        "reflection_halfwidth": 0.666955,
+        "census_halfwidth": 0.53992
+      },
+      "link": {
+        "mean": 0.375,
+        "low": 0.358164,
+        "high": 0.391836,
+        "reflection_halfwidth": 0.01684,
+        "census_halfwidth": 0.0
+      },
+      "control": {
+        "mean": 0.25,
+        "low": 0.25,
+        "high": 0.25,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      },
+      "link_loss": {
+        "mean": 0.666667,
+        "low": 0.65833,
+        "high": 0.675004,
+        "reflection_halfwidth": 0.008339,
+        "census_halfwidth": 0.0
+      },
+      "control_loss": {
+        "mean": 0.75,
+        "low": 0.75,
+        "high": 0.75,
+        "reflection_halfwidth": 0.0,
+        "census_halfwidth": 0.0
+      }
+    },
+    "diff": {
+      "active-reset": {
+        "mean": 19.54834,
+        "low": 19.12976,
+        "high": 19.96692,
+        "reflection_halfwidth": 0.428049,
+        "census_halfwidth": 0.426501
+      },
+      "active-blind": {
+        "mean": 15.85083,
+        "low": 15.43997,
+        "high": 16.26169,
+        "reflection_halfwidth": 0.417479,
+        "census_halfwidth": 0.406807
+      },
+      "active-never": {
+        "mean": 9.948975,
+        "low": 9.571778,
+        "high": 10.326171,
+        "reflection_halfwidth": 0.37865,
+        "census_halfwidth": 0.373891
+      },
+      "active-simple": {
+        "mean": 10.239502,
+        "low": 9.833056,
+        "high": 10.645948,
+        "reflection_halfwidth": 0.41314,
+        "census_halfwidth": 0.42537
+      },
+      "active-myopic": {
+        "mean": 0.94751,
+        "low": 0.662827,
+        "high": 1.232193,
+        "reflection_halfwidth": 0.291065,
+        "census_halfwidth": 0.281713
+      },
+      "active-rush": {
+        "mean": 3.857422,
+        "low": 3.557125,
+        "high": 4.157719,
+        "reflection_halfwidth": 0.310789,
+        "census_halfwidth": 0.30726
+      },
+      "active-cheap": {
+        "mean": 1.91748,
+        "low": 1.648484,
+        "high": 2.186477,
+        "reflection_halfwidth": 0.26473,
+        "census_halfwidth": 0.275307
+      },
+      "active-express": {
+        "mean": 3.927002,
+        "low": 3.596279,
+        "high": 4.257725,
+        "reflection_halfwidth": 0.338377,
+        "census_halfwidth": 0.333613
+      },
+      "active-tariff": {
+        "mean": 1.770508,
+        "low": 1.529984,
+        "high": 2.011031,
+        "reflection_halfwidth": 0.242503,
+        "census_halfwidth": 0.242754
+      },
+      "active-script": {
+        "mean": 2.270508,
+        "low": 1.986317,
+        "high": 2.554699,
+        "reflection_halfwidth": 0.284138,
+        "census_halfwidth": 0.293382
+      },
+      "active-hits": {
+        "mean": 6.483887,
+        "low": 6.167339,
+        "high": 6.800434,
+        "reflection_halfwidth": 0.319821,
+        "census_halfwidth": 0.319946
+      },
+      "active-histogram": {
+        "mean": 20.919027,
+        "low": 20.409591,
+        "high": 21.428462,
+        "reflection_halfwidth": 0.506128,
+        "census_halfwidth": 0.493938
+      },
+      "active-replay": {
+        "mean": 26.643555,
+        "low": 25.996892,
+        "high": 27.290218,
+        "reflection_halfwidth": 0.659151,
+        "census_halfwidth": 0.657545
+      },
+      "never-never_reset": {
+        "mean": 11.194824,
+        "low": 10.818454,
+        "high": 11.571195,
+        "reflection_halfwidth": 0.379843,
+        "census_halfwidth": 0.373361
+      },
+      "never-pair": {
+        "mean": 3.551025,
+        "low": 3.271138,
+        "high": 3.830913,
+        "reflection_halfwidth": 0.283001,
+        "census_halfwidth": 0.266998
+      },
+      "oracle-greedy": {
+        "mean": 30.02417,
+        "low": 29.528698,
+        "high": 30.519642,
+        "reflection_halfwidth": 0.497466,
+        "census_halfwidth": 0.489979
+      },
+      "oracle-active": {
+        "mean": 33.227051,
+        "low": 32.738458,
+        "high": 33.715643,
+        "reflection_halfwidth": 0.505426,
+        "census_halfwidth": 0.48506
+      },
+      "timed-fixed": {
+        "mean": 3.013672,
+        "low": 2.693948,
+        "high": 3.333396,
+        "reflection_halfwidth": 0.31357,
+        "census_halfwidth": 0.313516
+      },
+      "timed-premium": {
+        "mean": 2.142822,
+        "low": 1.844137,
+        "high": 2.441507,
+        "reflection_halfwidth": 0.301099,
+        "census_halfwidth": 0.300894
+      },
+      "read1-skip1": {
+        "mean": -0.501953,
+        "low": -0.64037,
+        "high": -0.363536,
+        "reflection_halfwidth": 0.141269,
+        "census_halfwidth": 0.074722
+      },
+      "read12-skip12": {
+        "mean": -1.547119,
+        "low": -1.918148,
+        "high": -1.17609,
+        "reflection_halfwidth": 0.367835,
+        "census_halfwidth": 0.308163
+      },
+      "link-control": {
+        "mean": 0.125,
+        "low": 0.108164,
+        "high": 0.141836,
+        "reflection_halfwidth": 0.01684,
+        "census_halfwidth": 0.0
+      },
+      "control_loss-link_loss": {
+        "mean": 0.083333,
+        "low": 0.074996,
+        "high": 0.09167,
+        "reflection_halfwidth": 0.008339,
+        "census_halfwidth": 0.0
+      }
+    },
+    "fits": [
+      36.274658203125,
+      35.883056640625,
+      36.0068359375
+    ],
+    "fit_sd": 0.20016737332035361,
+    "rates": {
+      "random_count": 2,
+      "coupon_count": 0,
+      "simple_count": 1.99951171875,
+      "blind_count": 1.506591796875,
+      "reset_count": 1.962646484375,
+      "myopic_count": 1.664306640625,
+      "novel": 8.43310546875,
+      "certain": 1.24951171875,
+      "active_count": 1.97216796875,
+      "script_count": 1.99853515625,
+      "never_count": 0,
+      "replay_count": 0,
+      "rush_count": 2,
+      "cheap_count": 1.925048828125,
+      "never_reset_count": 0,
+      "express_count": 1.794677734375,
+      "tariff_count": 1.999755859375,
+      "hits_count": 1.976318359375,
+      "pair_count": 0,
+      "oracle_count": 0,
+      "greedy_count": 0,
+      "case": 0.025390625,
+      "repeat": 0.00146484375,
+      "first_scan": 0.440185546875,
+      "buy1": 0,
+      "buy12": 1
+    },
+    "first": {
+      "4/1": [
+        699,
+        699
+      ],
+      "4/4": [
+        653,
+        0
+      ],
+      "4/5": [
+        665,
+        0
+      ],
+      "8/1": [
+        321,
+        321
+      ],
+      "8/4": [
+        341,
+        97
+      ],
+      "8/5": [
+        338,
+        104
+      ],
+      "16/1": [
+        365,
+        365
+      ],
+      "16/4": [
+        359,
+        121
+      ],
+      "16/5": [
+        355,
+        96
+      ]
+    },
+    "curves": {
+      "simple": [
+        2.3608,
+        2.9424,
+        3.4604,
+        3.5447,
+        3.8359,
+        4.0017,
+        4.3,
+        4.2881,
+        4.5161,
+        4.3892,
+        4.4866,
+        4.6084
+      ],
+      "blind": [
+        3.6973,
+        3.6101,
+        3.604,
+        3.3418,
+        3.4612,
+        3.4773,
+        3.4619,
+        3.3982,
+        3.4185,
+        3.2771,
+        3.1697,
+        3.2061
+      ],
+      "reset": [
+        3.4321,
+        3.3743,
+        3.3003,
+        3.022,
+        3.0945,
+        3.0798,
+        3.1116,
+        3.0359,
+        3.0896,
+        2.9409,
+        2.938,
+        3.0066
+      ],
+      "active": [
+        3.4321,
+        3.8643,
+        3.9761,
+        3.9255,
+        4.3645,
+        4.5798,
+        4.9678,
+        5.0813,
+        5.3899,
+        5.5688,
+        5.8118,
+        6.012
+      ],
+      "never": [
+        3.1191,
+        3.199,
+        3.3079,
+        3.177,
+        3.429,
+        3.7842,
+        4.0447,
+        4.1641,
+        4.3481,
+        4.4868,
+        4.8611,
+        5.104
+      ],
+      "oracle": [
+        7.6868,
+        7.5442,
+        7.4817,
+        7.2849,
+        7.4355,
+        7.603,
+        7.6509,
+        7.4775,
+        7.614,
+        7.5334,
+        7.4197,
+        7.4692
+      ],
+      "timed_scans": [
+        0.1482,
+        0.1201,
+        0.1035,
+        0.094,
+        0.0874,
+        0.4468,
+        0.2546,
+        0.1782,
+        0.1379,
+        0.0979,
+        0.0745,
+        0.2568
+      ],
+      "fixed_scans": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "premium_scans": [
+        0.2634,
+        0.1807,
+        0.1416,
+        0.1035,
+        0.075,
+        0.2358,
+        0.2573,
+        0.1819,
+        0.1455,
+        0.1025,
+        0.0754,
+        0.2373
+      ],
+      "scans": [
+        0.4402,
+        0.4326,
+        0.3604,
+        0.2659,
+        0.1782,
+        0.1147,
+        0.0752,
+        0.0432,
+        0.0254,
+        0.0168,
+        0.0127,
+        0.0068
+      ]
+    },
+    "link_two_hits": [
+      128,
+      1.0
+    ],
+    "control_two_hits": [
+      128,
+      0.25
+    ],
+    "extremes": {
+      "worst": {
+        "clocks": "210231",
+        "j": "1174",
+        "rep": "0",
+        "active": "7",
+        "oracle": "44",
+        "reset": "7",
+        "active_curve": "1 0 -3 1 1 1 1 1 1 1 1 1",
+        "scans": "012000000000",
+        "moves": "000000000100000000000000"
+      },
+      "best": {
+        "clocks": "132133",
+        "j": "975",
+        "rep": "1",
+        "active": "137",
+        "oracle": "164",
+        "reset": "58",
+        "active_curve": "17 0 17 15 16 17 4 17 1 1 16 16",
+        "scans": "010200000000",
+        "moves": "000000111000110100001011"
+      }
+    },
+    "active_beats_reset": 0.935791015625,
+    "audit": {
+      "reflection": 1024,
+      "unordered": 40
+    }
+  }
+}

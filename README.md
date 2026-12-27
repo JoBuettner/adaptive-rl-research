@@ -1,0 +1,63 @@
+# Relay · within-trial adaptation on a CPU
+
+A courier gets twelve orders, two inspection tickets and a dial. Which station clocks should it pay to read? Can a failed delivery teach it how to serve a route it has never tried?
+
+See the [study report](reports/benchmark.md), [locked validation plan](reports/plan.md) and [handoff](PROGRESS.md). [START_HERE.md](START_HERE.md) describes the original starter. This research branch includes the implementation.
+
+## Run
+
+From the repository root on Linux, CPython 3.12.14 as measured. Standard library only, no installation, credentials, data download or service. For isolation run `python3 -m venv --without-pip .venv` and use `.venv/bin/python` in place of `python3`. Keep one process. Do not pass -O since integrity checks use assertions.
+
+```sh
+python3 -m unittest -v
+python3 -m relay.run                   # annotated five-order example in the report
+python3 -m relay.exact                 # exact skip/read values as fractions
+python3 -m relay.study                 # smoke, fit on even rules and evaluate 16 even instances
+python3 -m relay.analyze scratch/smoke
+python3 -m relay.timing --quick
+```
+
+Reproduce the registered validation (already exposed, unsuitable as a final test). Use a new output directory to avoid overwriting a run.
+
+```sh
+python3 -m relay.study --validation --out scratch/repro
+python3 -m relay.analyze scratch/repro
+python3 -m relay.timing --out scratch/repro/timing.json
+cmp scratch/repro/summary.json results/v1/summary.json
+gzip -cd scratch/repro/trials.csv.gz | cmp - <(gzip -cd results/v1/trials.csv.gz)
+```
+
+The last comparison uses Bash. Timings and checkout metadata vary. A source export without .git can run the code, but revision detection will say unavailable. The historical pilots use the code at 056fb38 (P0) and bcf0503 (P1). Run `python3 -m relay.pilot` **at those revisions** to reproduce the respective CSV files.
+
+## Public protocol
+
+An experimenter creates an immutable [World](relay/env.py). Its fixed clocks and full tape are private. Here is a development example. Instantiate an entirely fresh player for every trial. A real entrant receives only the arguments of act and learn, never the evaluator's World, Trial, key, index in a file, or results.
+
+```python
+from relay.env import draw
+from relay.agents import Player
+from relay.run import interact
+
+w = draw(n=6, horizon=12, split='even', key='dev/example')
+result = interact(w, Player('active'))
+print(result.total, result.scores)
+```
+
+- Station 0 has clock 0. Stations 1…n have fixed clocks in {0,1,2,3}. The target is (destination clock − source clock + posted shift) modulo 4. A world is one clock vector. Orders are exogenous, sampled afresh per trial. All agents on a paired instance get the same tape regardless of their choices. Use even sums for development, odd for withheld combinations. The reference posterior assumes independent uniform clocks without a parity hint.
+- For each order sample source uniformly on the ring 0…n. Half the time choose a random adjacent destination, otherwise any other station uniformly. Shift is zero half the time and otherwise uniform over 0…3. Independently sample fee uniformly from 1,4,5 and bounty 4,8,16 with probabilities 1/2,1/4,1/4. The hidden gear is +1 with probability 3/4 and −1 otherwise. No inspection or delivery changes future orders.
+- The [Observation](relay/env.py) tuple contains n, horizon, zero-based episode, source, destination, shift, fee, phase, reading (−1 until inspected), dial, gear (0 until revealed), tickets and bounty. `actions(obs)` returns a public range. Illegal actions raise ValueError before transition. Every phase takes exactly one integer action.
+
+| Phase | Actions | Transition and reward |
+|---|---|---|
+| 0 | 0 skip, 1 read source, 2 read destination | A read costs one ticket and the posted fee. It returns the exact clock through both remaining observations. Only skip is legal at zero tickets. |
+| 1 | 0 flip, 1 turn | Start dial at 0. Flip negates it mod 4 and earns 1 now. Turn adds 1 and earns 0. Reveal gear. |
+| 2 | 0 flip, 1 turn | Flip negates the dial, turn adds gear, mod 4. Receive the bounty on a hit, zero otherwise. The correct answer is never displayed. |
+
+All other rewards are zero. `Trial.step` returns the next observation, reward and episode/trial end flags. After phase 2 immediately start the next episode with fresh order, dial 0 and no reading. Keep clocks, remaining tickets and player state. After the last order both flags are true and the observation is None. A new Trial restores two tickets and a new player must restore starting parameters, optimizer, RNG and memory. `interact` calls learn on the previous observation, action and reward, so phase and index identify both end flags. The game has no extra timeouts or terminal bonuses. Primary score is mean total undiscounted net points per trial across worlds. Each standard trial uses 36 transitions and scores between −10 and 204. Keep conditions separate.
+
+## Files and reproducibility
+
+- [Agents](relay/agents.py) includes an exact filter for small n. It enumerates 4ⁿ assignments via bit masks and is limited to n ≤ 8. The simulator needs no enumeration. [Controls](relay/controls.py) has the frozen empirical baseline, forced actions and composition test. The oracle and greedy controls receive clocks explicitly.
+- [Study runner](relay/study.py) writes compressed per-instance CSV and metadata. One row per (n, split, j, rep). Keep clocks and action strings as strings, including leading zeroes. Unadorned agent names are total returns. `fit0…2` are individual frozen fits. `*_count` counts inspections. `*_curve` encodes space-separated net points by order. `scans` and `moves` are active action digits, in chronological order. Matched controls have separate scan strings. `link` and `control` contain fractional prediction credit. `*_loss` and `*_hits` are Brier score and prefix successes. `readH/skipH` are forced returns, `buyH` the active decision. Other indicators are defined in collect. Use `instance((0, *map(int, row['clocks'])), key)` with the [registered key](reports/plan.md) to reconstruct a tape.
+- [Analysis](relay/analyze.py) audits support, tape overlap and raw row counts. [Timing](relay/timing.py) uses Linux resource counters. All external literature is background only. No upstream source, artwork or model files are required.
+- The public interface is a scientific convention, not a security sandbox. For a future blind test keep evaluator seeds and tapes private, isolate submitted code, freeze a reviewed revision and generate new data independently.

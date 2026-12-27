@@ -1,0 +1,41 @@
+{
+  "revision": "36ed1900d7edd3e5fef96e28e5e556477580d0d1",
+  "dirty": false,
+  "version": "relay-v1",
+  "smoke": false,
+  "python": "3.12.14",
+  "workers": 1,
+  "batch": 1,
+  "fit_seeds": [
+    0,
+    1,
+    2
+  ],
+  "sizes": {
+    "4": {
+      "instances": 2048,
+      "repetitions": 8,
+      "unique_tapes": 2048,
+      "training_trials": 384,
+      "training_seconds": 0.04897129200003292,
+      "trial_starts": 64384,
+      "episode_starts": 700416,
+      "transitions": 2099712,
+      "seconds": 8.975799729999835
+    },
+    "6": {
+      "instances": 8192,
+      "repetitions": 2,
+      "unique_tapes": 8192,
+      "training_trials": 6144,
+      "training_seconds": 0.7329550530000688,
+      "trial_starts": 268288,
+      "episode_starts": 2875392,
+      "transitions": 8601600,
+      "seconds": 45.62060204399995
+    }
+  },
+  "started": "2026-12-27T22:27:48Z",
+  "seconds": 54.61317129899999,
+  "peak_kib": 25216
+}

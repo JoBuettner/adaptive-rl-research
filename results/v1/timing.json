@@ -1,0 +1,398 @@
+{
+  "revision": "36ed1900d7edd3e5fef96e28e5e556477580d0d1",
+  "dirty": false,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "system": "Linux",
+  "cpu_max": "400000 100000",
+  "memory_max": "34359738368",
+  "affinity": 5,
+  "workers": 1,
+  "import_seconds": 0.02379104900001039,
+  "compile": "none",
+  "sizes": {
+    "4": {
+      "first_trial_seconds": 0.0009968580000077054,
+      "cases": [
+        {
+          "mode": "raw",
+          "batch": 1,
+          "median_sps": 588437.0303814458,
+          "samples": [
+            {
+              "seconds": 0.06303970199996911,
+              "steps_per_second": 584774.3379246631,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 24576
+            },
+            {
+              "seconds": 0.06264731500004928,
+              "steps_per_second": 588437.0303814458,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 24576
+            },
+            {
+              "seconds": 0.0615354720000596,
+              "steps_per_second": 599069.1027764326,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 24576
+            }
+          ]
+        },
+        {
+          "mode": "raw",
+          "batch": 32,
+          "median_sps": 638253.5454944037,
+          "samples": [
+            {
+              "seconds": 0.0577576109999427,
+              "steps_per_second": 638253.5454944037,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 23168
+            },
+            {
+              "seconds": 0.059844148000138375,
+              "steps_per_second": 616000.0807416418,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 23168
+            },
+            {
+              "seconds": 0.05646498300006897,
+              "steps_per_second": 652864.8029515031,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 23168
+            }
+          ]
+        },
+        {
+          "mode": "raw",
+          "batch": 128,
+          "median_sps": 655039.1996464257,
+          "samples": [
+            {
+              "seconds": 0.05637059900004715,
+              "steps_per_second": 653957.9258323859,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 23744
+            },
+            {
+              "seconds": 0.05627754800002549,
+              "steps_per_second": 655039.1996464257,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 23744
+            },
+            {
+              "seconds": 0.05539176899992526,
+              "steps_per_second": 665514.0405436363,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 23744
+            }
+          ]
+        },
+        {
+          "mode": "loop",
+          "batch": 1,
+          "median_sps": 180130.53746935943,
+          "samples": [
+            {
+              "seconds": 0.20871552100015833,
+              "steps_per_second": 176623.18462637014,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            },
+            {
+              "seconds": 0.20465158499996505,
+              "steps_per_second": 180130.53746935943,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            },
+            {
+              "seconds": 0.20429440999987492,
+              "steps_per_second": 180445.46593331933,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            }
+          ]
+        },
+        {
+          "mode": "loop",
+          "batch": 32,
+          "median_sps": 180996.58327215223,
+          "samples": [
+            {
+              "seconds": 0.20414754600005836,
+              "steps_per_second": 180575.27862710366,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            },
+            {
+              "seconds": 0.20367235300000175,
+              "steps_per_second": 180996.58327215223,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            },
+            {
+              "seconds": 0.201187549999986,
+              "steps_per_second": 183232.01410824162,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            }
+          ]
+        },
+        {
+          "mode": "loop",
+          "batch": 128,
+          "median_sps": 185153.15866357627,
+          "samples": [
+            {
+              "seconds": 0.21348535800007085,
+              "steps_per_second": 172676.94770892797,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            },
+            {
+              "seconds": 0.19674008900005902,
+              "steps_per_second": 187374.11468787605,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            },
+            {
+              "seconds": 0.19910003300014978,
+              "steps_per_second": 185153.15866357627,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 70121
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "first_trial_seconds": 0.025301799000089886,
+      "cases": [
+        {
+          "mode": "raw",
+          "batch": 1,
+          "median_sps": 596553.7273703335,
+          "samples": [
+            {
+              "seconds": 0.061205429999972694,
+              "steps_per_second": 602299.5018581921,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 33792
+            },
+            {
+              "seconds": 0.0618763410000156,
+              "steps_per_second": 595768.9062446454,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 33792
+            },
+            {
+              "seconds": 0.06179493700005878,
+              "steps_per_second": 596553.7273703335,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 33792
+            }
+          ]
+        },
+        {
+          "mode": "raw",
+          "batch": 32,
+          "median_sps": 642268.6691184269,
+          "samples": [
+            {
+              "seconds": 0.05838758999993843,
+              "steps_per_second": 631367.0422094639,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 25792
+            },
+            {
+              "seconds": 0.05739654099988911,
+              "steps_per_second": 642268.6691184269,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 25792
+            },
+            {
+              "seconds": 0.056844530000034865,
+              "steps_per_second": 648505.6697623745,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 25792
+            }
+          ]
+        },
+        {
+          "mode": "raw",
+          "batch": 128,
+          "median_sps": 635095.0156500903,
+          "samples": [
+            {
+              "seconds": 0.05637771100009559,
+              "steps_per_second": 653875.429599075,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 24560
+            },
+            {
+              "seconds": 0.0588043350001044,
+              "steps_per_second": 626892.5581750827,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 24560
+            },
+            {
+              "seconds": 0.05804485800013026,
+              "steps_per_second": 635095.0156500903,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 24560
+            }
+          ]
+        },
+        {
+          "mode": "loop",
+          "batch": 1,
+          "median_sps": 145398.45712773735,
+          "samples": [
+            {
+              "seconds": 0.25585753000018485,
+              "steps_per_second": 144080.1839991708,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            },
+            {
+              "seconds": 0.25185867899995174,
+              "steps_per_second": 146367.79699780393,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            },
+            {
+              "seconds": 0.2535377659999085,
+              "steps_per_second": 145398.45712773735,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            }
+          ]
+        },
+        {
+          "mode": "loop",
+          "batch": 32,
+          "median_sps": 148090.34618250508,
+          "samples": [
+            {
+              "seconds": 0.2552434730000641,
+              "steps_per_second": 144426.8077326731,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            },
+            {
+              "seconds": 0.24742915199999516,
+              "steps_per_second": 148988.1030671791,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            },
+            {
+              "seconds": 0.24892912300015269,
+              "steps_per_second": 148090.34618250508,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            }
+          ]
+        },
+        {
+          "mode": "loop",
+          "batch": 128,
+          "median_sps": 145733.25282539404,
+          "samples": [
+            {
+              "seconds": 0.25578622700004416,
+              "steps_per_second": 144120.34780900707,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            },
+            {
+              "seconds": 0.2529553089998444,
+              "steps_per_second": 145733.25282539404,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            },
+            {
+              "seconds": 0.24804563400016377,
+              "steps_per_second": 148617.81441384152,
+              "trial_starts": 1024,
+              "episodes": 12288,
+              "transitions": 36864,
+              "checksum": 57916
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "seconds": 5.270765355999856,
+  "peak_kib": 14712
+}
