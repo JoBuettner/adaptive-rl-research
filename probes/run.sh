@@ -11,4 +11,5 @@ for pair in cv:causalverse/src lockenv:OpenLock box:boxing-gym/src; do
     env=${pair%:*}
     PYTHONPATH="$base/${pair#*:}" "$base/$env/bin/python" -m "probes.$env" "$@"
 done
+PYTHONPATH="$base/causalverse/src" "$base/cv/bin/python" -m probes.response "$@"
 python3 -m probes.analyze "${1:-scratch/p12-smoke}"

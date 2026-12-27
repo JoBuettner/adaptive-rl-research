@@ -64,3 +64,7 @@ Next solve six abstract locks with two goals and an oriented path with raw bit c
 ## P12 · 23:49 UTC · finite diagnostics
 
 Two fixed probes already solve open-once in the six abstract locks. The optimum changes with the objective. Exact path values replayed with switching cut positions, immediate success feedback, free stopping, and the same write costs. Added an exploratory gate family to separate goal-directed prediction from searching an ordered line. Four-switch triple labels had only five distinct answer vectors. Five switches produced 60 distinct answer vectors. A naive exploratory sweep through six switches timed out, so use bitset enumeration on the five-switch census. This is a designed example with all budgets exposed. Greedy entropy ties are resolved optimally to strengthen the control. 27 repository tests and 82 CausalVerse unit and statistical tests passed.
+
+## P12 · 23:52 UTC · response diagnostic plan
+
+After seeing the aggregate results, check feedback use directly on the same 96 development worlds. Rerun the first two choices, replacing only the five new samples after the first experiment by independent episode-1 noise in the same world. Count changes to the second target and to the full action vs the original. Expect round robin to be invariant. EIG can change the next experiment even if aggregate performance gains are small. This is a sensitivity test, with no new score selection.
