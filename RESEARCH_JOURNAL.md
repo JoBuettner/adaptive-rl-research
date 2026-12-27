@@ -46,3 +46,7 @@ Official google-deepmind/dm_alchemy revision 68a26254b5c0f15e84fa0c15d66bf0c626e
 ## A1 smoke · 23:17–23:19 UTC
 
 All 88 official symbolic simulator tests passed on CPython 3.11.18, NumPy 1.23.5, with upstream deprecation warnings. Nine unmodified smoke episodes per policy (three per condition), 14,400 total steps. Initial results suggest substantial memory effects but uncertain probe effects. Locked plan in alchemy/plan.md. No changes to the earlier Relay study.
+
+## A1 · 2026-12-27 23:18–23:23 UTC · results/alchemy
+
+214928b, official 68a26254, alchemy/python.sh -m alchemy.study --study --out scratch/alchemy-a1. 128 seeds per condition as recorded in alchemy/plan.md. Two workers, 156.24 s, 614,400 transitions. Carry minus reset +53.96 and +51.91 on the two standard conditions. Direction alone recovered less than the 75% prediction. Targeted opening probes identified more pairs but missed the five-point threshold on both levels. Timing and descriptive constraint analysis at 3f36aef. A 128-world single-worker rotated carry run took 17.97 s. Clean source archive installed in 7.47 s and reproduced the nine-seed smoke CSV. Full study run once. See reports/alchemy.md for intervals, caveats, commands and an observed detour. No pending runs.

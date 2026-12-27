@@ -1,0 +1,19 @@
+{
+  "revision": "214928b85d2697c62f0301d8399fe3f04a8cb5a9",
+  "dirty": false,
+  "upstream": "68a26254b5c0f15e84fa0c15d66bf0c626ede8e0",
+  "python": "3.11.18",
+  "workers": 2,
+  "batch": 1,
+  "levels": {
+    "open": "perceptual_mapping_randomized",
+    "bottleneck": "perceptual_mapping_randomized_with_random_bottleneck",
+    "rotated": "perceptual_mapping_randomized_with_rotation_and_random_bottleneck"
+  },
+  "resets": 3072,
+  "trials": 30720,
+  "transitions": 614400,
+  "seconds": 156.23833361500056,
+  "peak_child_kib": 87140,
+  "peak_parent_kib": 88932
+}

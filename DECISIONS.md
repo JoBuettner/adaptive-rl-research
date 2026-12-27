@@ -23,3 +23,7 @@ P1 gave weak separation. Add public values 4, 8, 16 with probabilities 1/2, 1/4,
 ## D004 · 2026-12-27 · Exhaust rules and separate three costs
 
 A complete rule census fits at n=4 and 6. Average repeated fresh tapes within each labeled assignment. Check sensitivity to reflection clusters and report Monte Carlo uncertainty separately from across-rule variation. Use the same price and two scans for both sides of the timing intervention. On ordinary trials keep the natural flexibility to save tickets, count all costs and compare against inspection scripts. Give the empirical shortcut only public feedback from even worlds. Do not tune a learner.
+
+## D005 · 2026-12-27 · Retain complementary diagnostics
+
+A1 demonstrated a large return to carrying information in Symbolic Alchemy, but targeted direction probes produced no clear return gain. Keep the official bottleneck distribution alongside Relay for review. Stratify by constraint count and retain explicit information-cost interventions. Standard scores alone cannot distinguish causal reasoning from table memory. No freeze, final sample or learner selection.

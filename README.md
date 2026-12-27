@@ -73,3 +73,7 @@ python3 tools/plot.py
 ```
 
 The plotting script regenerates the SVG from the tracked summary files with standard-library Python. See [the report](reports/benchmark.md) for all comparisons and limitations.
+
+## Symbolic Alchemy comparison
+
+The [separate CPU study](reports/alchemy.md) evaluates the official DeepMind simulator, including memory ablations, paired experiments and a privileged finite-inventory planner. Use its [isolated setup](alchemy/README.md). Relay itself still needs only the Python standard library.

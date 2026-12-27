@@ -11,3 +11,5 @@
 ## Symbolic Alchemy follow-up
 
 Started 2026-12-27 23:13 UTC, using 00:15 UTC as a conservative local stop. Local follow-up from d4870c3. Check unmodified upstream, CPU cost including resets and whether simple public memory explains the scores. No new remote write requested. Keep Relay results unchanged.
+
+Completed A1 around 23:23 UTC. [Report](reports/alchemy.md) and [setup](alchemy/README.md). Run `./alchemy/setup.sh`, `./alchemy/python.sh -m unittest alchemy.test_alchemy` and `./alchemy/python.sh -m alchemy.study`. All 88 upstream symbolic tests, four local checks and 18 Relay tests passed. A1 and timing seeds are exposed. No pending runs. Keep Relay for priced exploration and Alchemy for transfer and planning. Next review the null targeted-probe result before choosing a primary exploration metric. Follow-up commits are local. Last verified remote d4870c3, so the remote checkpoint verifier will report a difference until an authorized push.
