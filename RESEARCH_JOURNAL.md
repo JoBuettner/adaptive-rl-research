@@ -22,3 +22,7 @@ Expected cheap coverage to be vulnerable to wasted scans. In fact rush (scan any
 ## P1 · 2026-12-27 22:21 UTC · results/capped
 
 From 056fb38 added two public tickets, one consumed per scan. Reused the P0 development tapes with python -m relay.pilot and the same nine policies. Seven tests passed. Means at n=4/6 were 67.09/55.58 active, 65.76/52.76 rush, 67.08/54.80 script and 65.55/55.01 cheap. The cap did weaken rush but adaptive inspection remained close to simple price rules. This did not resolve the problem. Keep the cap and test variation in public order value, including an explicit high-value script as a challenge.
+
+## P2 · 2026-12-27 22:22–22:27 UTC · candidate development
+
+From bcf0503 added variable stakes and public price/value attacks. Same 500 development tapes per size. Active vs tariff 68.53 vs 66.67 at four, 56.90 vs 54.71 at six. Timed vs fixed 61.37 vs 58.72 and 53.30 vs 49.59. No held-out performance inspected. Chose this configuration for validation. Added a more stringent premium timing control, no-scan edge table, miss ablation, frozen empirical shortcut, triangle and horizon interventions. The direct posterior checks, smoke and 17 tests pass. First quick timing attempt was rejected for an invalid third inspection in raw mode. Corrected the synthetic action tape, then reran successfully. All timings to be remeasured on a clean revision.

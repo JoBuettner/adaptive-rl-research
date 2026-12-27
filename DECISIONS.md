@@ -19,3 +19,7 @@ Unlimited inspections let an acquire-once script come close to active play. Keep
 ## D003 · 2026-12-27 · Vary delivery stakes
 
 P1 gave weak separation. Add public values 4, 8, 16 with probabilities 1/2, 1/4, 1/4, preserving mean delivery value 8. Use a separate stream so old orders stay paired. This varies the value of expertise within a trial without further latent variables. The danger is shifting the shortcut from coverage to a public price rule. Test that directly. Keep the exact repeated-order case at 8.
+
+## D004 · 2026-12-27 · Exhaust rules and separate three costs
+
+A complete rule census fits at n=4 and 6. Average repeated fresh tapes within each labeled assignment. Check sensitivity to reflection clusters and report Monte Carlo uncertainty separately from across-rule variation. Use the same price and two scans for both sides of the timing intervention. On ordinary trials keep the natural flexibility to save tickets, count all costs and compare against inspection scripts. Give the empirical shortcut only public feedback from even worlds. Do not tune a learner.

@@ -14,6 +14,7 @@ class Order(NamedTuple):
     shift: int
     fee: int
     gear: int  # revealed only after the first move
+    bounty: int = 8
 
 
 class World(NamedTuple):
@@ -34,6 +35,7 @@ class Observation(NamedTuple):
     dial: int = 0
     gear: int = 0
     tickets: int = 2
+    bounty: int = 8
 
 
 class Step(NamedTuple):
@@ -51,6 +53,7 @@ def draw(n: int, horizon: int, split: str, key: str, fee=None) -> World:
     tape = Random('tape/' + key)
     clocks = [0] + [rules.randrange(4) for _ in range(n)]
     clocks[-1] ^= (sum(clocks) % 2) ^ int(split == 'odd')
+    stakes = Random('stakes/' + key)
     orders = []
     for _ in range(horizon):
         src = tape.randrange(n + 1)
@@ -59,7 +62,8 @@ def draw(n: int, horizon: int, split: str, key: str, fee=None) -> World:
         shift = tape.randrange(4) if tape.getrandbits(1) else 0
         price = tape.choice(FEES)
         gear = tape.choice((1, 1, 1, -1))
-        orders.append(Order(src, dst, shift, price if fee is None else fee, gear))
+        orders.append(Order(src, dst, shift, price if fee is None else fee, gear,
+                            stakes.choice((4, 4, 8, 16))))
     return World(tuple(clocks), tuple(orders))
 
 
@@ -72,7 +76,9 @@ def move(dial, action, gear):
 
 
 def actions(obs):
-    return range(3 if obs.phase == INSPECT and obs.tickets else (1 if obs.phase == INSPECT else 2))
+    if obs.phase == INSPECT:
+        return range(3 if obs.tickets else 1)
+    return range(2)
 
 
 class Trial:
@@ -82,9 +88,10 @@ class Trial:
         if (len(world.clocks) < 2 or world.clocks[0] != 0 or not world.orders
                 or any(c not in range(4) for c in world.clocks)):
             raise ValueError('invalid clocks or empty tape')
-        for s, d, shift, price, gear in world.orders:
+        for s, d, shift, price, gear, bounty in world.orders:
             if (not 0 <= s < len(world.clocks) or not 0 <= d < len(world.clocks)
-                    or s == d or shift not in range(4) or price not in FEES or gear not in (-1, 1)):
+                    or s == d or shift not in range(4) or price not in FEES or gear not in (-1, 1)
+                    or bounty not in (4, 8, 16)):
                 raise ValueError('invalid order')
         self._world = world
         self._tickets = 2
@@ -92,8 +99,9 @@ class Trial:
 
     def _start(self, i):
         w = self._world
-        s, d, shift, price, _ = w.orders[i]
-        return Observation(len(w.clocks) - 1, len(w.orders), i, s, d, shift, price, tickets=self._tickets)
+        s, d, shift, price, _, bounty = w.orders[i]
+        return Observation(len(w.clocks) - 1, len(w.orders), i, s, d, shift, price,
+                           tickets=self._tickets, bounty=bounty)
 
     def step(self, action: int) -> Step:
         o = self.obs
@@ -114,4 +122,4 @@ class Trial:
         hit = move(o.dial, action, o.gear) == goal(self._world.clocks, o)
         end = o.episode + 1 == o.horizon
         self.obs = None if end else self._start(o.episode + 1)
-        return Step(self.obs, 8 * hit, True, end)
+        return Step(self.obs, o.bounty * hit, True, end)
