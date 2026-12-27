@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which experiment next? · Adaptive RL</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#172e35;--teal:#086956;--gold:#a74813;--line:#d6ded8;margin:auto;max-width:1020px;padding:4vw 24px;color:var(--ink);background:#f6f7f2;font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p{margin:0 0 .65em}h1,h2{font:500 clamp(32px,5vw,54px)/1.07 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:18px}
+p{max-width:78ch}section{margin:38px 0}
+small,.kicker{font:600 12px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#446364}
+.kicker{margin:12px 0}article,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.grid,.control{display:flex;gap:16px;flex-wrap:wrap}
+.grid>*{flex:1 1 330px}.control{align-items:center;margin:20px 0;gap:14px 26px}
+select,input{font:inherit;color:inherit;accent-color:var(--teal);vertical-align:middle}
+select{background:white;border:1px solid #879f99;border-radius:6px;padding:7px;max-width:100%}
+label{font-weight:600}output{font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.step{font:600 14px/1.6 monospace;border-radius:6px;text-align:center;padding:4px;background:#eff2ed}
+.on{background:#d7f0e2;color:#09564b}.off{color:#5d5150;background:#f2ece6}
+strong{font-variant-numeric:tabular-nums}.active{color:var(--teal)}.fixed{color:var(--gold)}
+#clue{border-left:3px solid var(--teal);padding-left:12px;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:7px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:none}.scale{display:flex;align-items:end;gap:4px;height:135px;margin:16px 0 0}
+.band{flex:1;height:100%;display:flex;align-items:end;justify-content:center;gap:2px;position:relative}
+.bar{width:30%;background:var(--teal);border-radius:3px 3px 0 0}.bar:first-child{background:var(--gold)}
+.band span{position:absolute;bottom:-24px;font:13px monospace}
+.note,footer{font-size:14px;color:#425c5e}
+@media(max-width:550px){body{padding:20px 14px}.panel,article{padding:12px}th,td{padding:5px 2px;font-size:13px}select{font-size:14px}}
+</style>
+<header><div class="kicker">Adaptive RL research &nbsp; / &nbsp; Exact diagnostics</div>
+<h1>Which experiment next?</h1>
+<p>Five switches control a lamp. Experiment with pairs, then predict the lamp for all ten triples. One switch combines with two others through AND and OR gates. Two switches have no effect. All 60 possible rules start equally likely.</p></header>
+<section>
+<h2>Follow the evidence</h2>
+<p>Both strategies get up to eight experiments and the same inference rule. The fixed strategy chooses its entire list in advance. The adaptive strategy can replace an uninformative test after seeing the results so far.</p>
+<div class="control"><label>Hidden rule &nbsp;<select id="rule"></select></label>
+<label>After <output id="number"></output> tests &nbsp;<input id="step" type="range" min="0" max="8" value="8"></label></div>
+<div class="grid" id="replay" aria-live="polite"></div>
+<p id="clue"></p>
+<p class="note">The rule selector is for you. The strategies only see their own experiments. The examples below each trace are rules still consistent with those observations. Slide back to see the next choice before its outcome.</p>
+</section>
+<section>
+<h2>How much does the budget matter?</h2>
+<p>Each budget has its own optimal strategy. A one-step information heuristic picks the test that splits the remaining rules most evenly. Ties favor the best future score.</p>
+<div class="panel">
+<label>Score &nbsp;<select id="metric"><option value="all">All ten predictions correct</option><option value="per_prediction">Share of correct predictions</option></select></label>
+<div class="scale" id="bars" aria-hidden="true"></div>
+<p class="note" style="text-align:center;margin:28px 0 16px">Pair experiments allowed · bars run from 0 to 100%</p>
+<table><thead><tr><th>Tests</th><th class="fixed">Best fixed</th><th>One-step</th><th class="active">Best adaptive</th></tr></thead><tbody id="counts"></tbody></table>
+</div></section>
+<section>
+<h2>When is a probe worth its price?</h2>
+<p>In a separate task, one of seven sites drives a line of lamps. A probe shows how far a pulse travels. Each job requires turning on the line and then switching off a specified tail. Starting a job costs 1/60. Success pays one. The agent can use every earlier success or failure.</p>
+<div class="control"><label>Jobs &nbsp;<select id="jobs"><option>1</option><option>4</option></select></label>
+<label>Probe price &nbsp;<select id="price"><option value="6">0.10</option><option value="30">0.50</option></select></label></div>
+<div class="panel"><table><thead><tr><th>Allowed probes</th><th>First move</th><th>Mean probes</th><th>Net return</th></tr></thead><tbody id="costs"></tbody></table></div>
+<p class="note" style="margin-top:12px">The two-site menu can choose timing and order freely after preselecting two locations. The adaptive agent can choose any two sites as evidence arrives. Both can stop early.</p></section>
+<footer>Exhaustive calculations under uniform priors. These examples test behavior. They cannot establish which internal reasoning process a policy uses.</footer>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+data.worlds.forEach((w,i)=>el('rule').add(new Option(w.label,i)));
+el('rule').value=data.worlds.findIndex(w=>w.label==='A OR (D AND E)');
+function replay(){
+ const world=data.worlds[+el('rule').value], n=+el('step').value;
+ el('number').value=n;
+ let uncertain=[];
+ el('replay').innerHTML=[data.fixed,world.plan].map((plan,i)=>{
+   const tests=plan.slice(0,n);
+   const still=data.worlds.filter(w=>tests.every(q=>w.response[q]===world.response[q]));
+   const unknown=data.targets.filter(q=>still.some(w=>w.response[q]!==world.response[q]));
+   uncertain.push(unknown);
+   const chips=tests.map(q=>'<div class="step '+(world.response[q]?'on':'off')+'">'+q+(world.response[q]?' on':' off')+'</div>').join('');
+   const next=still.length===1?'Rule identified':n<8?'Next pair · '+plan[n]:'Budget exhausted';
+   return '<article><h3 class="'+(i?'active':'fixed')+'">'+(i?'Adaptive sequence':'Fixed sequence')+'</h3><strong>'+still.length+' of 60 rules remain</strong><div class="steps">'+chips+'</div><p>'+next+'</p><p class="note">'+still.slice(0,3).map(w=>w.label).join('<br>')+(still.length>3?'<br>…':'')+'</p></article>';
+ }).join('');
+ const q=uncertain[0].find(x=>!uncertain[1].includes(x));
+ el('clue').textContent=q?'For '+q+', the fixed evidence still fits both outcomes. The adaptive evidence implies the lamp is '+(world.response[q]?'on.':'off.'):uncertain[0].length===0?'Both strategies have enough evidence for every triple.':'The fixed and adaptive strategies still have '+uncertain[0].length+' and '+uncertain[1].length+' uncertain triples, respectively.';
+}
+function curves(){
+ const rows=data.curves[el('metric').value];
+ el('bars').innerHTML=rows.map(r=>'<div class="band">'+[r.fixed,r.adaptive].map(v=>'<div class="bar" style="height:'+100*v/r.denom+'%"></div>').join('')+'<span>'+r.k+'</span></div>').join('');
+ el('counts').innerHTML=rows.map(r=>'<tr><td>'+r.k+'</td>'+[r.fixed,r.greedy,r.adaptive].map(x=>'<td>'+x+'/'+r.denom+'</td>').join('')+'</tr>').join('');
+}
+function number(s){const [a,b=1]=s.split('/');return (a/b).toFixed(3)}
+function costs(){
+ const names={passive:'None',menu:'Two-site menu',adaptive:'Adaptive'};
+ el('costs').innerHTML=data.online.filter(r=>r.h==el('jobs').value&&r.price_ticks==el('price').value).map(r=>'<tr><td>'+names[r.mode]+'</td><td>'+(r.first==='write'?'Start job':'Probe')+'</td><td>'+number(r.probes)+'</td><td>'+number(r.net)+'</td></tr>').join('');
+}
+el('rule').onchange=el('step').oninput=replay;
+el('metric').onchange=curves;
+el('jobs').onchange=el('price').onchange=costs;
+replay();curves();costs();
+</script>
+</html>

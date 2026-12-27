@@ -121,3 +121,15 @@ class PairedEvidence(unittest.TestCase):
             arms = {r["policy"]: r for r in rows if int(r["seed"]) == i}
             self.assertEqual(len(arms), 4)
             self.assertEqual(len({a["max_truth"] for a in arms.values()}), 1)
+
+    def test_response_replays_original_first_two_actions(self):
+        plans = {(r["index"], r["policy"]): r["plan"].split()
+                 for r in read(RESULTS, "causalverse")}
+        rows = read(RESULTS, "response")
+        self.assertEqual(len({(r["index"], r["policy"]) for r in rows}), 192)
+        for r in rows:
+            self.assertEqual(plans[r["index"], r["policy"]][:2],
+                             [r["first"], r["original"]])
+            if r["policy"] == "round_robin":
+                self.assertEqual(r["original"], r["alternate"])
+        self.assertEqual(sum(r["original"] != r["alternate"] for r in rows), 56)

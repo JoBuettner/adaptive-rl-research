@@ -1,0 +1,22 @@
+{
+  "worlds": 96,
+  "episodes": 384,
+  "master_seed": 301,
+  "split": "val",
+  "episode": 0,
+  "alternate_batch_episode": 1,
+  "round_robin": {
+    "target_changes": 0,
+    "action_changes": 0
+  },
+  "eig": {
+    "target_changes": 33,
+    "action_changes": 56
+  },
+  "loop_s": 20.077157190000435,
+  "imports_s": 0.3075682919998144,
+  "peak_kib": 59744,
+  "python": "3.12.14",
+  "study": true,
+  "upstream": "1363d900927ccf1144c46d1cc8ba7ff38b083214"
+}
