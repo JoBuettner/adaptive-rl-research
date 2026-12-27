@@ -1,0 +1,394 @@
+{
+  "all": [
+    {
+      "k": 0,
+      "denom": 60,
+      "fixed": 1,
+      "schedule": [],
+      "random_fixed": "1",
+      "greedy": 1,
+      "adaptive": 1
+    },
+    {
+      "k": 1,
+      "denom": 60,
+      "fixed": 2,
+      "schedule": [
+        "AB"
+      ],
+      "random_fixed": "2",
+      "greedy": 2,
+      "adaptive": 2
+    },
+    {
+      "k": 2,
+      "denom": 60,
+      "fixed": 4,
+      "schedule": [
+        "AB",
+        "AC"
+      ],
+      "random_fixed": "4",
+      "greedy": 4,
+      "adaptive": 4
+    },
+    {
+      "k": 3,
+      "denom": 60,
+      "fixed": 8,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD"
+      ],
+      "random_fixed": "8",
+      "greedy": 8,
+      "adaptive": 8
+    },
+    {
+      "k": 4,
+      "denom": 60,
+      "fixed": 16,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "BC"
+      ],
+      "random_fixed": "211/14",
+      "greedy": 16,
+      "adaptive": 16
+    },
+    {
+      "k": 5,
+      "denom": 60,
+      "fixed": 26,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD"
+      ],
+      "random_fixed": "1037/42",
+      "greedy": 29,
+      "adaptive": 30
+    },
+    {
+      "k": 6,
+      "denom": 60,
+      "fixed": 36,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CE"
+      ],
+      "random_fixed": "1481/42",
+      "greedy": 42,
+      "adaptive": 42
+    },
+    {
+      "k": 7,
+      "denom": 60,
+      "fixed": 46,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "CE"
+      ],
+      "random_fixed": "183/4",
+      "greedy": 53,
+      "adaptive": 53
+    },
+    {
+      "k": 8,
+      "denom": 60,
+      "fixed": 55,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD"
+      ],
+      "random_fixed": "55",
+      "greedy": 60,
+      "adaptive": 60
+    },
+    {
+      "k": 9,
+      "denom": 60,
+      "fixed": 60,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE"
+      ],
+      "random_fixed": "60",
+      "greedy": 60,
+      "adaptive": 60
+    },
+    {
+      "k": 10,
+      "denom": 60,
+      "fixed": 60,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE",
+        "DE"
+      ],
+      "random_fixed": "60",
+      "greedy": 60,
+      "adaptive": 60
+    }
+  ],
+  "per_prediction": [
+    {
+      "k": 0,
+      "denom": 600,
+      "fixed": 390,
+      "schedule": [],
+      "random_fixed": "390",
+      "greedy": 390,
+      "adaptive": 390
+    },
+    {
+      "k": 1,
+      "denom": 600,
+      "fixed": 402,
+      "schedule": [
+        "AB"
+      ],
+      "random_fixed": "402",
+      "greedy": 402,
+      "adaptive": 402
+    },
+    {
+      "k": 2,
+      "denom": 600,
+      "fixed": 427,
+      "schedule": [
+        "AB",
+        "AC"
+      ],
+      "random_fixed": "1274/3",
+      "greedy": 425,
+      "adaptive": 427
+    },
+    {
+      "k": 3,
+      "denom": 600,
+      "fixed": 459,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD"
+      ],
+      "random_fixed": "909/2",
+      "greedy": 451,
+      "adaptive": 461
+    },
+    {
+      "k": 4,
+      "denom": 600,
+      "fixed": 492,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE"
+      ],
+      "random_fixed": "3371/7",
+      "greedy": 484,
+      "adaptive": 502
+    },
+    {
+      "k": 5,
+      "denom": 600,
+      "fixed": 515,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD"
+      ],
+      "random_fixed": "21425/42",
+      "greedy": 525,
+      "adaptive": 539
+    },
+    {
+      "k": 6,
+      "denom": 600,
+      "fixed": 552,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "BC",
+        "BD",
+        "CD"
+      ],
+      "random_fixed": "3779/7",
+      "greedy": 562,
+      "adaptive": 570
+    },
+    {
+      "k": 7,
+      "denom": 600,
+      "fixed": 567,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE"
+      ],
+      "random_fixed": "562",
+      "greedy": 584,
+      "adaptive": 587
+    },
+    {
+      "k": 8,
+      "denom": 600,
+      "fixed": 588,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD"
+      ],
+      "random_fixed": "1756/3",
+      "greedy": 600,
+      "adaptive": 600
+    },
+    {
+      "k": 9,
+      "denom": 600,
+      "fixed": 600,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE"
+      ],
+      "random_fixed": "600",
+      "greedy": 600,
+      "adaptive": 600
+    },
+    {
+      "k": 10,
+      "denom": 600,
+      "fixed": 600,
+      "schedule": [
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "BC",
+        "BD",
+        "BE",
+        "CD",
+        "CE",
+        "DE"
+      ],
+      "random_fixed": "600",
+      "greedy": 600,
+      "adaptive": 600
+    }
+  ],
+  "example": [
+    {
+      "world": [
+        "A",
+        "BC",
+        "OR"
+      ],
+      "steps": [
+        [
+          "AB",
+          true,
+          21
+        ],
+        [
+          "AC",
+          true,
+          9
+        ],
+        [
+          "AD",
+          true,
+          6
+        ],
+        [
+          "BC",
+          true,
+          1
+        ]
+      ]
+    },
+    {
+      "world": [
+        "A",
+        "BC",
+        "AND"
+      ],
+      "steps": [
+        [
+          "AB",
+          true,
+          21
+        ],
+        [
+          "AC",
+          true,
+          9
+        ],
+        [
+          "AD",
+          false,
+          3
+        ],
+        [
+          "BC",
+          false,
+          1
+        ]
+      ]
+    }
+  ]
+}
