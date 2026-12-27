@@ -42,3 +42,7 @@ Fresh local clone of d04967b, empty venv without pip. Ran 18 unit tests, smoke w
 ## A0 · 2026-12-27 23:13 UTC · installation
 
 Official google-deepmind/dm_alchemy revision 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0. Use the source and build its protobufs directly because legacy setup.py imports imp. Initial environment lacked dm-tree, then dm-env-rpc generated messages required a newer protobuf. Pinned compatible dependencies. CPython 3.12 with NumPy 1.26 ran the ordinary simulator but gave ten upstream test errors (np.stack on generators in observer code). Moved to isolated CPython 3.11 and NumPy 1.23.5 without modifying upstream. Initial timings suggest graph sampling dominates the cost of random bottleneck resets. Check reference comparisons and measured throughput before choosing a primary task.
+
+## A1 smoke · 23:17–23:19 UTC
+
+All 88 official symbolic simulator tests passed on CPython 3.11.18, NumPy 1.23.5, with upstream deprecation warnings. Nine unmodified smoke episodes per policy (three per condition), 14,400 total steps. Initial results suggest substantial memory effects but uncertain probe effects. Locked plan in alchemy/plan.md. No changes to the earlier Relay study.
