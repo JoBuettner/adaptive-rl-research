@@ -27,3 +27,7 @@ A complete rule census fits at n=4 and 6. Average repeated fresh tapes within ea
 ## D005 · 2026-12-27 · Retain complementary diagnostics
 
 A1 demonstrated a large return to carrying information in Symbolic Alchemy, but targeted direction probes produced no clear return gain. Keep the official bottleneck distribution alongside Relay for review. Stratify by constraint count and retain explicit information-cost interventions. Standard scores alone cannot distinguish causal reasoning from table memory. No freeze, final sample or learner selection.
+
+## D006 · 2026-12-27 · Separate feedback use from feedback value
+
+Keep CausalVerse for external causal inference checks. Retain the five- and eight-probe Boolean tasks and the path price and horizon switches as exact diagnostic tests. EIG changed its next action in 56 of 96 response replays, while the mean advantage over a fixed cycle missed both practical thresholds. Perfect lock coverage and the unstable location loss rule out those particular scores as our sole criterion. The finite tasks can be scripted. No release decision or further environment construction in Phases 1 and 2.

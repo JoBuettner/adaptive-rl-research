@@ -4,6 +4,10 @@ A courier gets twelve orders, two inspection tickets and a dial. Which station c
 
 See the [study report](reports/benchmark.md), [locked validation plan](reports/plan.md) and [handoff](PROGRESS.md). [START_HERE.md](START_HERE.md) describes the original starter. This research branch includes the implementation.
 
+## Follow-up studies
+
+[Which experiments need feedback?](reports/probes.md) compares OpenLock, CausalVerse and BoxingGym, then solves three small causal tasks exactly. [Run the diagnostics and build the interactive walkthrough](probes/README.md). See the [Symbolic Alchemy study](reports/alchemy.md) for the earlier memory and transfer comparison.
+
 ## Run
 
 From the repository root on Linux, CPython 3.12.14 as measured. Standard library only, no installation, credentials, data download or service. For isolation run `python3 -m venv --without-pip .venv` and use `.venv/bin/python` in place of `python3`. Keep one process. Do not pass -O since integrity checks use assertions.
