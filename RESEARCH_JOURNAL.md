@@ -72,3 +72,7 @@ After seeing the aggregate results, check feedback use directly on the same 96 d
 ## P12 · 23:55 UTC · reproduction and disposition
 
 At 5d336a4 the three original CSVs and summary reproduced from a clean archive in 70.24 seconds after setup. At 9c09a73 the additional response diagnostic changed 56 actions including 33 targets across the 96 EIG replays. Round robin was invariant. At 228cb28 another clean source archive fetched all upstream revisions and recreated environments with a shared uv cache (4.97 s), passed 28 repository tests, ran smoke (10.31 s), then reproduced all four CSVs and summary byte for byte (94.49 s). The original two-action prefixes matched the ten-round study. Checked the offline walkthrough using Chromium with the rendered document supplied in memory, all 60 rules, alternate score, step slider, price and horizon controls. No upstream source changes. The evidence supports a diagnostic suite. It cannot certify internal reasoning or generalization to held-out rule families.
+
+## 3A · 2026-12-28 01:14 UTC
+
+Local branch codex/mechanism. Scalar implementation, three hand-built worlds and inspector. All 31 unittest cases passed. Recovery replay succeeded on the last step after an initial lockout and one reset. The user-selected single objective and optional resets supersede the earlier multiple-order protocol. No exposed gate polarities.
