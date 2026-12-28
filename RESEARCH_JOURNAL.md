@@ -284,3 +284,7 @@ All 336 blocks, scalar checks, paired counts and graph shape checks passed. Firs
 ## M16 started 06:06:32 UTC
 
 Used a spare process for the fixed ceiling. Added the three-way scalar replay at 06:07:48 UTC as each orientation becomes available. The smaller scalar comparison and all nine path tests passed. M8 is finishing on the other two CPU equivalents. Next check the feasibility of an exact fixed ceiling on random eight-label trees as a stronger independent challenge to the V2 result.
+
+## 06:14 UTC · V4 lock
+
+After the library comparison, check an unrestricted fixed ceiling on independent layouts and ask separately if a flexible continuation and the V2 greedy policy can beat it. The optional native helper agrees with the existing solver at every deadline from 3–12 on four small cases. The count of 2,091,199 subsets agrees with an independent sum of binomial coefficients. One development smoke on the V2 pilot seeds took 43 seconds while other jobs ran. [Locked protocol](reports/fixed-validation.md). Full run queued after the M16 fixed-list worker to limit simultaneous CPU use.

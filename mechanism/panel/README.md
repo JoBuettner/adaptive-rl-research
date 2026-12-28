@@ -163,3 +163,5 @@ python -m mechanism.panel.frontier --bounds scratch/two-references --root scratc
 ```
 
 The masks in replay.csv put trial zero in the low bit, using settings in lexicographic order then prior.assignments. The default comparison uses the committed M15 depth.csv.
+
+See [V4](../../reports/fixed-validation.md) for the optional larger fixed-list audit on fresh eight-label trees. Its counting helper needs a C++17 compiler. The environment and learners do not depend on it.

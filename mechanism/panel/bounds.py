@@ -13,8 +13,8 @@ from mechanism.panel.prior import Prior, sweep, winning
 
 def observations(prior, targets):
     """Pack production label and all readings into one unsigned word per system."""
-    if len(prior.queries) > 20:
-        raise ValueError("exhaustive bound supports at most five sensors")
+    if len(prior.queries) > 28:
+        raise ValueError("packed data supports at most seven sensors")
     n = prior.all.bit_count()
 
     def column(b):
@@ -89,6 +89,8 @@ def fixed_subsets(rows, size, *, omit_zero=False):
 
     If the entire 00 sweep is known, omit those redundant queries.
     """
+    if size > 20:
+        raise ValueError("NumPy subset enumeration supports at most five sensors")
     routes = [tours(tuple(p for p in range(4) if j & (1 << p))) for j in range(16)]
     travel = np.array([v[0] for v in routes])
     choices = np.arange(1 << size, dtype=np.uint32)
