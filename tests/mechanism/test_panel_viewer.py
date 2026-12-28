@@ -19,6 +19,12 @@ class PanelViewer(unittest.TestCase):
 
     def test_examples(self):
         data, _ = json.JSONDecoder().raw_decode(self.solver.split("const D=", 1)[1])
+        left, right = data["long"]
+        self.assertEqual(left["steps"][:8], right["steps"][:8])
+        self.assertEqual(left["steps"][8], ["READ EF", "11", 0, 52])
+        self.assertEqual(right["steps"][8], ["READ EF", "11", 1, 16])
+        self.assertEqual(left["values"]["AB at 11"], 39)
+        self.assertEqual(right["values"]["DE at 10"], 16)
         self.assertEqual(len(data["panels"]), 64)
         self.assertEqual(len(data["curves"]), 15)
         a, b = (data["examples"][k] for k in ("same", "novel"))

@@ -17,10 +17,13 @@ Open `lab.html` in a browser. Try a few readings, open **Which action is worth t
 |---|---|---:|---:|---:|
 | How does the hardware work? | tiny.toml | 3 | 8 | 1 |
 | Does the best next experiment depend on feedback? | path.toml | 3 | 9 | 1 |
-| Can the agent combine evidence along a longer path? | long_path.toml | 6 | 20 | 1 |
+| Does it revise a longer plan as evidence arrives? | path_6x15.toml | 6 | 15 | 1 |
+| How strong is a single revision after a sweep? | long_path.toml | 6 | 20 | 1 |
 | What survives a change of goal? | transfer.toml | 8 | 12 | 6 |
 
-This branch contains development studies. The previous environments and their original commands follow.
+Run `python -m mechanism.panel.demo --long` or open **Longer task** in the lab to see which reading changes the best next instrument. For random-tree experiments use [fresh private rules](mechanism/panel/README.md#controlling-memorization-of-training-layouts) to avoid the fixed-bank shortcut.
+
+This branch contains development and public validation studies. The previous environments and their original commands follow.
 
 # Mechanism · test-time adaptation
 

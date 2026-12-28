@@ -283,3 +283,44 @@ Shorter deadlines give an informative lead. On the six-label, two-reference task
 | 18 | 95.22% | 98.36% | 3.14 |
 
 This is an **exploratory** band selected after looking at the curves. The benefit at 15 actions with one reference was only 1.33 points. The comparison holds the first five measurements fixed. It cannot rule out a better two-stage approach with another initial set. [All 1,944 orientation and budget rows](../results/adaptation/structure/depth.csv) · [Timings](../results/adaptation/structure/depth_runtime.csv) · [Code](../mechanism/panel/depth.py). One process, 40m38s, 73 MiB peak RSS.
+
+## M16 · a harder test of experiment selection
+
+**Try [the six-label, 15-action preset](../configs/panel/path_6x15.toml)** or run `python -m mechanism.panel.demo --long`. This is the strongest small case found in development for checking whether the next experiment depends on feedback. Its selection was informed by M15. It remains exposed.
+
+| Strategy | Successes out of 81,920 | Success rate | Mean readings |
+|---|---:|---:|---:|
+| Blind delivery | 20,480 | 25.00% | 0 |
+| Best fixed list for each layout | 55,552 | 67.81% | 10.08 |
+| One new list after reading every instrument at 00 | 63,008 | 76.91% | 9.95 |
+| Free experimental choices after the same sweep | 70,140 | 85.62% | 10.05 |
+
+A decision tree with a fixed first sweep beats **every fixed list of physical tests** by at least 17.81 points on average. Its advantage ranges from 16.60 to 18.67 points across the 32 orientations. The last two methods choose roughly the same number of readings, and give an 8.71-point contrast for repeated revision after a common prefix. This comparison does not bound all possible two-stage strategies. A simpler adaptive method is much weaker. Skipping predictable readings scores 62.40% and greedy acquisition 68.76%. Both trail the best fixed list at 16 actions.
+
+### An example where the next instrument changes
+
+Take an all-forward path with order AF. At 00 the readings on AB, BC, CD, DE, EF are 1, 1, 0, 0, 0. Of 2,560 possible hidden systems, 88 remain. Change X to one, read CD again and see it light. Change Y to one. The ninth action reads EF at 11. There are now six actions left.
+
+| EF result | Systems left | Best delivery without another reading | Read AB at 11 | Change Y and read DE at 10 |
+|---|---:|---:|---:|---:|
+| Dark | 52 | 16 | **39** | 25 |
+| Lit | 16 | 10 | 14 | **16** |
+
+Entries are achievable wins with optimal play after the indicated choice. An EF light makes paying for a dial change worthwhile. This history occurs on 68 of the 2,560 systems for this orientation and reference policy. The [worked pair](../mechanism/panel/demo.py) illustrates the two branches. Both finish successfully, with different final deliveries. Neither world is revealed to the policy.
+
+The fixed optimum uses the M6 proof with two absolute instruments and the full 15-action budget. We also replayed all three reference strategies through the scalar environment, 245,760 trajectories and 3,471,762 paid steps. All scores matched. Fixed enumeration took 32m14s and scalar verification 38m05s, one CPU process each, overlapping other studies. [All fixed bounds and scripts](../results/adaptation/frontier/bounds.csv) · [Paired masks, readings and costs](../results/adaptation/frontier/replay.csv) · [Replay timing](../results/adaptation/frontier/timing.csv) · [Reproduction](../mechanism/panel/README.md#strong-controls-on-the-shorter-six-label-path).
+
+## M17 · when the layout identifies the training world
+
+Reevaluate the 48 M8 random-tree checkpoints greedily on the original 512 training trials. Keep the public wiring, goal sequence and deadlines identical. First redraw all private factors independently. Separately complement every preferred bit with sensor types unchanged. In a valid training distribution the initial layout alone should give no clue about the required settings. In a finite bank a distinctive layout can identify a particular answer.
+
+| Task | Model | Original | New rules | All bits flipped | Original minus new | Fit margin | Draw margin |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Four labels, 3 orders | GRU | 2.192 | .763 | .397 | 1.429 | .086 | .069 |
+| Four labels, 3 orders | MLP | 1.600 | .743 | .543 | .856 | .121 | .081 |
+| Eight labels, 6 orders | GRU | 3.649 | 1.485 | .740 | 2.164 | .151 | .094 |
+| Eight labels, 6 orders | MLP | 3.985 | 1.504 | .708 | 2.481 | .082 | .118 |
+
+All four declines exceed .10 per order. The new-rule scores are close to blind guessing. Complementing the hidden bits makes the familiar answers systematically wrong, and all four policies do worse than blind. Repeating the original fresh-bank evaluation reproduced every M8 mask. This supports a strong dependence on training-specific associations. It does not distinguish exact memorization from interpolation using features of the layout. The same observation space can expose different evidence **after** the first action.
+
+The paired margins are approximate 95% half-widths, separately across 12 fits and across training trials. The latter describe variability within the fitted bank. They are not out-of-sample guarantees. No retraining. [All masks](../results/adaptation/transfer/bank.csv) · [Intervention](../mechanism/panel/banks.py). One CPU core, 2m21s, 575 MiB peak process RSS, 1,312,545 actions, no resets.

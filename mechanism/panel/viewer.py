@@ -4,6 +4,7 @@ import csv
 import json
 from pathlib import Path
 
+from mechanism.panel.demo import long_pair
 from mechanism.panel.exact import Census, cases, readings
 from mechanism.panel.play import describe, play
 
@@ -56,7 +57,7 @@ def render():
                 ]
             )
     data = json.dumps(
-        {"panels": panels, "curves": curves, "examples": examples},
+        {"panels": panels, "curves": curves, "examples": examples, "long": long_pair()},
         separators=(",", ":"),
     )
     return (HERE / "lab.html").read_text().replace("/*DATA*/", data)

@@ -98,8 +98,8 @@ footer{padding-top:24px;padding-bottom:32px}
 .columns,.split{grid-template-columns:1fr}
 main,.top,footer{padding-left:14px;padding-right:14px}
 .top{padding-top:15px;gap:0}
-nav{width:100%;gap:20px}
-nav button{padding:13px 0 10px;font-size:14px}
+nav{width:100%;gap:6px;justify-content:space-between}
+nav button{padding:13px 0 10px;font-size:clamp(11px,3.55vw,14px)}
 main{padding-top:20px}
 .card{padding:16px}
 .dials,.readers{gap:8px}
@@ -110,10 +110,25 @@ main{padding-top:20px}
 .legend{gap:10px}
 .legend div{flex:1 1 43%}
 }
+#longStep{width:clamp(100px,28vw,360px);accent-color:var(--teal)}
+.track{display:flex;align-items:center;font:600 16px/1 ui-monospace,monospace;margin:16px 0}
+.track b{background:#e2eee8;border:1px solid #cae0d6;padding:8px;border-radius:8px}
+.track b.mark{background:#fbd177;border-color:#e4be6c}
+.track i{height:2px;flex:1;background:#a0b6aa}
+.track i.mark{height:4px;background:#d78c17}
+.breakdown{border-spacing:0;width:100%;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.breakdown th,.breakdown td{text-align:right;padding:4px;border-bottom:1px solid var(--hair)}
+.breakdown th:first-child,.breakdown td:first-child{text-align:left}
+.breakdown th{color:var(--muted);font-weight:500}
+.breakdown tr.here td{background:#fff1ce;font-weight:650}
+.recommend{margin-top:12px;padding:12px;background:#e6f4ee;border-radius:8px;font-size:15px}
+.longHint{font-size:15px;max-width:85ch;margin-bottom:12px}
+#longer .toolbar{gap:8px}
+#longer .toolbar button{padding:9px 10px}
 </style>
 <header><div class="top">
 <div class="brand"><svg aria-hidden="true" width="34" height="32" viewBox="0 0 34 32"><path d="M7 23L17 7 27 23" stroke="#12665b" stroke-width="3" fill="none"/><g stroke="#fff" stroke-width="2"><circle cx="7" cy="23" r="6.5" fill="#148678"/><circle cx="17" cy="7" r="6.5" fill="#d88f28"/><circle cx="27" cy="23" r="6.5" fill="#148678"/></g></svg>Mechanism Panel</div>
-<nav aria-label="Studies"><button id="panelTab" aria-pressed="true">Try the panel</button><button id="transferTab" aria-pressed="false">Transfer replay</button></nav>
+<nav aria-label="Studies"><button id="panelTab" aria-pressed="true">Try the panel</button><button id="transferTab" aria-pressed="false">Transfer replay</button><button id="longTab" aria-pressed="false">Longer task</button></nav>
 </div></header>
 <main>
 <section id="lab">
@@ -180,6 +195,19 @@ main{padding-top:20px}
 </div>
 <div id="commentary" role="status"></div>
 <p class="note">A selected pair of real evaluation trajectories from the four-label, AND-only panel. At the second order both systems have ABCD = 1001. Changing B between orders is a diagnostic intervention. In an ordinary trial it stays fixed. The replay shows a consequence of using earlier evidence. The agent’s reason for seeking it remains open.</p>
+</section>
+<section id="longer" hidden>
+<p class="eyebrow">03 &nbsp; / &nbsp; Six labels · 15 actions</p>
+<h1>Which experiment comes next?</h1>
+<p class="intro">The goal is AF. Two instruments use AND or OR. The other three use XOR. The same policy sees identical evidence through step eight. At step nine, the EF reading changes which instrument is worth testing.</p>
+<div class="toolbar">
+<button id="longBack">Back</button><button class="primary" id="longNext">Next action</button>
+<button id="fork">Step 9</button><button id="longReset">Restart</button><div class="spacer"></div>
+<input type="range" min="0" max="15" value="9" id="longStep" aria-label="Replay step"><output for="longStep" id="longCount"></output>
+</div>
+<p class="longHint" id="longHint" role="status"></p>
+<div class="split"><section id="dark" class="card"></section><section id="lit" class="card"></section></div>
+<p class="note">Two selected systems on the same path. Each starts among 2,560 possibilities. The highlighted edge is the current instrument. After reading all five at 00, the reference plans from the public evidence and remaining time. It earns one point for a correct delivery. No retries.</p>
 </section>
 </main>
 <footer>Adaptive RL research &nbsp; / &nbsp; Offline demonstration · All case data are embedded for teaching.</footer>
@@ -331,10 +359,46 @@ function replay(){
  $("commentary").textContent=notes[phase]; $("pairCount").textContent=phase+" / 9";
  $("prevPair").disabled=!phase; $("nextPair").disabled=phase===9;
 }
-function page(second){
- $("lab").hidden=second; $("transfer").hidden=!second;
- $("transferTab").setAttribute("aria-pressed",second); $("panelTab").setAttribute("aria-pressed",!second);
- if(second)replay();else draw();
+function longer(step){
+ $("longStep").value=step;
+ $("longBack").disabled=!step; $("longNext").disabled=step===15;
+ $("longCount").textContent=step+" / 15";
+ $("longHint").textContent=step<6?"Read AB, BC, CD, DE and EF at 00. Every reading removes incompatible explanations.":
+   step<9?"CD went dark at 00. Testing at 10 can distinguish some of the remaining explanations.":
+   step===9?"Both have six actions left at 11. The counts below assume optimal play after the proposed test. Changing a dial costs one action.":
+   step<15?"The plans have diverged. Follow the new evidence through to delivery.":"Both deliveries succeeded at the deadline. The agent could act before resolving every hidden setting.";
+ D.long.forEach(({steps,values,bits,gates},k)=>{
+   const [action,xy,v,n]=step?steps[step-1]:["Start","00",-1,2560];
+   const edge=action.startsWith("READ")?action.slice(5):"";
+   const labels="ABCDEF";
+   let html='<div class="flex"><h2>System '+(k+1)+'</h2><span class="count">'+n+' possible</span></div>';
+   html+='<div class="track" aria-hidden="true">'+Array.from(labels,(a,j)=>{
+     return (j?'<i class="'+(edge===labels.slice(j-1,j+1)?'mark':'')+'"></i>':'')+'<b class="'+(edge.includes(a)?'mark':'')+'">'+a+'</b>';
+   }).join("")+'</div>';
+   html+='<p class="mono">'+action+' at '+xy+(v===-1?'':action==='PRODUCE'?(v?' · Success':' · Failed'):' → '+v)+'</p>';
+   if(step===9){
+     const choice=k?'DE at 10':'AB at 11';
+     const other=k?'AB at 11':'DE at 10';
+     html+='<div class="recommend"><strong>Read '+choice+' · '+values[choice]+'/'+n+' wins</strong><br>Reading '+other+' gives '+values[other]+'/'+n+'. Delivering without another test gives '+values.Deliver+'/'+n+'.</div>';
+   }
+   if(step===15)html+='<div class="recommend">ABCDEF = '+bits+'<br>'+gates+'</div>';
+   html+='<table class="breakdown"><thead><tr><th>Step</th><th>Action</th><th>XY</th><th>Result</th><th>Left¹</th></tr></thead><tbody>';
+   steps.slice(0,step).forEach(([a,pos,r,count],j)=>{
+     html+='<tr class="'+(j===8||j===step-1?'here':'')+'"><td>'+(j+1)+'</td><td>'+a+'</td><td>'+pos+'</td><td>'+(r<0?'–':r)+'</td><td>'+count+'</td></tr>';
+   });
+   $(k?'lit':'dark').innerHTML=html+'</tbody></table><p class="note">¹ Systems compatible with the evidence so far.</p>';
+ });
+}
+$("longStep").oninput=()=>longer(+$("longStep").value);
+$("longBack").onclick=()=>longer(+$("longStep").value-1);
+$("longNext").onclick=()=>longer(+$("longStep").value+1);
+$("longReset").onclick=()=>longer(0); $("fork").onclick=()=>longer(9);
+function page(index){
+ [["panelTab","lab"],["transferTab","transfer"],["longTab","longer"]].forEach(([tab,content],i)=>{
+   $(tab).setAttribute("aria-pressed",index===i);$(content).hidden=index!==i;
+ });
+ if(index===2)longer(+$("longStep").value);
+ else if(index===1)replay();else draw();
 }
 buttons.forEach(b=>b.onclick=()=>{actions.push(+b.dataset.a);draw();});
 $("mode").onchange=restart; $("budget").oninput=restart; $("restart").onclick=restart;
@@ -342,7 +406,7 @@ $("shuffle").onclick=()=>{system=(system+1+Math.floor(Math.random()*63))%64;rest
 $("next").onclick=()=>{actions.push(D.curves[$("budget").value][$("mode").value+"_actions"][system][actions.length]);draw();};
 $("undo").onclick=()=>{actions.pop();draw();};
 $("reveal").onclick=()=>{$("truth").hidden=!$("truth").hidden;$("reveal").textContent=$("truth").hidden?"Reveal system":"Hide system";};
-$("panelTab").onclick=()=>page(false); $("transferTab").onclick=()=>page(true);
+$("panelTab").onclick=()=>page(0); $("transferTab").onclick=()=>page(1); $("longTab").onclick=()=>page(2);
 $("prevPair").onclick=()=>{phase--;replay();};$("nextPair").onclick=()=>{phase++;replay();};
 $("resetPair").onclick=()=>{phase=0;replay();};
 window.addEventListener("resize",()=>{if(!$("lab").hidden)chart();});restart();

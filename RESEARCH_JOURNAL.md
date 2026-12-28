@@ -302,3 +302,9 @@ M18. Offer fresh private settings and instrument types per training trial with u
 ## 06:30 UTC · M17/M18 sampling control ready
 
 Added paired frozen-checkpoint replays and a training split that resamples private fields after each layout draw. The default paths remain unchanged. The environment sampler changes no policy input, reward or update rule. Compared resampled batches with 256 reconstructed scalar systems, including clean, mixed, single-reference, two-reference and multi-order cases. Initial public observations unchanged. Redraw two-update training and checkpoint evaluation succeeded on CPU. V3 was already loaded before these changes. M16 fixed worker is still running. V4 starts on its completion.
+
+## 06:39–06:50 UTC · V4 start, M16 verification and M17 replay
+
+V4 began 06:38:54 UTC after the M16 fixed worker finished. Checked that all V4 computation sources matched 63f674d. M16 scalar verification finished 06:45:50. Exact fixed 55,552, one revision 63,008, adaptive continuation 70,140 per 81,920. All 245,760 replays matched. Added the path_6x15 preset. The selected pair at step nine of the worked example was found by searching for distinct optimal next instruments among reachable histories on the all-forward path. All cases retain the same analysis weights. Rechecked the interactive lab including the new tab in local Chromium.
+
+M17 ran 06:47:18–06:49:39 using a spare CPU core during V3 training. All four models show a material shortcut on fixed training trials. Greedy original versus same-layout new-rule losses 0.856 to 2.481 points. Repeated original evaluation masks matched. This motivates a direct comparison using the resampling split.

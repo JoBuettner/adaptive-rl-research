@@ -11,6 +11,8 @@ Run `python -m mechanism.panel.viewer > lab.html` from the repository root and o
 3. For an example where a reading loses its value, select **Your actions**, try new systems until **Read AB** at 00 gives zero and open **Which action is worth taking next?** Keep the same reading and set the hypothetical time to four actions. Reading BC can solve 16 of 32 cases, two more than its closest alternative. With two actions left it can solve just five. Changing X to one and delivering solves eleven. This slider affects the analysis only.
 4. Open **Transfer replay** and watch the third and fifth actions. Both histories include the same failed delivery, followed by a fresh order. A single earlier reading distinguishes them. This [selected example](../../results/adaptation/transfer/example.csv) illustrates a measured effect. It cannot establish how often it happens.
 
+5. Open **Longer task**. At step nine, the same EF test gives different readings. Compare the number of cases each proposed next test can solve, including the cost of changing the dials. Run `python -m mechanism.panel.demo --long` to print the same pair.
+
 The browser independently solves the small single-order problem by branching on primitive actions. If Node.js is available, the optional test in test_panel_viewer.py checks its optimal counts against the Python solver for all compatible sets, dials and deadlines. Node.js is unnecessary for normal use.
 
 ## Rules
@@ -155,7 +157,7 @@ For the M15 gate-count comparison use `python -m mechanism.panel.depth --root sc
 
 ## Strong controls on the shorter six-label path
 
-M16 uses two absolute references, six labels, an end-to-end order and 15 actions. Calculate the optimal fixed list for each deadline, then compare the three methods at 15 actions with the scalar simulator. Both commands can resume from completed orientations in the same folders. For a changed revision start fresh.
+M16 uses two absolute references, six labels, an end-to-end order and 15 actions. Launch a short baseline with `python -m mechanism.panel.run --config configs/panel/path_6x15.toml --split redraw --updates 100 --out scratch/shorter-path`. Calculate the optimal fixed list for each deadline, then compare the three methods at 15 actions with the scalar simulator. Both commands can resume from completed orientations in the same folders. For a changed revision start fresh.
 
 ```bash
 python -m mechanism.panel.bounds --sizes 6 --anchors 2 --out scratch/two-references
