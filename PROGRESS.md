@@ -1,8 +1,13 @@
 # Current handoff
 
-**Mechanism Panel · needs revision before release.** [Current research report](reports/benchmark.md) · [Run the environment](mechanism/panel/README.md) · [Investigation log](#eight-hour-mechanism-investigation--active)
+**Mechanism Panel · needs revision before release.** [Current research report](reports/benchmark.md) · [Run the environment](mechanism/panel/README.md) · [Investigation log](#eight-hour-mechanism-investigation--log)
 
-Active on `codex/mechanism-adaptation`. Previous verified revision 8235ee1. All research comparisons complete. CPU timing complete. Clean verification and the handoff remain. Deadline 2026-12-28 09:50:08 UTC.
+The eight-hour investigation ran on `codex/mechanism-adaptation`, branched from `codex/mechanism` at fd942f453a3515a1de3a59353b6fa456b35c87cb. Window 2026-12-28 01:50:08–09:50:08 UTC, including final recovery and verification. Previously verified remote revision f852479ec3864e0b2d3174fbfa2a5daadc3b0ff3. Use `python3 tools/verify_checkpoint.py` for the checkout's exact remote status. No changes to main.
+
+- **Start here.** From the root on Linux run `./mechanism/setup.sh`, `source .venv/bin/activate`, then `python -m mechanism.panel.demo --long`. For the offline lab run `python -m mechanism.panel.viewer > lab.html`. Use `python -m mechanism.panel.evaluate` for a quick paired comparison. See [CPU timings](reports/panel-cost.md) and [all 65 data files](results/adaptation).
+- **What to use.** The 15-action path is a diagnostic for experiment selection. Compare with the best fixed list and with a single revision after the initial sweep. Use the clean four-label example for selective evidence reuse. Multi-order scores can hide a fixed sweep. The small learned controls missed the harder transfer targets. Redraw private rules in training to avoid associations with specific layouts.
+- **Checks.** All planned development and public validation runs finished. Clean checkout at 8235ee1 verified 102 tests, two GPU skips, both demos, paired evaluation, native smoke, HTML and chart. The final commits change evidence packaging and documentation only. Independent reconstruction of the six-label fixed lists, post-sweep replay and no-middle comparison matched. The optional checkpoint download was tested on all 288 Panel fits. No external files required for regeneration after setup. GPU and cold network installation times are unverified.
+- **Next decision.** Test alternative first batches before the one allowed revision. Keep the final test and any algorithm search separate. The researcher decides when to freeze.
 
 The following earlier handoffs record the state at each historical milestone. Their recommendations, local-only notes and deadlines applied at the time.
 
@@ -55,7 +60,7 @@ Started 2026-12-28 01:12:30 UTC on new local branch codex/mechanism from 61b9c05
 
 To inspect any milestone without moving the branch, use a separate worktree, for example `git worktree add --detach ../mechanism-3b 2b0d2f4`. For the complete history from the bundle use `git clone -b codex/mechanism <bundle-path> mechanism-recovered`.
 
-## Eight-hour Mechanism investigation · active
+## Eight-hour Mechanism investigation · log
 
 - Window 2026-12-28 01:50:08–09:50:08 UTC. Keep this deadline across continuations. Reserve the closing half hour for verification, reporting and recovery.
 - New branch `codex/mechanism-adaptation` from `codex/mechanism` at fd942f453a3515a1de3a59353b6fa456b35c87cb, verified against origin before branching. The user authorized milestone commits and pushes to this new branch only.
@@ -121,3 +126,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 08:52 UTC. Previously verified 8235ee1. [Current report](reports/benchmark.md) and [CPU measurements](reports/panel-cost.md) ready. The 8235ee1 verifier matched the remote and warned about the ongoing untracked timing files. Those are included with the report. Clean reproduction runs under scratch/adapt/final-check. Inspect scratch/adapt/final-*.log and active processes on continuation. Deadline 09:50:08 UTC.
 
 - 09:14 UTC. Previously verified 8545e08. [Data index and verification](results/adaptation/README.md) complete. The clean-clone tests, demos, two examples using seed 201, restored checkpoints and continuation match. Check final-bounds, final-frontier, final-middle and final-resume under scratch/adapt for the remaining clean runs. Only reporting, verification and recovery remain.
+
+- 09:33 UTC. Previously verified f852479. All research comparisons and clean replays complete. The index, recommendations and reproduction commands are at the top of this file. Remaining time is for recovery and independent checks of the exported ZIP and bundle. No new development runs or changes to the task.
