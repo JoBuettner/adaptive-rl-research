@@ -272,3 +272,7 @@ M15 development sensitivity. Does changing only the number of absolute instrumen
 ## 05:25 UTC · M15 implementation
 
 M15 started at 05:24:55 UTC with one process concurrent with V2 and M8. Both post-sweep references now take an optional number of absolute instruments. Their default remains one. Tested all latent systems under each additional four-label gate prior on orientation 100 at twelve actions against the scalar simulator. All eight path tests passed.
+
+## 06:06 UTC · M15 result and M16 check
+
+M15 finished in 40m38s. No five-point effect at any of the intended longer deadlines. Across the already exposed grid there is a band of larger effects at 13–17 actions on the six-label path with two absolute references. M16 will compute the unrestricted fixed-test optimum for this prior over the full deadline grid. Replay at 15 actions, the observed maximum of the post-sweep contrast, to check all three strategies in the public simulator. This is a retrospective development check. No validation threshold or population changes.

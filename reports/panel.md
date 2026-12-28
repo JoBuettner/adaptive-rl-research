@@ -242,3 +242,21 @@ Both post-sweep strategies pay for the same initial tests. For each of the 32 pu
 Even the largest extra gain after the initial sweep across the four-, five- and six-label curves is only 2.15 points (five labels, 14 actions). The planned five-point test failed. The matched prefix isolates the value of revising the list again. A stronger initial strategy could use different first tests. This is a counterexample to treating high long-path reward as evidence of repeated hypothesis revision.
 
 [Every orientation and deadline](../results/adaptation/structure/two_stage.csv) · [Executable lists for six labels at twenty steps](../results/adaptation/structure/lists.csv) · [Computation and replay](../mechanism/panel/twostage.py).
+
+## M15 · changing the mix of instruments
+
+Vary the number of hidden absolute references (AND or OR) on the same path. Every other sensor is XOR. Keep the 00 sweep, endpoints, deadline and reward fixed. At the planned 14, 17 and 20 actions on four, five and six labels, **none** of the eight additional conditions gained even one percentage point from repeated revision. The test for a five-point gain failed. On six labels with two references the scores at 20 actions were 99.73% and 100%.
+
+Shorter deadlines give an informative lead. On the six-label, two-reference task, each row covers 32 orientations and all 2,560 hidden assignments per orientation.
+
+| Actions | One revision after sweep | Free choice after sweep | Extra percentage points |
+|---:|---:|---:|---:|
+| 12 | 58.77% | 62.19% | 3.43 |
+| 13 | 65.02% | 71.06% | 6.05 |
+| 14 | 71.05% | 79.30% | 8.25 |
+| 15 | 76.91% | 85.62% | 8.71 |
+| 16 | 83.00% | 91.52% | 8.52 |
+| 17 | 90.30% | 95.89% | 5.58 |
+| 18 | 95.22% | 98.36% | 3.14 |
+
+This is an **exploratory** band selected after looking at the curves. The benefit at 15 actions with one reference was only 1.33 points. The comparison holds the first five measurements fixed. It cannot rule out a better two-stage approach with another initial set. [All 1,944 orientation and budget rows](../results/adaptation/structure/depth.csv) · [Timings](../results/adaptation/structure/depth_runtime.csv) · [Code](../mechanism/panel/depth.py). One process, 40m38s, 73 MiB peak RSS.

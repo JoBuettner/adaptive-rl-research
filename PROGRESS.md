@@ -83,3 +83,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 05:24 UTC. Previously verified 0695073. M14 [two-stage control](results/adaptation/structure/two_stage.csv) complete. High six-label scores need very little revision after the first sweep. Next check other absolute-instrument counts. M8, V2, V3 scheduling unchanged. Deadline 09:50:08 UTC.
 
 - 05:25 UTC. Previously verified f5e10c2. M15 started. See scratch/adapt/m15.log, scratch/adapt/m8.log and scratch/adapt/v2.log. Resume M15 with python -m mechanism.panel.depth --root scratch/adapt/m15 --out results/adaptation/structure if inactive and incomplete. V3 still follows M8. Deadline 09:50:08 UTC.
+
+- 06:06 UTC. Previously verified e1548af. M15 [gate count sensitivity](results/adaptation/structure/depth.csv) complete. M16 will revisit the six-label path with two absolute instruments. V2 on final block, M8 final fits, V3 still follows M8. Deadline 09:50:08 UTC.
