@@ -177,3 +177,17 @@ Seed 201, clean path. The preferred settings ABCD are 1001. First request AD, th
 This is a selected illustration from [the recorded actions](../results/adaptation/transfer/example.csv), not an independently sampled success. The intervention deliberately breaks stationarity in the first episode. [All 48 fits](../results/adaptation/transfer/history.csv) · [Method](../mechanism/panel/history.py). The unmodified and erased subsets match the original evaluation runs.
 
 Across the clean GRU runs, 76 episode pairs had identical earlier actions and final transitions but at least one different reading between the unmodified and novel-flip histories. The first decision on the next order changed in 12 of these pairs. The unmodified histories produced 39 more second-order successes across all 76. The corresponding counts were 160 changed first decisions and 106 extra wins among 1,480 matched pairs on the harder task. These are selected subsets of overlapping histories. The feedforward policy gave identical second-order behavior in both matched subsets.
+
+## What is fresh about a new seed?
+
+The two small M8 paths and V3 use complete censuses in training and evaluation. For random trees, M8 samples 512 training trials and evaluates on 256 other seeds. V2 uses public analytical strategies. For context we also compare its 1,024 eight-label sampled trials with that same training bank. No raw trial repeats exactly between banks. Counting seeds alone misses these recurrences.
+
+| Evaluation bank | Same indexed bits and operations | Same first layout | Same first system | Same complete layout | Same complete system |
+|---|---:|---:|---:|---:|---:|
+| M8 four labels, 256 | 256 | 256 | 65 | 251 | 6 |
+| M8 eight labels, 256 | 39 | 3 | 0 | 0 | 0 |
+| V2 eight labels, 1,024 | 146 | 41 | 0 | 0 | 0 |
+
+Counts of evaluation draws with at least one match in training. The indexed comparison ignores wiring and keeps sensor and label numbering intact. For the other columns, ignore names and sensor indexing and allow a global swap of the two axes. Layouts include the directed instruments and the first or all ordered requests. Systems also require the same calibration on corresponding labels and operation on corresponding instruments. We root a tree at the first X label, mark each vertex with its roles in the requests, sort child subtrees and canonicalize over axis conventions. This captures the stated symmetries only. Short trajectories can be indistinguishable more often.
+
+The four-label random condition checks generalization within a small set of recurring structures. The eight-label condition gives a much stronger test of new wiring, although 219/256 draws reuse the same indexed bit vector as a training trial. V2 first-order enumeration covers every hidden assignment on its sampled layouts, so zero sampled full-system matches does not imply disjoint enumerated support. [Audit table](../results/adaptation/transfer/overlap.csv) · [Code](../mechanism/panel/overlap.py) · [Cross-check by enumerating relabelings](../tests/mechanism/test_panel_overlap.py).
