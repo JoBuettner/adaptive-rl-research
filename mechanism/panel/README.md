@@ -120,6 +120,41 @@ For zero-reset canonical paths the training and evaluation banks cover all setti
 
 Use `--device gpu` with a compatible installation to require GPU execution. The batched simulator in device.py exposes pack, init_batch, observe_batch and step_batch. Keep sensor and episode counts fixed per batch. Invalid or completed lanes freeze for JIT padding. Check masks before acting. The scalar simulator remains authoritative.
 
+### Vary the deadline and inspect a policy
+
+Run paired deadlines without training, or score one or more trained Panel checkpoints. Use an empty output directory per invocation. Both suites use one order, zero resets and the usual binary delivery reward. See [results and interpretation](../../reports/pressure.md).
+
+```bash
+python -m mechanism.panel.pressure --out scratch/tiny-reference
+python -m mechanism.panel.run --config configs/panel/path.toml \
+    --deadlines 5 7 9 14 --seed 401 --updates 4000 --out scratch/401
+python -m mechanism.panel.pressure --checkpoint scratch/401 --out scratch/tiny-check
+python -m mechanism.panel.run --config configs/panel/path_6x15.toml \
+    --deadlines 10 15 24 --split redraw --updates 100 --out scratch/path-example
+python -m mechanism.panel.pressure --suite path --checkpoint scratch/path-example \
+    --start 81000 --samples 128 --out scratch/path-check
+```
+
+Training samples uniformly from the cross product of the usual bank and the supplied deadlines. Each order in a trial has the sampled horizon. Short trials finish normally and the remaining scan is masked. Omitting `--deadlines` preserves the old training protocol. The regular training report evaluates at the preset horizon. Resume restores the saved distribution. The evaluator always uses greedy actions and carries memory within a trial. Checkpoint directories must have distinct names (for `carry`, the parent folder supplies the name).
+
+- **tiny** uses the same 64 mixed three-label systems at 5, 7, 9 and 14 actions. **path** uses paired six-label draws at 10, 15 and 24. The path sample count and starting seed affect ordinary evaluation only. The bank check always uses 512 matched public layouts at 15 actions.
+- **trials.csv** gives the action sequence and observed score. After the last read, `free` is the success probability of the best answer with free delivery, `feasible` respects remaining time and dial costs, and `chosen` evaluates the actual answer under the public prior. Timeout scores zero. **summary.csv** averages per policy and deadline. Tiny adds an exact audit of action choices and the comparison between each policy's experiment tree and its best individual list.
+- With checkpoints, **checkpoints.csv** records identity and training conditions. Tiny adds **interventions.csv** for the forced first reading and overwritten evidence tests. Path adds **familiarity.csv** with win masks for the original bank, fresh hidden rules and unrelated instrument readings. All oracle calculations and memory interventions are confined to evaluation.
+
+To audit a new deterministic public controller, pass a generator like the ones accepted by `play`. For example, this controller always delivers at the default dials.
+
+```python
+from mechanism.panel.pressure import evaluate, summarize
+from mechanism.types import trigger
+
+def no_tests(o):
+    yield trigger(2 + len(o.edges))
+
+for row in summarize(evaluate("tiny", policies={"default": no_tests})):
+    if row["policy"] == "default":
+        print(row["budget"], row["win"], row["selection_gain"])
+```
+
 ### Reproduce M4
 
 ```bash

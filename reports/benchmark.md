@@ -4,6 +4,10 @@
 
 [Try it](../mechanism/panel/README.md) · [Walk through two worlds](panel.md#an-example-where-the-next-instrument-changes) · [Public validation](panel-results.md) · [Earlier Relay report](relay.md)
 
+## Follow-up on deadline pressure
+
+[Memory, experiment choice and memorization](pressure.md) compares matched deadlines, interventions on recurrent state and replacement of the training rules. At nine actions, an optimal controller gains 12.5 percentage points over a fixed list. None of the 20 GRUs tested gains from branching over its own best list with matched stopping and delivery. Keep redraw enabled for studies of generalization.
+
 ## The task in one minute
 
 Two dials start at 00. Every label, A through F, secretly prefers zero or one. The instrument AB compares the first dial with A and the second with B. Its hidden gate lights for two matches (AND), at least one match (OR), or exactly one match (XOR). Adjacent instruments share a label. In the 15-action task two of the five instruments are AND or OR, and the rest are XOR. The order asks for **AF**, a pair with no instrument of its own.

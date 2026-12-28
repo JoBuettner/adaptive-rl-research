@@ -1,6 +1,6 @@
 # Mechanism Panel · active experiments and changed goals
 
-[Research report](reports/benchmark.md) · [Run an experiment](mechanism/panel/README.md) · [Public validation](reports/panel-results.md) · [Development studies](reports/panel.md)
+[Research report](reports/benchmark.md) · [When does probing help?](reports/pressure.md) · [Run an experiment](mechanism/panel/README.md) · [Public validation](reports/panel-results.md) · [Development studies](reports/panel.md)
 
 Calibrate two dials for an order that no individual instrument can check. The instruments share hidden settings. Each action costs time. Only correct delivery pays a point.
 

@@ -2,6 +2,8 @@
 
 **Mechanism Panel · needs revision before release.** [Current research report](reports/benchmark.md) · [Run the environment](mechanism/panel/README.md) · [Investigation log](#eight-hour-mechanism-investigation--log)
 
+**Follow-up · [deadline and policy diagnostics](reports/pressure.md).** Code checkpoint 371ce3f on the same branch. Last verified remote 88b01a0e64fadd0e270899dc2da8b90681f4d5a2. Follow-up commits local. Reproduce both suites with the [checkpoint and training instructions](results/pressure/README.md). Eight new CPU runs, 110 tests passed, two GPU skips. All eight raw evaluation files reproduced exactly from an extracted code snapshot and the 48 packaged fits. The learned policies retained evidence but failed to gain from contingent experiments at nine actions. No final evaluation.
+
 The eight-hour investigation ran on `codex/mechanism-adaptation`, branched from `codex/mechanism` at fd942f453a3515a1de3a59353b6fa456b35c87cb. Window 2026-12-28 01:50:08–09:50:08 UTC, including final recovery and verification. Previously verified remote revision f852479ec3864e0b2d3174fbfa2a5daadc3b0ff3. Use `python3 tools/verify_checkpoint.py` for the checkout's exact remote status. No changes to main.
 
 - **Start here.** From the root on Linux run `./mechanism/setup.sh`, `source .venv/bin/activate`, then `python -m mechanism.panel.demo --long`. For the offline lab run `python -m mechanism.panel.viewer > lab.html`. Use `python -m mechanism.panel.evaluate` for a quick paired comparison. See [CPU timings](reports/panel-cost.md) and [all 65 data files](results/adaptation).
@@ -132,3 +134,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 ## Deadline and policy diagnostics · follow-up
 
 Started 2026-12-28 10:10 UTC from verified 88b01a0 on codex/mechanism-adaptation. No new user deadline or push request. Use 11:10 UTC as a local planning limit. Build a reusable paired diagnostic for known public tasks, support variable training horizons and check the distinction between reacting, remembering and selecting valuable experiments. Keep the hardware, reward and learner fixed. All previous studies remain exposed.
+
+Completed development and verification by 10:28 UTC. The deadline sweep, early stopping controls, memory interventions and bank checks are documented in [the follow-up report](reports/pressure.md). No training remains active.
