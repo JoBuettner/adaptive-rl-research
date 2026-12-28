@@ -136,3 +136,7 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 Started 2026-12-28 10:10 UTC from verified 88b01a0 on codex/mechanism-adaptation. No new user deadline or push request. Use 11:10 UTC as a local planning limit. Build a reusable paired diagnostic for known public tasks, support variable training horizons and check the distinction between reacting, remembering and selecting valuable experiments. Keep the hardware, reward and learner fixed. All previous studies remain exposed.
 
 Completed development and verification by 10:28 UTC. The deadline sweep, early stopping controls, memory interventions and bank checks are documented in [the follow-up report](reports/pressure.md). No training remains active.
+
+## 2026-12-28 · Phases 1–3
+
+Started 10:54 UTC at 0e87464 on codex/mechanism-adaptation. User requests completion without a time allocation or deadline. No additional remote write requested. Keep the hardware, public inputs and sparse objective fixed. Audit the fixed vs adaptive opportunity across sizes and orientations. Train matched systematic and adaptive policies on fresh assignments. Isolate inference, experiment choice and combined learning. Development evidence only, no final sample.
