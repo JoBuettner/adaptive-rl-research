@@ -1,0 +1,5 @@
+labels = 8
+episodes = 6
+horizon = 12
+mixed = true
+anchors = 1

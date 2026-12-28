@@ -65,3 +65,69 @@ In a connected set of readings, an AND or OR truth table pins down two absolute 
 The default eight-label tree allows high local accuracy. With one hidden AND or OR the ceiling drops by 33.0 points (paired approximate 95% interval 32.1 to 33.9). Expanding visibility by one more edge raises that ceiling to 88.0%. Adding seven chords instead raises the first-neighborhood ceiling to 69.4%. This is why the **number of absolute references** is a useful difficulty control. It changes what has to be inferred without changing public wiring, operations available to the agent or reward.
 
 These are single-order, IID ceilings with zero resets. They describe the information available to a restricted observer, without charging for its experiments. They do not measure an agent's performance under a real deadline. [512 paired development layouts per condition](../results/adaptation/structure/layouts.csv) · [all sizes, graph densities and radii](../results/adaptation/structure/ceilings.csv).
+
+## M4 · do the existing learners take advantage of the experiments?
+
+For each cell train 16 independent policies, seeds 101–116, 4,000 PPO updates of 128 trials each, retaining the final update. The only reward is one point for success. Every test uses the same canonical three-label path. The observation includes previous feedback and the current instrument display. A feedforward agent can therefore use public state to remember things. The learner studies measure difficulty and shortcuts. No model selection or algorithm search.
+
+| Training | Greedy evaluation | MLP | GRU | GRU with memory cleared each step |
+|---|---|---:|---:|---:|
+| Clean, 8 actions | Clean, 8 | 63.3% | 74.2% | 29.7% |
+| Mixed, 9 | Mixed, 9 | 42.3% | 45.9% | 18.3% |
+| Mixed, 9 | Mixed, 3 | 14.6% | 1.4% | 3.9% |
+| Mixed, variable | Mixed, 3 | 29.1% | 34.4% | 30.1% |
+| Mixed, variable | Mixed, 9 | 29.1% | 34.7% | 32.2% |
+| Mixed, even only | Mixed, 9, all assignments | 41.0% | 42.2% | 21.7% |
+
+The models learned enough to exceed the blind 25% baseline on their main budgets. No fitted policy beat the fixed-test ceiling there. On mixed at nine actions, GRU success was 45.9% (approximate 95% t interval 44.6–47.2 across training seeds). Erasing the recurrent state reduced success by 27.6 points (17.7–37.5). Interrupting a trained network can hurt for several reasons. The smaller difference from the intact MLP and the exact fixed score of 70.3% argue for caution about interpreting erasure as evidence of purposeful experimentation.
+
+**How did they use extra time?** Training with a uniform mix of three, five, seven and nine actions let every GRU attain the three-step optimum. At nine actions the same policies averaged just 1.2 readings, achieving almost the same score. The fixed nine-step GRUs took 2.8 readings on average and performed very poorly on an unfamiliar three-step deadline. This is a useful diagnostic for a habitual short script.
+
+**Did decisions track the value of a probe?** Force an initial AB reading and evaluate the next action. One of 16 nine-step GRUs changed from SET X=1 at three actions to READ BC at five after a dark result, the optimal pair of choices. None of the 16 varied-budget GRUs did so. At seven actions three varied-budget GRUs chose BC after a dark response and another action after a bright one, but none chose the best alternative, SET X=1. The forced history was only naturally reached by eight of these 16 varied-budget policies. Under ordinary nine-action conditions eight of 16 fixed-budget GRUs and twelve of 16 MLPs would change their next action between the two forced readings. Reacting to feedback is easier to show than choosing a useful experiment.
+
+**Transfer.** When only even parity was seen in training, the GRU scored 57.8% on familiar assignments and 26.6% on odd ones. With full training support those same subsets already differed (51.2% and 40.6%). The withheld set contains familiar individual factors, with a different joint distribution. The raw generalization gap includes unequal difficulty.
+
+[Training curves](../results/adaptation/learning/curve.csv) · [Paired greedy results](../results/adaptation/learning/rows.csv) · [Recompute](../mechanism/panel/README.md). CPU run 49m05s, 268,496,097 actions, zero resets, 964 MiB peak process RSS, one process, some diagnostics concurrent. Every greedy trajectory, including memory erasure, replayed against the scalar specification. These finite training supports are exposed development cases.
+
+## M7 · memory across genuinely different goals
+
+One world now has six different orders. Each target pair is absent from the instrument list and appears only once, even under reversal. The objective, hardware and time budget refresh at each order. The hidden system stays the same. A guessed delivery, including a failed one, can itself teach the controller something. Producing the same setting over and over is insufficient.
+
+| Eight labels, one absolute reference | 5 actions | 8 | 12 | 16 | 20 | 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed sweep with a persistent cursor | 4.27 | 5.00 | 5.31 | 5.46 | 5.66 | 5.83 |
+| Skip predictable readings | 4.32 | 5.16 | 5.40 | 5.62 | 5.83 | 5.90 |
+| Greedy experiment selection | 4.81 | 5.28 | 5.58 | 5.66 | 5.78 | 5.86 |
+| Same greedy controller, erased between orders | 2.03 | 2.63 | 3.45 | 4.12 | 4.72 | 5.07 |
+| Greedy restricted to sensors touching the goal | 4.66 | 4.86 | 5.16 | 5.25 | 5.28 | 5.31 |
+| Delivery feedback alone | 2.50 | 2.50 | 2.50 | 2.50 | 2.50 | 2.50 |
+
+Mean total reward out of six over 128 paired development worlds in each column. The controllers know the prior. They eliminate incompatible hypotheses and make the highest-probability feasible delivery. The fixed sweep reads all instruments at 00, then 01, 11 and 10, carrying its place to the next episode. Skip omits measurements with known outcomes. Greedy favors expected immediate improvement in delivery accuracy per action, breaking ties by balance of the possible outcomes per action. The local restriction applies to each new acquisition, with prior evidence retained. All policies pay for every dial change, reading and delivery.
+
+At 12 actions per order the greedy policy earned **2.13 extra points** by retaining knowledge (paired approximate 95% interval 1.86 to 2.41). Both versions solved 59.4% on the first order. They finished at 100% and 53.9% respectively. Yet greedy gained only 0.18 points over skipping predictable readings (0.06 to 0.30), and at 20 actions it trailed that control by 0.05 (−0.14 to +0.05). Even without reading a single instrument, updating from delivery results beats the blind expectation of 1.5. At 12 actions the random legal policy scores 1.02 and the private witness scores six.
+
+This is strong evidence for the value of carrying information into a changed situation. A fairly mechanical sweep gets close to the maximum after several orders. Late success alone is weak evidence that the agent deliberately chose what to learn. [All 18 conditions and paired intervals](../results/adaptation/orders/summary.csv) · [Raw trials](../results/adaptation/orders) · [Controller](../mechanism/panel/prior.py). Seeds 100000–100127, one process, 23.6 seconds with other work running.
+
+## M6 · can a fixed script explain a high score on a longer problem?
+
+Put the labels on a path, make the first and last the production order, and place a single hidden AND or OR among XOR instruments. Knowing only one end does not settle what to do at the other. We exhaustively varied edge directions, hidden settings, the position and type of the absolute reference, and all deadlines from three through four times the number of instruments plus six. These are deliberately constructed long-range tasks. Their frequency under the random tree generator is a separate question.
+
+| Labels | Actions | Simple sweep | Skip predictable | Greedy | Best fixed tests | Sweep then adaptive |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 9 | 44.8% | 49.0% | 59.4% | 58.3% | 60.4% |
+| 5 | 12 | 44.3% | 60.0% | 65.8% | 66.4% | 72.3% |
+| 6 | 15 | 48.1% | 68.1% | 68.9% | 70.8% | 77.3% |
+| 4 | 14 | 89.1% | 89.1% | 81.8% | 89.1% | 99.2% |
+| 5 | 17 | 88.3% | 88.3% | 79.7% | 88.3% | 99.2% |
+| 6 | 20 | 87.4% | 87.4% | 81.7% | 87.4% | 98.4% |
+| 6 | 21 | 89.2% | 89.2% | 83.7% | 90.0% | 100% |
+
+The first three rows use the planned comparison of three actions per sensor. The next three display the largest mean gaps found in the sweep for each size. Each percentage averages exactly over all hidden alternatives and public orientations. Six labels give 640 hidden systems for each of 32 orientations. Sweep then adaptive reads each sensor at 00 and optimally chooses its remaining experiments given those readings. This provides a **lower bound** on the best adaptive policy. Because all later experiments can depend on the readings, it can also stop and deliver. At 20 actions on six labels this attainable strategy beats the best fixed experiment list by 11.0 points on average, with gaps of 10.6 to 11.3 points on individual orientations. The same advantage is smaller at 15 actions. A simple greedy policy is weaker than a good fixed list at many deadlines.
+
+### Checking the fixed ceiling
+
+A fixed list specifies the physical instrument and both dial values at each reading. All evidence may influence the decision to stop and which final settings to choose. No resets. The original relaxed bound granted a free move to the guessed answer and charged one production trigger. For each subset of distinct tests, count the most common correct answer in every group with identical readings, then charge the shortest dial route visiting those tests. At 20 actions this bound was 90.6%, a gap of only 7.8 points. Our initial ten-point check therefore failed.
+
+A subsequent check tightened the bound. A final reading leaving just one step cannot help. Production at the current dials is the only remaining way to win, and skipping that reading already allows it. Requiring at least two actions after the last useful reading lowers the bound to 87.8%. To get the exact result, observe that with three actions left, every target is still reachable. It is always possible to ignore an extra observation, so no earlier stopping decision can improve on reading up to that point. With precisely two actions left, three targets remain reachable. For each possible last reading on a shortest tour, maximize separately for each prefix history between committing beforehand and taking that reading followed by a feasible delivery. If a shorter route can save even one action, the full-information guess is already attainable. Repetitions and detours add no information.
+
+[All 1,216 orientation and deadline combinations, including original bounds and optimal fixed scripts](../results/adaptation/structure/paths.csv) · [Subset calculation](../mechanism/panel/bounds.py) · [Attainable strategy](../mechanism/panel/continuation.py) · [Tests](../tests/mechanism/test_panel_bounds.py). The exact refinement was made after seeing the initial curves. The tiny fixed values agree with the independent permutation search. The ceiling applies to physical tests. A policy that predetermines sensor identities but chooses dial values using evidence is already outside this class.

@@ -83,3 +83,28 @@ The full run fits 128 policies. Each uses 4,000 updates with a nine-step padded 
 The optional `anchors` count in mixed mode fixes how many hidden gates provide an absolute reference (AND or OR, equiprobable). Their positions are sampled uniformly without replacement. All other gates are XOR. A policy may know the count. It must discover which instruments they are. Leaving this setting out preserves the original mixed distribution. `configs/panel/bridge.toml` is an eight-label single-order example.
 
 Run `python -m mechanism.panel.locality scratch/structure` for ceilings on observers limited to the sensors touching the requested labels or their wider neighborhoods. The raw layout rows record the number of observable edges in each target component, separated by a space when the two targets are disconnected. The ceilings assume unlimited free readings on those edges.
+
+Recompute the [reported M4 effects](../../reports/panel.md) from the committed data with `python -m mechanism.panel.analyze results/adaptation/learning`. Reported triplets are mean, lower and upper approximate 95% t limits over training seeds. The complete census has no sampling error conditional on a fitted policy.
+
+## Finite paths and new orders
+
+```bash
+python -m mechanism.panel.bounds --out scratch/path-bounds
+python -m mechanism.panel.continuation --out scratch/path-plans --combine scratch/path-bounds
+python -m mechanism.panel.orders scratch/order-study
+```
+
+The first two commands exhaust all orientations of the 4–6 label path at each deadline. They can resume by completed orientation. Use new output folders after code changes. Compare scratch/path-plans/paths.csv with [the recorded paths](../../results/adaptation/structure/paths.csv). The orientation string has one character per edge, 0 for forward and 1 for reverse. The order always connects the first and last labels. The optimal fixed script lists 4 × instrument index + 2 × X + Y, in execution order. To replay a public script pass `mode="fixed", anchors=1, order=script` to `prior.controller` via `play.play`. The post-sweep controller is `continuation.controller`. Both require the matching family.
+
+The order study compares eight strategies on the same six orders in the same worlds. A file name identifies the number of labels, number of absolute references (0 denotes the unrestricted mixed prior), deadline per order and number of orders. Read the six reward bits as strings. Each trial counts once in the paired comparison. The public finite-prior reference limits explicit enumeration to two million hypotheses. The simulator and baseline neural policies do not enumerate hidden systems.
+
+To audit every stored path count through the scalar environment, run `python -m mechanism.panel.verify results/adaptation/structure/paths.csv scratch/replay-paths`. This is a long check. Use `python -m pytest -q tests/mechanism/test_panel_bounds.py` for the short independent cross-checks.
+
+## Changed-order learner diagnostic
+
+```bash
+python -m mechanism.panel.transfer --smoke --root scratch/transfer-check
+python -m mechanism.panel.transfer --root scratch/transfer --out scratch/transfer-results
+```
+
+The second command is a long CPU study. It resumes by completed fit. The small path uses three orders in every possible sequence on AB, BC, CD. Clean uses AND, anchor uses one hidden absolute reference. Reversal of label IDs is a paired observation intervention. The tree and large conditions sample random layouts and evaluate on fresh development seeds. Each masks entry in rows.csv is one hexadecimal integer per order, low bit for trial zero. For a single eight-label run use `python -m mechanism.panel.run --config configs/panel/transfer.toml --updates 100 --out scratch/transfer-quick`.

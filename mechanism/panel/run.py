@@ -25,6 +25,10 @@ from mechanism.types import Op
 
 
 def sample(c, split, start, size):
+    if split.startswith("transfer_"):
+        from mechanism.panel.transfer import trials
+
+        return trials(split.removeprefix("transfer_"), train=True)
     if c.canonical and c.resets == 0:
         if split in ARMS and split != "even":
             return census(split)
@@ -125,7 +129,12 @@ def run(args):
             raise ArithmeticError("nonfinite model")
         save(args.out, c, cfg, state, key, offset + args.updates, split)
     trained = perf_counter()
-    trials = sample(c, args.eval_split, 81000, args.samples)
+    if split.startswith("transfer_") and args.eval_split == "iid":
+        from mechanism.panel.transfer import trials as transfer_trials
+
+        trials = transfer_trials(split.removeprefix("transfer_"))
+    else:
+        trials = sample(c, args.eval_split, 81000, args.samples)
     rewards, traces = greedy(state, c, cfg, trials, args.memory)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "traces.json").write_text(

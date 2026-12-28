@@ -106,3 +106,34 @@ class DevicePanel(unittest.TestCase):
             rec = rollout(state, w, key, 8, cfg.width, memory=memory, protocol=device)
             self.assertTrue(np.isfinite(rec.logp).all())
             self.assertTrue((rec.reward.sum(0) <= 2).all())
+
+    def test_transfer_layouts(self):
+        from mechanism.panel.orders import evaluate
+        from mechanism.panel.transfer import encode, relabel, trials
+
+        path = trials("anchor")
+        self.assertEqual(len(path), 576)
+        self.assertEqual(len(trials("clean")), 96)
+        t = path[0]
+        self.assertEqual(relabel(relabel(t)), t)
+        self.assertEqual(relabel(t).worlds, t.worlds)
+        self.assertNotEqual(t.edges, relabel(t).edges)
+        self.assertEqual(encode(np.asarray([[0, 1], [1, 1], [1, 0]])), ["0x6", "0x3"])
+        for task in ("clean", "anchor", "tree", "large"):
+            from mechanism.panel.transfer import TASKS
+
+            c = TASKS[task]
+            for t in trials(task)[:3]:
+                for policy in (
+                    "fixed",
+                    "skip",
+                    "greedy",
+                    "fresh",
+                    "local",
+                    "none",
+                    "witness",
+                ):
+                    scores, steps, tests = evaluate(t, c, policy, 0)
+                    self.assertEqual(len(scores), c.episodes)
+                    self.assertLessEqual(steps, c.horizon * c.episodes)
+                    self.assertGreaterEqual(steps, tests + c.episodes)
