@@ -112,3 +112,7 @@ Entity policy trained on two ordinary stages failed at 4+ stages. Direct mixed t
 ## 3F · 01:32 UTC · outcome and recovery
 
 From 70aa957. At 40 components, 56 actions, adaptive mixed inference solved 114/128 against 54/128 for fixed order. Both perfect at 88 actions. Shared entity policy 0 at four or more stages. The single curriculum run also left greedy transfer unchanged. CPU only. See reports/mechanism.md. Clean checkout of the staged source installed from cache in 2.58 s. 47 tests passed, one GPU-only test skipped. Matched exact and reference studies, viewer HTML and the seed-11 greedy replay byte for byte after retraining in 9.8 s. The multi-seed study and scale training were run once. Chromium checked all 96 traces and controls in memory including a 360-pixel viewport. Local Git history and source archive provided. No background runs pending.
+
+## M0 · 2026-12-28 01:50:08 UTC
+
+Baseline fd942f4, current GitHub branch matched local. Four CPU equivalents, 32 GiB available, JAX CPU 0.8.3, Flax 0.12.6, Python 3.12. The objective now explicitly includes learning experiments. Use existing diagnostics and the single-goal protocol. Avoid adding new actions, shaping the return or exposing privileged features. Prespecify each comparison in the journal and separate structural policy priors from evidence that a learned policy adapted. Last half hour reserved for handoff.

@@ -46,3 +46,10 @@ Started 2026-12-28 01:12:30 UTC on new local branch codex/mechanism from 61b9c05
 | 3F | Branch tip at handoff | 47 passed, GPU test skipped, clean setup and training reproduction |
 
 To inspect any milestone without moving the branch, use a separate worktree, for example `git worktree add --detach ../mechanism-3b 2b0d2f4`. For the complete history from the bundle use `git clone -b codex/mechanism <bundle-path> mechanism-recovered`.
+
+## Eight-hour Mechanism investigation · active
+
+- Window 2026-12-28 01:50:08–09:50:08 UTC. Keep this deadline across continuations. Reserve the closing half hour for verification, reporting and recovery.
+- New branch `codex/mechanism-adaptation` from `codex/mechanism` at fd942f453a3515a1de3a59353b6fa456b35c87cb, verified against origin before branching. The user authorized milestone commits and pushes to this new branch only.
+- First reproduce the collapse, separate exploration, credit assignment and representation effects, and test transfer using public structure. Then test stronger controls for feedback-dependent behavior, recovery and shortcut use. Keep the environment interface and terminal reward intact. Reserve fresh evaluation worlds for locked comparisons. No final release or private test.
+- On continuation check the latest entries here and in RESEARCH_JOURNAL.md, git status and active processes. Use the existing .venv with one BLAS thread. Keep only compact evidence in Git.

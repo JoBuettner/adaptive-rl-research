@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BRANCH = "codex/benchmark-v1"
+BRANCH = "codex/mechanism-adaptation"
 
 
 def git(*args):
