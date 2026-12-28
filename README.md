@@ -8,10 +8,11 @@ Calibrate two dials for an order that no individual instrument can check. The in
 ./mechanism/setup.sh
 source .venv/bin/activate
 python -m mechanism.panel.demo
+python -m mechanism.panel.evaluate
 python -m mechanism.panel.viewer > lab.html
 ```
 
-Open `lab.html` in a browser. Try a few readings, open **Which action is worth taking next?** and vary the time left. Then try **Transfer replay** to see a recorded policy use a reading from an earlier order.
+The [paired evaluation](mechanism/panel/README.md#run-a-paired-experiment) runs on CPU and accepts your own policy. Open `lab.html` in a browser. Try a few readings, open **Which action is worth taking next?** and vary the time left. Then try **Transfer replay** to see a recorded policy use a reading from an earlier order.
 
 | Question | [Preset](configs/panel) | Labels | Actions per order | Orders |
 |---|---|---:|---:|---:|

@@ -33,6 +33,39 @@ Only the public mask entries are legal. A failed production damages the latch. A
 
 Score the sum of rewards per trial, with a maximum equal to the number of episodes. Keep horizons, reset allowances and numbers of episodes separate. The one-order case measures within-episode adaptation. For multiple orders, also report each episode separately and intervene on memory. Physical reset is a retry within one episode.
 
+## Run a paired experiment
+
+After setup, these commands take seconds on CPU. Add `--out scratch/paired.csv` to save a new file with each world's score, per-order outcomes, readings, resets and physical steps. Set `--trials`, `--start` and `--split iid|even|odd` for a different public sample. The defaults use 128 development worlds starting at 500000. Keep private evaluation seeds separate.
+
+```bash
+python -m mechanism.panel.evaluate
+python -m mechanism.panel.evaluate --config configs/panel/transfer.toml
+```
+
+The first command runs the six-label, 15-action task. The second runs six different requests in each eight-label world. Columns give the total score per world, resources consumed, the paired difference from a simple fixed sweep with an approximate 95% normal margin across independent worlds, and success by order.
+
+- **none** learns only from deliveries. **fixed** runs one standard sweep, choosing when to stop. It is weaker than the exact fixed-list ceiling used in the studies.
+- **skip** skips predictable measurements. **greedy** targets information using expected delivery improvement per action. **fresh** is the same controller with no carryover from earlier orders.
+- The controls use a public IID prior, including when evaluated on a parity subset. These exact-inference controls assume zero retries. Custom policies may use other configurations.
+
+Use the same runner with your own policy. Create a fresh generator for each world. The argument to the generator and every value returned by `yield` are public observations. Give stochastic policies their own random stream. Clear all private policy state on each new invocation.
+
+```python
+from mechanism.panel.core import Config
+from mechanism.panel.evaluate import evaluate, references, summary
+from mechanism.types import trigger
+
+def always_deliver(obs):
+    while True:
+        obs = yield trigger(2 + len(obs.edges))
+
+config = Config(8, 12, 6, mixed=True, anchors=1)
+policies = {**references(config), "immediate": always_deliver}
+rows = list(evaluate(config, range(500000, 500128), policies))
+for item in summary(rows, baseline="fixed"):
+    print(item["policy"], item["score"], item["per_order"])
+```
+
 ## Python API
 
 ```python
@@ -51,6 +84,10 @@ Pass only the observation to the agent. Trial contains private rules, future ord
 The generator shuffles label IDs, joins each later label to a uniformly chosen earlier label, then adds a configurable number of distinct extra edges. It draws orders without replacement from the remaining unordered pairs. Edges and orders have random orientations. This is a random recursive tree with optional chords. It is not uniform over graphs. The canonical diagnostic always has edges AB, BC and order AC.
 
 Layout, calibration and operation use separate seeded streams. Bits are IID unless the optional even or odd split conditions the sum of bits. Any proper subset of the bits is uniform in both splits. Operations are uniform conditional on at least one non-XOR. Complete truth tables then identify all calibrations. A unique positive AND row or a unique negative OR row gives absolute settings, and each XOR edge reveals a relative setting. Connectivity propagates this knowledge. The generator also replays one private solution per order. A solution with perfect information need not fit the public information-gathering budget.
+
+## Timing
+
+Run `python -m mechanism.panel.benchmark` for synchronized generation, packing, compilation and sustained simulation measurements. For the full learning loop use `python -m mechanism.panel.benchmark --fits scratch/measure` with an empty destination. This launches four separate training processes in sequence and includes startup, compilation, saving and evaluation. Use `--smoke` on either command for wiring checks. The optional `--device gpu` requires a compatible JAX installation. No GPU timings have been measured.
 
 ## Reproduce the tiny census
 

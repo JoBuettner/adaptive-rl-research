@@ -312,3 +312,7 @@ M17 ran 06:47:18–06:49:39 using a spare CPU core during V3 training. All four 
 ## 07:04 UTC · V3 replication
 
 All 32 fresh GRU fits completed in 38m19s. The clean-path primary effect replicated at 19.24 points (14.64 to 23.84), with a 15.02-point contrast on matched final transitions. Single-reference effect −0.21 points (−2.62 to 2.19). All 16 seeds per condition reported. No new hidden population. M18 began at 07:04:21 UTC. V4 still running with 163/384 completed around the start of M18.
+
+## 07:09 UTC · experiment entry points
+
+Added a small paired evaluator that passes only public observations to a fresh policy generator per trial. Its control traces agree with the order study. The default 128-trial quick checks for six labels and eight labels ran in about two seconds combined, using development seeds 500000–500127 only. These convenience runs should not replace exact contrasts. Verified timing entry points with three simulator smoke runs and four two-update subprocesses. Final timing will follow the training study to avoid contention.
