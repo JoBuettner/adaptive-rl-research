@@ -1,0 +1,66 @@
+path,study,module,protocol,archived_in,sha256
+deadline.csv,M2,mechanism.research.deadline,"serial clean and mixed stages, exact IID",2f0330374679f99ae6f96f088060c3d8f0619f98,b100213895c76248ae16fec1308537ef6b1ff4c380ea609f2cc7eae357ff1f89
+diagnosis/fit.csv,M1,mechanism.research.diagnose,"clean stages 1-4, fit seeds 31-38",3e6971d586d731b27303183ed276cf557681c9aa,e89c210275a4a9782783703c8ada7d3e16d48a9e4802d4eb534bbe4bbe92e807
+diagnosis/trace.csv,M1,mechanism.research.diagnose,"clean stages 1-4, fit seeds 31-38",3e6971d586d731b27303183ed276cf557681c9aa,71a13f17f6010d3c29c8a8762f96f301a732924a6209a1c3f5f4f45b14ff83fc
+frontier/bounds.csv,M16,mechanism.panel.bounds,"6 labels, two absolute references, exact IID",330e6559c91d6661196178e51b723b59d86138f7,a0426d9b052a40371da119a3995a0308d47ceb5769b6b4d33dc629b725977ce5
+frontier/learning.csv,M21,mechanism.panel.fit_path,"path_6x15 redraw, fits 101-108, evaluation 81000-82023",5a4b31059144bdcb85e2085af8650257bd4aa8f3,ffb2f843a3bf0f82ae1f5e8cd04d2966b8fb8b830d46164f614c977eb127ae77
+frontier/middle.csv,M19,mechanism.panel.middle,"path_6x15 without CD, exact IID",2e0f37b38ac0c4f15bb7491fd5bf729f56f24297,676afbaf6ed5179ef32ced669cc5d9f535ff07dc61e7b061a3a97517c517c6cc
+frontier/readout.csv,M21,mechanism.panel.readout,"path_6x15 M21 fits and greedy, evaluation 81000-82023",5a4b31059144bdcb85e2085af8650257bd4aa8f3,035f3a1490a729c5cff00fbc4faba0cd4aaaf8870bb632da4487dffcd19a6d96
+frontier/replay.csv,M16,mechanism.panel.frontier,"path_6x15, full replay",330e6559c91d6661196178e51b723b59d86138f7,1ac16e73fcf8a1ce322782cbfecb4130cec906b462dd2f31d08d499ce2ff6fc7
+frontier/timing.csv,M16,mechanism.panel.frontier,"path_6x15, full replay",330e6559c91d6661196178e51b723b59d86138f7,cbef036a7556109a72f71291347c858b59d234fe7062147f3eaf14d1d028be96
+invest/timing.csv,M13,mechanism.panel.invest,"4-label paths, 2-3 orders, exact IID",06950739700efe8c57b20aa954447973a2e67308,4e48c2663e0cf28ca963a770d0291a736fa0af46ed9a3e7561bcceff8ec591b3
+invest/trials.csv,M13,mechanism.panel.invest,"4-label paths, 2-3 orders, exact IID",06950739700efe8c57b20aa954447973a2e67308,b0ef1abdd7c14a7e56ad5a6bba07b80922f74d74b781903c6d78d0ee63f5cb1c
+learning/curve.csv,M4,mechanism.panel.learning,"tiny paths, seeds 101-116, full census and parity split",a39d2d3b91e1adb9cf42a415674d7038a675a71e,6d7ecbeaa0d3a696c278487a464e94f02bbcf19b0d5d93f9e27c21c1b27cb2ec
+learning/rows.csv,M4,mechanism.panel.learning,"tiny paths, seeds 101-116, full census and parity split",a39d2d3b91e1adb9cf42a415674d7038a675a71e,9fae619e5ecda070b672048d8437a9b7016fc687b6cd3f78fb2af54c6bf56dab
+orders/n6-a0-h12-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,36634bf8c2f575e905aabedada422288f157bd2c7003b5ffd23e63e513c3b337
+orders/n6-a0-h16-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,c693e6238afcb3151a8beb56a1c029ffaee5e6cbf371d65204f963d8df5b5201
+orders/n6-a0-h20-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,ad7076b909399b5963b685b0d2e444fd787f582917eeb3b12008221e918a611e
+orders/n6-a0-h24-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,55bef8a0cdb105b59e1dc75db9c55b3a218bab73aa7b392363c3703061ab13ac
+orders/n6-a0-h5-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,4024bd2804993c14d331af0c41bfd069e066fd4f138791a2eb94867126447bf0
+orders/n6-a0-h8-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,d09b549695612930e1d73ded4a25d98444e9516579cab6a5ad74c8bcac342a91
+orders/n6-a1-h12-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,73bcf998514533dc9d219ec0d50655534392462ab0699939c2c1a75c55913d93
+orders/n6-a1-h16-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,d98a871a1d9846fe4a6bdcadfb94854298993ac720de95f77c31cce06c9b2620
+orders/n6-a1-h20-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,18fe0c4dbe78acca9fb449e98cb787fdb96b6bb0f5be5204293434b4913a6d0a
+orders/n6-a1-h24-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,f90cc276a09fa7c7eed6c470b7036a980b310cb7b27fbc5e5b47bcd385a8faf5
+orders/n6-a1-h5-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,95827b559b3867e2cd870adfc1c4e731ca5173c6d47090596de36281e53a62ca
+orders/n6-a1-h8-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,7e2d7f1b2661e5737e561e5c1e8257bea8b7a8ba6b17ed8d35a39cf66cee1c65
+orders/n8-a1-h12-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,fbcacb0e1e07f5d1b9e6aab75b0923ea4ca9020f949d45cdd5dbeb5ddcb3e187
+orders/n8-a1-h16-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,776a6a305a10c216512a2b8ce1187b446cdee25742f60a5b661d1b155804eb79
+orders/n8-a1-h20-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,fb9e0522c9a27bde7838df29b4e10c4e20b0e7c343b09008a63cd9ac2729cde3
+orders/n8-a1-h24-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,72e8a29d466afd5edb30a33ed51912667f9c73539db5cc8944a54503ba2adde1
+orders/n8-a1-h5-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,ee171cd3ba6c3940f6a37ef5e1412fa1012498d12ba8023475762966032b1c57
+orders/n8-a1-h8-e6.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,4cd1659065b67ef1b720b01e5a675eb8ce9df5427a06269e867a2abdf4679351
+orders/summary.csv,M7,mechanism.panel.orders,"6 distinct orders, seeds 100000-100127",a39d2d3b91e1adb9cf42a415674d7038a675a71e,efc6b9a280c82efae3a157701fbeaa70a7284b7312e0d2b01be45636a5266c10
+panel/choice.csv,M3,mechanism.panel.evidence,"tiny mixed path, exact IID",698a459587dc4419f2aa02ed1aef24e5df1fc79a,b9c89f70c8508dd58ffddd0a1c196be2c1e6468133ee6d5baad25552293bb01e
+panel/link.csv,M3,mechanism.panel.evidence,"tiny clean and mixed path, exact IID",698a459587dc4419f2aa02ed1aef24e5df1fc79a,621b95cbe52e2a33d27875e84b78a8e154f2b12a46ee940feb6c2984ce3d7528
+panel/retry.csv,M10,mechanism.panel.retry,"tiny clean and mixed path, 0-3 retries, exact IID",5ef724dd6bc53accf7c36e0b8f00c6aed6388f7e,c517e763c926a3ee2350372155fd3675d43773556d826b45007cccf56e2b0bf2
+panel/tiny.csv,M3,mechanism.panel.exact,"tiny clean and mixed path, exact IID",698a459587dc4419f2aa02ed1aef24e5df1fc79a,099453af8412319682a93acefdb273017eb81db7434179abffed5336da4e46e7
+redraw/controls.csv,M18,mechanism.panel.transfer,"fits 201-212, layout bank 80000-80511, redraw, evaluation 82000-82255",8235ee1d470dbf6a93fbaf02cde8c1b70e8c7e55,61a1f999ecb7b1b468ed56fbaa2fd8d14302a15d741e61d944acb4d9641d6895
+redraw/curve.csv,M18,mechanism.panel.transfer,"fits 201-212, layout bank 80000-80511, redraw, evaluation 82000-82255",8235ee1d470dbf6a93fbaf02cde8c1b70e8c7e55,ff1a22f1283b0826211ced99e3f669b60982ed139a144247eee6bdd95d717b90
+redraw/instruments.csv,M20,mechanism.panel.banks,"M18 tree fits 201-212, readings 410000-410255",8235ee1d470dbf6a93fbaf02cde8c1b70e8c7e55,9e624b64f57d2059c550f76ef4df5678a0e0085e8040779544bdcee579f166f8
+redraw/rows.csv,M18,mechanism.panel.transfer,"fits 201-212, layout bank 80000-80511, redraw, evaluation 82000-82255",8235ee1d470dbf6a93fbaf02cde8c1b70e8c7e55,cbfdf9dffcf48df59c7a613ab3a4264a96d37ed66188bb9d26f56c1be52823d8
+replication/history.csv,V3,mechanism.panel.history,"4-label paths, fits 301-316, full eligible census",656a2eb0526c69548fa00f8f03924b152a361927,953c6242c09f04bb9c76e5d514752877d8acd90bc28329b4a04cc502446f2446
+replication/runs.csv,V3,mechanism.panel.history,"4-label paths, fits 301-316, full eligible census",656a2eb0526c69548fa00f8f03924b152a361927,006f6c8d66555506e6c15e9c7fb8bd68d9c69fad11db9570db9e9e8c60625b8b
+structure/ceilings.csv,M5,mechanism.panel.locality,"trees and chords, layout seeds 90000-90511",21fe2b59af2d381bbad388cb7b1844af682fb102,929c9582af4c51c2944ea27be9579c47e2148763226f2c0e03edc23990fb2d70
+structure/depth.csv,M15,mechanism.panel.depth,"4-6 labels, variable reference counts, exact IID",f29ba9adae003452373c06e5e160f8fc6639b1ff,f4aee76a16edae4388a06270174ba94fce0338d1131b1783f7109585ea43a05f
+structure/depth_runtime.csv,M15,mechanism.panel.depth,"4-6 labels, variable reference counts, exact IID",f29ba9adae003452373c06e5e160f8fc6639b1ff,1659b065e459c321160dffed56918d6caf2f77316fb6542850ac17712ce91574
+structure/layouts.csv,M5,mechanism.panel.locality,"trees and chords, layout seeds 90000-90511",21fe2b59af2d381bbad388cb7b1844af682fb102,6a0ccb7934869b7b5c4ef53f8df73333d81079f99cf696e6efcd3d25cadf5577
+structure/lists.csv,M14,mechanism.panel.twostage,"6 labels, one absolute reference, 20 actions, exact IID",f5e10c21c6cb558d4bac5692a624ead2ec6c5e0e,b641bb090961b692dd87ab343b6f9fbecdd2d125d3a3c812aa65bace00e32c3a
+structure/paths.csv,M6,mechanism.panel.continuation,"4-6 labels, one absolute reference, exact IID",a39d2d3b91e1adb9cf42a415674d7038a675a71e,84fe56d8db2e05a277b4d6cdb2ac5749b2114f186aadbf8dd637e4ed37620a40
+structure/replay.csv,M6,mechanism.panel.verify,"4-6 labels, one absolute reference, full replay",5ef724dd6bc53accf7c36e0b8f00c6aed6388f7e,f207da74461519e8c4e0b67dac903ae537338017a409dd08f6b9a3e0ac55b907
+structure/two_stage.csv,M14,mechanism.panel.twostage,"4-6 labels, one absolute reference, exact IID",f5e10c21c6cb558d4bac5692a624ead2ec6c5e0e,75c13358220cea4891ff7a2c1039a47a40754377a057533fb3b9f17375944ae5
+timing/simulation.jsonl,CPU,mechanism.panel.benchmark,"batch 32/128/512, bank seeds 0 to batch minus 1, legal action stream 42",8545e08cc142b7bac9a14decbbd7e98f18278ff7,87c1f083f0236002c5c461662ae5bbef11fd752353b25c397b48c56e5a068288
+timing/training.jsonl,CPU,mechanism.panel.benchmark,"batch 128, seed 101, path, path_6x15, transfer",8545e08cc142b7bac9a14decbbd7e98f18278ff7,fa41f26eb52e5b02582285b5416b4c7b1af89842b056154270f9b8668580e021
+transfer/bank.csv,M17,mechanism.panel.banks,"M8 tree fits 201-212, rules 400000-400511",330e6559c91d6661196178e51b723b59d86138f7,24f2c6b4069493d9fb108b646cd6e6a0927c1bbed5a52b3152d53ff2c61ba19e
+transfer/controls.csv,M8,mechanism.panel.transfer,"fits 201-212, path census, tree training 80000-80511, evaluation 82000-82255",fbe04c20fd6d6954e91f79a97cffa28927f040ed,72b63129ebc8a3089bde783f2b779595ab0b95af298c4c63bab718fdaf28b980
+transfer/curve.csv,M8,mechanism.panel.transfer,"fits 201-212, path census, tree training 80000-80511, evaluation 82000-82255",fbe04c20fd6d6954e91f79a97cffa28927f040ed,5f7aa31588fbbb87a868105d92de0b37b0fe03c26c295f10b746bf32b7070711
+transfer/example.csv,M9,mechanism.panel.history,selected clean example from M8 seed 201,5ef724dd6bc53accf7c36e0b8f00c6aed6388f7e,8492bd6d2753c0a8a9347607ffb1cbe421c94cfa8cda4e805b5b59cac961c4b4
+transfer/history.csv,M9,mechanism.panel.history,"4-label paths, M8 fits 201-212, full eligible census",5ef724dd6bc53accf7c36e0b8f00c6aed6388f7e,08d770478d0c1b8998eb370e4dad279d399f129e815709dcd10c6108cb25ac45
+transfer/instruments.csv,M20,mechanism.panel.banks,"M8 tree fits 201-212, readings 410000-410255",2e0f37b38ac0c4f15bb7491fd5bf729f56f24297,1e07704181070d8ae9bc2c73f0b2c125d62c12816f9c85cb00de90018118a56d
+transfer/overlap.csv,M8,mechanism.panel.overlap,"tree banks 80000-80511, 82000-82255 and 300000-301023",506b2e9321489d7a13e278d126f6e8ff8761bc7f,1512c6cb49c9b6f4d285d63ddfbda3279e874223d7f9a237929d4ac2e1fa584c
+transfer/rows.csv,M8,mechanism.panel.transfer,"fits 201-212, path census, tree training 80000-80511, evaluation 82000-82255",fbe04c20fd6d6954e91f79a97cffa28927f040ed,8a0b59e3d5618da32e3314dd88410726833f84efc6d8ca8c55c68d58413fdf20
+validation/effects.csv,V2,mechanism.panel.validation,"8/10/12 labels, layouts 300000-301023, 310000-310511, 320000-320383",9265757709552754eb96eb04a1ed9fecf134a2fc,6e438238633907fded5c896fc06876840279972daa2c65df4588b3099e371fee
+validation/fixed.csv,V4,mechanism.panel.fixed_audit,"8 labels, layouts 330000-330383, full IID per layout",6231dcc7203623d69aa05696b8a62791aeb685d3,19839252d03fc2f0338ab024837fea8062d28685c29d9af088b3c70b886e51fd
+validation/graphs.csv,V2,mechanism.panel.validation,"8/10/12 labels, layouts 300000-301023, 310000-310511, 320000-320383",9265757709552754eb96eb04a1ed9fecf134a2fc,1d62a149cedfc0c4eb06fa95b2fc32e6b06e2eaf30969aba8f2fa72bb7dc2bd7
+validation/runtime.csv,V2,mechanism.panel.validation,"8/10/12 labels, layouts 300000-301023, 310000-310511, 320000-320383",9265757709552754eb96eb04a1ed9fecf134a2fc,8d784565d24c0cce0f57d7025a7a82991aa34ea18c8c18237c0e438a144e74fa
+validation/sequences.csv,V2,mechanism.panel.validation,"8 labels, six orders, seeds 300000-301023",9265757709552754eb96eb04a1ed9fecf134a2fc,f8eea4e3cc7b1a39f4b337060b1fbb304a8d432ed77573d9babd5f968533e201

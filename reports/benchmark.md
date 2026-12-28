@@ -8,7 +8,7 @@
 
 Two dials start at 00. Every label, A through F, secretly prefers zero or one. The instrument AB compares the first dial with A and the second with B. Its hidden gate lights for two matches (AND), at least one match (OR), or exactly one match (XOR). Adjacent instruments share a label. In the 15-action task two of the five instruments are AND or OR, and the rest are XOR. The order asks for **AF**, a pair with no instrument of its own.
 
-Set a dial, read an instrument or deliver. Each costs one action. Correct delivery pays one point. All other rewards are zero. With retries disabled, a wrong delivery ends that order. With multiple orders, the equipment and deadline refresh and the goal changes. The hidden system and the agent's memory persist. Score total reward across the trial. A new world starts with a fresh agent. Optional retries are off because [enough retries let the agent try every answer](panel.md#m10--when-does-retrying-replace-probing).
+To deliver AF, match dial X to A and dial Y to F. The agent can set a dial, read an instrument or deliver. Each choice costs one action. Correct delivery pays one point. All other rewards are zero. With retries disabled, a wrong delivery ends that order. With multiple orders, the equipment and deadline refresh and the goal changes. The hidden system and the agent's memory persist. Score total reward across the trial. A new world starts with a fresh agent. Optional retries are off because [enough retries let the agent try every answer](panel.md#m10--when-does-retrying-replace-probing).
 
 **One reading changes the plan.** Take the all-forward layout. At 00 the readings for AB, BC, CD, DE and EF are 1, 1, 0, 0 and 0. Change X to one, read CD (lit), change Y to one and read EF. Six actions remain.
 
@@ -63,4 +63,4 @@ python -m pytest -q tests
 
 [Measured CPU cost](panel-cost.md) for one training and evaluation process with four CPU equivalents was 72 seconds on the six-label task at 4,000 updates. On the six-order task it was 186 seconds at 2,000 updates and 374 seconds at 4,000. The simulator alone ran at 1.41–2.40 million legal actions per second across configurations. GPU support is unverified. Full repeated-seed evidence takes hours.
 
-[Environment and agent interface](../mechanism/panel/README.md) · [Data](../results/adaptation) · [Decisions](../DECISIONS.md) · [Journal](../RESEARCH_JOURNAL.md)
+[Environment and agent interface](../mechanism/panel/README.md) · [Data index and checksums](../results/adaptation) · [Decisions](../DECISIONS.md) · [Journal](../RESEARCH_JOURNAL.md)

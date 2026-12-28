@@ -17,7 +17,7 @@ Linux CPU with four CPU equivalents (five logical processors in the affinity mas
 
 Wall time includes starting Python, imports, world generation, compilation, training, saving, evaluation, trace checks, writing results and shutdown. Training and saving time starts inside the runner before JAX import. Each update starts 128 trials. The tiny path uses its entire IID census, including 64 evaluation trials. Both larger presets redraw private rules at training time, then evaluate on 128 fixed IID draws. Simulator padding costs time but does not advance completed trials. Agent behavior affects steps per second by changing the number of real actions per padded batch. One run per condition is a feasibility check. Use the [replicated studies](panel.md) for scores.
 
-The six-label model was byte-identical to M21 seed 101 after the same training on a different CPU affinity. M21 used a larger evaluation bank. Caches and package installation are separate. A fresh clone and fresh virtual environment with offline package cache took 3.0s for [setup](../mechanism/setup.sh). Network download time is unmeasured.
+The six-label model was byte-identical to M21 seed 101 after the same training on a different CPU affinity. M21 used a larger evaluation bank. Caches and package installation are separate. In a fresh clone, [setup](../mechanism/setup.sh) created a virtual environment and installed the packages from an offline cache in 3.0s. Network download time is unmeasured.
 
 ## Simulator with uniform legal actions
 
