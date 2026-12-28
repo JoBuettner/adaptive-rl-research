@@ -1,0 +1,253 @@
+anchor,episodes,horizon,first_goal,mode,draws,total,by_order,initial_test,steps,reads,last_reads,masks
+0,2,3,0,plan,32,31,12 19,8,180,40,0,0x11cc11cc 0xb179bb99
+0,2,3,0,first,32,31,12 19,8,180,40,0,0x11cc11cc 0xb179bb99
+0,2,3,0,each,32,31,12 19,8,180,40,0,0x11cc11cc 0xb179bb99
+0,2,3,1,plan,32,32,12 20,8,182,48,0,0x11aa11aa 0x51f5dd9b
+0,2,3,1,first,32,32,12 20,8,182,48,0,0x11aa11aa 0x51f5dd9b
+0,2,3,1,each,32,32,12 20,8,182,48,0,0x11aa11aa 0x51f5dd9b
+0,2,3,2,plan,32,31,12 19,0,180,40,0,0x505a505a 0xfa0f9c4f
+0,2,3,2,first,32,31,12 19,0,180,40,0,0x505a505a 0xfa0f9c4f
+0,2,3,2,each,32,31,12 19,0,180,40,0,0x505a505a 0xfa0f9c4f
+0,2,4,0,plan,32,43,18 25,4,221,88,0,0x13cf13cf 0xb7bbff9b
+0,2,4,0,first,32,43,18 25,4,221,88,0,0x13cf13cf 0xb7bbff9b
+0,2,4,0,each,32,43,18 25,4,221,88,0,0x13cf13cf 0xb7bbff9b
+0,2,4,1,plan,32,42,14 28,8,213,84,0,0x11ab11ab 0x73ffffbf
+0,2,4,1,first,32,42,14 28,8,213,84,0,0x11ab11ab 0x73ffffbf
+0,2,4,1,each,32,42,14 28,8,213,84,0,0x11ab11ab 0x73ffffbf
+0,2,4,2,plan,32,43,18 25,4,219,88,0,0x535b535b 0xfbafcfcf
+0,2,4,2,first,32,43,18 25,4,219,88,0,0x535b535b 0xfbafcfcf
+0,2,4,2,each,32,43,18 25,4,219,88,0,0x535b535b 0xfbafcfcf
+0,2,5,0,plan,32,52,20 32,0,250,110,0,0x770f770f 0xffffffff
+0,2,5,0,first,32,52,20 32,0,250,110,0,0x770f770f 0xffffffff
+0,2,5,0,each,32,52,20 32,0,250,110,0,0x770f770f 0xffffffff
+0,2,5,1,plan,32,50,18 32,8,245,95,0,0xff01ff01 0xffffffff
+0,2,5,1,first,32,50,18 32,8,245,95,0,0xff01ff01 0xffffffff
+0,2,5,1,each,32,50,18 32,8,245,95,0,0xff01ff01 0xffffffff
+0,2,5,2,plan,32,52,20 32,8,254,104,0,0x1bbb1bbb 0xffffffff
+0,2,5,2,first,32,52,20 32,8,254,104,0,0x1bbb1bbb 0xffffffff
+0,2,5,2,each,32,52,20 32,8,254,104,0,0x1bbb1bbb 0xffffffff
+0,2,6,0,plan,32,56,24 32,8,280,118,0,0xddcfddcf 0xffffffff
+0,2,6,0,first,32,56,24 32,8,280,118,0,0xddcfddcf 0xffffffff
+0,2,6,0,each,32,56,24 32,8,280,118,0,0xddcfddcf 0xffffffff
+0,2,6,1,plan,32,54,22 32,8,258,104,0,0xff0bff0b 0xffffffff
+0,2,6,1,first,32,54,22 32,8,258,104,0,0xff0bff0b 0xffffffff
+0,2,6,1,each,32,54,22 32,8,258,104,0,0xff0bff0b 0xffffffff
+0,2,6,2,plan,32,56,24 32,8,280,120,0,0xf3f3f3f3 0xffffffff
+0,2,6,2,first,32,56,24 32,8,280,120,0,0xf3f3f3f3 0xffffffff
+0,2,6,2,each,32,56,24 32,8,280,120,0,0xf3f3f3f3 0xffffffff
+0,2,7,0,plan,32,62,30 32,8,310,134,0,0xffdfffdf 0xffffffff
+0,2,7,0,first,32,62,30 32,8,310,134,0,0xffdfffdf 0xffffffff
+0,2,7,0,each,32,62,30 32,8,310,134,0,0xffdfffdf 0xffffffff
+0,2,7,1,plan,32,58,26 32,8,288,114,0,0xb5ffb5ff 0xffffffff
+0,2,7,1,first,32,58,26 32,8,288,114,0,0xb5ffb5ff 0xffffffff
+0,2,7,1,each,32,58,26 32,8,288,114,0,0xb5ffb5ff 0xffffffff
+0,2,7,2,plan,32,62,30 32,8,312,128,0,0xfbfffbff 0xffffffff
+0,2,7,2,first,32,62,30 32,8,312,128,0,0xfbfffbff 0xffffffff
+0,2,7,2,each,32,62,30 32,8,312,128,0,0xfbfffbff 0xffffffff
+0,2,8,0,plan,32,64,32 32,8,318,140,0,0xffffffff 0xffffffff
+0,2,8,0,first,32,64,32 32,8,318,140,0,0xffffffff 0xffffffff
+0,2,8,0,each,32,64,32 32,8,318,140,0,0xffffffff 0xffffffff
+0,2,8,1,plan,32,62,30 32,8,316,126,0,0xfbfffbff 0xffffffff
+0,2,8,1,first,32,62,30 32,8,316,126,0,0xfbfffbff 0xffffffff
+0,2,8,1,each,32,62,30 32,8,316,126,0,0xfbfffbff 0xffffffff
+0,2,8,2,plan,32,64,32 32,8,328,136,0,0xffffffff 0xffffffff
+0,2,8,2,first,32,64,32 32,8,328,136,0,0xffffffff 0xffffffff
+0,2,8,2,each,32,64,32 32,8,328,136,0,0xffffffff 0xffffffff
+0,2,9,0,plan,32,64,32 32,10,336,136,0,0xffffffff 0xffffffff
+0,2,9,0,first,32,64,32 32,10,336,136,0,0xffffffff 0xffffffff
+0,2,9,0,each,32,64,32 32,10,336,136,0,0xffffffff 0xffffffff
+0,2,9,1,plan,32,64,32 32,8,322,138,0,0xffffffff 0xffffffff
+0,2,9,1,first,32,64,32 32,8,322,138,0,0xffffffff 0xffffffff
+0,2,9,1,each,32,64,32 32,8,322,138,0,0xffffffff 0xffffffff
+0,2,9,2,plan,32,64,32 32,10,368,136,0,0xffffffff 0xffffffff
+0,2,9,2,first,32,64,32 32,10,368,136,0,0xffffffff 0xffffffff
+0,2,9,2,each,32,64,32 32,10,368,136,0,0xffffffff 0xffffffff
+0,3,3,0,plan,32,59,12 18 29,4,249,64,0,0xcf00cf 0x535b578b 0xffcfffef
+0,3,3,0,first,32,59,12 18 29,4,249,64,0,0xcf00cf 0x535b578b 0xffcfffef
+0,3,3,0,each,32,59,12 18 29,4,249,64,0,0xcf00cf 0x535b578b 0xffcfffef
+0,3,3,1,plan,32,57,12 19 26,8,260,73,0,0x11aa11aa 0x171f13df 0xdfbfb3f7
+0,3,3,1,first,32,57,12 19 26,8,260,73,0,0x11aa11aa 0x171f13df 0xdfbfb3f7
+0,3,3,1,each,32,56,12 20 24,8,261,67,0,0x11aa11aa 0x171fdd9b 0xdfbf91f7
+0,3,3,2,plan,32,59,12 18 29,4,253,74,6,0x51515151 0x53ab13cf 0xfffbfbfb
+0,3,3,2,first,32,59,12 18 29,4,253,74,6,0x51515151 0x53ab13cf 0xfffbfbfb
+0,3,3,2,each,32,59,12 18 29,4,253,74,6,0x51515151 0x53ab13cf 0xfffbfbfb
+0,3,4,0,plan,32,75,18 25 32,4,303,100,0,0x13cf13cf 0xf3f3ff9b 0xffffffff
+0,3,4,0,first,32,75,18 25 32,4,303,100,0,0x13cf13cf 0xf3f3ff9b 0xffffffff
+0,3,4,0,each,32,75,18 25 32,4,303,100,0,0x13cf13cf 0xf3f3ff9b 0xffffffff
+0,3,4,1,plan,32,73,14 27 32,8,303,102,0,0x11ab11ab 0xf3fbffbb 0xffffffff
+0,3,4,1,first,32,73,14 27 32,8,303,102,0,0x11ab11ab 0xf3fbffbb 0xffffffff
+0,3,4,1,each,32,73,14 28 31,8,300,99,0,0x11ab11ab 0xf5ff7fbf 0xfffffbff
+0,3,4,2,plan,32,75,18 25 32,4,305,100,0,0x535b535b 0xfbafdf2f 0xffffffff
+0,3,4,2,first,32,75,18 25 32,4,305,100,0,0x535b535b 0xfbafdf2f 0xffffffff
+0,3,4,2,each,32,75,18 25 32,4,305,100,0,0x535b535b 0xfbafdf2f 0xffffffff
+0,3,5,0,plan,32,84,20 32 32,0,337,117,0,0x770f770f 0xffffffff 0xffffffff
+0,3,5,0,first,32,84,20 32 32,0,337,117,0,0x770f770f 0xffffffff 0xffffffff
+0,3,5,0,each,32,84,20 32 32,0,337,117,0,0x770f770f 0xffffffff 0xffffffff
+0,3,5,1,plan,32,82,18 32 32,8,337,109,0,0xff01ff01 0xffffffff 0xffffffff
+0,3,5,1,first,32,82,18 32 32,8,337,109,0,0xff01ff01 0xffffffff 0xffffffff
+0,3,5,1,each,32,82,18 32 32,8,337,109,0,0xff01ff01 0xffffffff 0xffffffff
+0,3,5,2,plan,32,84,20 32 32,8,339,117,0,0x1bbb1bbb 0xffffffff 0xffffffff
+0,3,5,2,first,32,84,20 32 32,8,339,117,0,0x1bbb1bbb 0xffffffff 0xffffffff
+0,3,5,2,each,32,84,20 32 32,8,339,117,0,0x1bbb1bbb 0xffffffff 0xffffffff
+0,3,6,0,plan,32,88,24 32 32,8,364,120,0,0xddcfddcf 0xffffffff 0xffffffff
+0,3,6,0,first,32,88,24 32 32,8,364,120,0,0xddcfddcf 0xffffffff 0xffffffff
+0,3,6,0,each,32,88,24 32 32,8,364,120,0,0xddcfddcf 0xffffffff 0xffffffff
+0,3,6,1,plan,32,86,22 32 32,8,356,114,0,0xff0bff0b 0xffffffff 0xffffffff
+0,3,6,1,first,32,86,22 32 32,8,356,114,0,0xff0bff0b 0xffffffff 0xffffffff
+0,3,6,1,each,32,86,22 32 32,8,356,114,0,0xff0bff0b 0xffffffff 0xffffffff
+0,3,6,2,plan,32,88,24 32 32,8,378,124,0,0xf3f3f3f3 0xffffffff 0xffffffff
+0,3,6,2,first,32,88,24 32 32,8,378,124,0,0xf3f3f3f3 0xffffffff 0xffffffff
+0,3,6,2,each,32,88,24 32 32,8,378,124,0,0xf3f3f3f3 0xffffffff 0xffffffff
+0,3,7,0,plan,32,94,30 32 32,8,398,136,0,0xffdfffdf 0xffffffff 0xffffffff
+0,3,7,0,first,32,94,30 32 32,8,398,136,0,0xffdfffdf 0xffffffff 0xffffffff
+0,3,7,0,each,32,94,30 32 32,8,398,136,0,0xffdfffdf 0xffffffff 0xffffffff
+0,3,7,1,plan,32,90,26 32 32,8,386,124,0,0xb5ffb5ff 0xffffffff 0xffffffff
+0,3,7,1,first,32,90,26 32 32,8,386,124,0,0xb5ffb5ff 0xffffffff 0xffffffff
+0,3,7,1,each,32,90,26 32 32,8,386,124,0,0xb5ffb5ff 0xffffffff 0xffffffff
+0,3,7,2,plan,32,94,30 32 32,8,406,136,0,0xfbfffbff 0xffffffff 0xffffffff
+0,3,7,2,first,32,94,30 32 32,8,406,136,0,0xfbfffbff 0xffffffff 0xffffffff
+0,3,7,2,each,32,94,30 32 32,8,406,136,0,0xfbfffbff 0xffffffff 0xffffffff
+0,3,8,0,plan,32,96,32 32 32,8,398,142,0,0xffffffff 0xffffffff 0xffffffff
+0,3,8,0,first,32,96,32 32 32,8,398,142,0,0xffffffff 0xffffffff 0xffffffff
+0,3,8,0,each,32,96,32 32 32,8,398,142,0,0xffffffff 0xffffffff 0xffffffff
+0,3,8,1,plan,32,94,30 32 32,8,416,136,0,0xfbfffbff 0xffffffff 0xffffffff
+0,3,8,1,first,32,94,30 32 32,8,416,136,0,0xfbfffbff 0xffffffff 0xffffffff
+0,3,8,1,each,32,94,30 32 32,8,416,136,0,0xfbfffbff 0xffffffff 0xffffffff
+0,3,8,2,plan,32,96,32 32 32,8,444,140,0,0xffffffff 0xffffffff 0xffffffff
+0,3,8,2,first,32,96,32 32 32,8,444,140,0,0xffffffff 0xffffffff 0xffffffff
+0,3,8,2,each,32,96,32 32 32,8,444,140,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,0,plan,32,96,32 32 32,10,420,138,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,0,first,32,96,32 32 32,10,420,138,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,0,each,32,96,32 32 32,10,420,138,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,1,plan,32,96,32 32 32,8,404,142,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,1,first,32,96,32 32 32,8,404,142,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,1,each,32,96,32 32 32,8,404,142,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,2,plan,32,96,32 32 32,10,460,140,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,2,first,32,96,32 32 32,10,460,140,0,0xffffffff 0xffffffff 0xffffffff
+0,3,9,2,each,32,96,32 32 32,10,460,140,0,0xffffffff 0xffffffff 0xffffffff
+1,2,3,0,plan,192,152,56 96,8,1065,352,0,0xfd0bf0fd0bf0000000000000fd0bf0fd0bf0 0x3f00ffab400fefac102b0f0fefec0fc0700feebc0fc03f0
+1,2,3,0,first,192,152,56 96,8,1065,352,0,0xfd0bf0fd0bf0000000000000fd0bf0fd0bf0 0x3f00ffab400fefac102b0f0fefec0fc0700feebc0fc03f0
+1,2,3,0,each,192,152,56 96,8,1065,352,0,0xfd0bf0fd0bf0000000000000fd0bf0fd0bf0 0x3f00ffab400fefac102b0f0fefec0fc0700feebc0fc03f0
+1,2,3,1,plan,192,154,56 98,8,1100,364,0,0xfef430fef430000000000000fef430fef430 0x3facff80c80feeec102f0f0fffaf0fd4000fefa80fef000
+1,2,3,1,first,192,154,56 98,8,1100,364,0,0xfef430fef430000000000000fef430fef430 0x3facff80c80feeec102f0f0fffaf0fd4000fefa80fef000
+1,2,3,1,each,192,154,56 98,8,1100,364,0,0xfef430fef430000000000000fef430fef430 0x3facff80c80feeec102f0f0fffaf0fd4000fefa80fef000
+1,2,3,2,plan,192,152,56 96,0,1081,384,0,0x3f03f03e03e00100100300303f03f03e03e001001003003 0xffffff07e07cfaee800c000303fbc002e04cffeebaf10003
+1,2,3,2,first,192,152,56 96,0,1081,384,0,0x3f03f03e03e00100100300303f03f03e03e001001003003 0xffffff07e07cfaee800c000303fbc002e04cffeebaf10003
+1,2,3,2,each,192,152,56 96,0,1081,384,0,0x3f03f03e03e00100100300303f03f03e03e001001003003 0xffffff07e07cfaee800c000303fbc002e04cffeebaf10003
+1,2,4,0,plan,192,190,64 126,0,1341,600,0,0xfff000041fbeeba000000000fff000041fbeeba000000 0xbcffeffaacc0feffaa4f37ccbcffefeae271faeacf4b070f
+1,2,4,0,first,192,190,64 126,0,1341,600,0,0xfff000041fbeeba000000000fff000041fbeeba000000 0xbcffeffaacc0feffaa4f37ccbcffefeae271faeacf4b070f
+1,2,4,0,each,192,190,64 126,0,1341,600,0,0xfff000041fbeeba000000000fff000041fbeeba000000 0xbcffeffaacc0feffaa4f37ccbcffefeae271faeacf4b070f
+1,2,4,1,plan,192,188,60 128,8,1272,542,0,0x2f030001000fee03b11340c02f030001000fee03b11340c 0xfefbf0ec0a82faebfbfde4fffffaf0efeab0fee02ff9383f
+1,2,4,1,first,192,188,60 128,8,1272,542,0,0x2f030001000fee03b11340c02f030001000fee03b11340c 0xfefbf0ec0a82faebfbfde4fffffaf0efeab0fee02ff9383f
+1,2,4,1,each,192,188,60 128,8,1272,542,0,0x2f030001000fee03b11340c02f030001000fee03b11340c 0xfefbf0ec0a82faebfbfde4fffffaf0efeab0fee02ff9383f
+1,2,4,2,plan,192,190,64 126,8,1339,606,0,0x2f000feb40002f000feb40002f000feb40002f000feb400 0xfafac1ffe63df2ea83fbc63cfbfaf1febcbdf3eab3faa83c
+1,2,4,2,first,192,190,64 126,8,1339,606,0,0x2f000feb40002f000feb40002f000feb40002f000feb400 0xfafac1ffe63df2ea83fbc63cfbfaf1febcbdf3eab3faa83c
+1,2,4,2,each,192,190,64 126,8,1339,606,0,0x2f000feb40002f000feb40002f000feb40002f000feb400 0xfafac1ffe63df2ea83fbc63cfbfaf1febcbdf3eab3faa83c
+1,2,5,0,plan,192,234,80 154,4,1696,755,0,0xfffefb000000fbeeba000000fffefb000000fbeeba000000 0xfefefbeebeebfbeffbfefed3fefefbfeff50bffeef1d4fdf
+1,2,5,0,first,192,234,80 154,4,1696,755,0,0xfffefb000000fbeeba000000fffefb000000fbeeba000000 0xfefefbeebeebfbeffbfefed3fefefbfeff50bffeef1d4fdf
+1,2,5,0,each,192,234,80 154,4,1696,755,0,0xfffefb000000fbeeba000000fffefb000000fbeeba000000 0xfefefbeebeebfbeffbfefed3fefefbfeff50bffeef1d4fdf
+1,2,5,1,plan,192,220,66 154,4,1690,786,0,0x2feeb43030cfee00010040002feeb43030cfee000100400 0xffffebef3bceffefa8ff67fbfffeebff3bfcfffefcbb4fab
+1,2,5,1,first,192,220,66 154,4,1690,786,0,0x2feeb43030cfee00010040002feeb43030cfee000100400 0xffffebef3bceffefa8ff67fbfffeebff3bfcfffefcbb4fab
+1,2,5,1,each,192,220,66 154,4,1690,786,0,0x2feeb43030cfee00010040002feeb43030cfee000100400 0xffffebef3bceffefa8ff67fbfffeebff3bfcfffefcbb4fab
+1,2,5,2,plan,192,234,80 154,8,1705,747,0,0xfef000eeb000fef000eeb000fef000eeb000fef000eeb000 0xffeac5fff3fdfbfa87efe3fffefaf5ffbaf9faffbfefbebf
+1,2,5,2,first,192,234,80 154,8,1705,747,0,0xfef000eeb000fef000eeb000fef000eeb000fef000eeb000 0xffeac5fff3fdfbfa87efe3fffefaf5ffbaf9faffbfefbebf
+1,2,5,2,each,192,234,80 154,8,1705,747,0,0xfef000eeb000fef000eeb000fef000eeb000fef000eeb000 0xffeac5fff3fdfbfa87efe3fffefaf5ffbaf9faffbfefbebf
+1,2,6,0,plan,192,268,88 180,4,1971,941,0,0xfffaf0ed0000fbeab0e90000fffaf0ed0000fbeab0e90000 0xfffbfffefffffbebffffffbfffffffffeffdfffff7ffffd3
+1,2,6,0,first,192,268,88 180,4,1971,941,0,0xfffaf0ed0000fbeab0e90000fffaf0ed0000fbeab0e90000 0xfffbfffefffffbebffffffbfffffffffeffdfffff7ffffd3
+1,2,6,0,each,192,268,88 180,4,1971,941,0,0xfffaf0ed0000fbeab0e90000fffaf0ed0000fbeab0e90000 0xfffbfffefffffbebffffffbfffffffffeffdfffff7ffffd3
+1,2,6,1,plan,192,250,78 172,8,2033,881,0,0xfc0bc0ec0000faf03301f03cfc0bc0ec0000faf03301f03c 0xfffbfffffef7fbfebbf9f7fffffffffffefbffffffd9f8bd
+1,2,6,1,first,192,250,78 172,8,2033,881,0,0xfc0bc0ec0000faf03301f03cfc0bc0ec0000faf03301f03c 0xfffbfffffef7fbfebbf9f7fffffffffffefbffffffd9f8bd
+1,2,6,1,each,192,250,78 172,8,2033,881,0,0xfc0bc0ec0000faf03301f03cfc0bc0ec0000faf03301f03c 0xfffbfffffef7fbfebbf9f7fffffffffffefbffffffd9f8bd
+1,2,6,2,plan,192,268,88 180,4,1946,919,0,0xfefeebeaa000fef0410c3000fefeebeaa000fef0410c3000 0xfffffffffffffffff75f73fffefffffbeffffefebfffffff
+1,2,6,2,first,192,268,88 180,4,1946,919,0,0xfefeebeaa000fef0410c3000fefeebeaa000fef0410c3000 0xfffffffffffffffff75f73fffefffffbeffffefebfffffff
+1,2,6,2,each,192,268,88 180,4,1946,919,0,0xfefeebeaa000fef0410c3000fefeebeaa000fef0410c3000 0xfffffffffffffffff75f73fffefffffbeffffefebfffffff
+1,2,7,0,plan,192,289,98 191,8,2192,1070,0,0xfffaf0edc8b0f90ab341082cfffaf0edc8b0f90ab341082c 0xfffeffffffffffffffffffffffffffffffffffffffffffff
+1,2,7,0,first,192,288,100 188,8,2225,1045,0,0xfd0bf0ed0af0f93bb341c82cfd0bf0ed0af0f93bb341c82c 0xfffffffffffffffffffffeefffffffffffffffffffffffaf
+1,2,7,0,each,192,288,100 188,8,2225,1045,0,0xfd0bf0ed0af0f93bb341c82cfd0bf0ed0af0f93bb341c82c 0xfffffffffffffffffffffeefffffffffffffffffffffffaf
+1,2,7,1,plan,192,272,86 186,8,2141,1005,0,0x410bccf80e4303f03cfcf031410bccf80e4303f03cfcf031 0xfffffffbfefffffefffdfffffffbfffffffffffeffffffff
+1,2,7,1,first,192,272,86 186,8,2141,1005,0,0x410bccf80e4303f03cfcf031410bccf80e4303f03cfcf031 0xfffffffbfefffffefffdfffffffbfffffffffffeffffffff
+1,2,7,1,each,192,272,86 186,8,2141,1005,0,0x410bccf80e4303f03cfcf031410bccf80e4303f03cfcf031 0xfffffffbfefffffefffdfffffffbfffffffffffeffffffff
+1,2,7,2,plan,192,289,98 191,4,2130,1015,0,0xfefec10c0b82fc1feba803c2fefec10c0b82fc1feba803c2 0xfffffffffffffffffffffffffffffffffbffffffffffffff
+1,2,7,2,first,192,288,100 188,0,2253,1035,0,0xfefec1faee8207104d0f30cefefec1faee8207104d0f30ce 0xffffffffffff7f7fffffffffffffffffffff7ffbffffffff
+1,2,7,2,each,192,288,100 188,0,2253,1035,0,0xfefec1faee8207104d0f30cefefec1faee8207104d0f30ce 0xffffffffffff7f7fffffffffffffffffffff7ffbffffffff
+1,2,8,0,plan,192,308,116 192,4,2442,1120,0,0xfffefbfbe38efbe0000c3b2cfffefbfbe38efbe0000c3b2c 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,0,first,192,308,116 192,4,2442,1120,0,0xfffefbfbe38efbe0000c3b2cfffefbfbe38efbe0000c3b2c 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,0,each,192,308,116 192,4,2442,1120,0,0xfffefbfbe38efbe0000c3b2cfffefbfbe38efbe0000c3b2c 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,1,plan,192,292,100 192,8,2374,1036,0,0xc10bffc10bffecd030fcf810c10bffc10bffecd030fcf810 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,1,first,192,292,100 192,8,2374,1036,0,0xc10bffc10bffecd030fcf810c10bffc10bffecd030fcf810 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,1,each,192,292,100 192,8,2374,1036,0,0xc10bffc10bffecd030fcf810c10bffc10bffecd030fcf810 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,2,plan,192,308,116 192,8,2362,1148,0,0xfefef8ec0730fefef8ec0730fefef8ec0730fefef8ec0730 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,2,first,192,308,116 192,8,2362,1148,0,0xfefef8ec0730fefef8ec0730fefef8ec0730fefef8ec0730 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,8,2,each,192,308,116 192,8,2362,1148,0,0xfefef8ec0730fefef8ec0730fefef8ec0730fefef8ec0730 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,0,plan,192,328,136 192,4,2619,1235,0,0xfff57bfbe73ed2e249debbeffff57bfbe73ed2e249debbef 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,0,first,192,328,136 192,4,2619,1235,0,0xfff57bfbe73ed2e249debbeffff57bfbe73ed2e249debbef 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,0,each,192,328,136 192,4,2619,1235,0,0xfff57bfbe73ed2e249debbeffff57bfbe73ed2e249debbef 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,1,plan,192,310,118 192,8,2353,1095,0,0xfdfab4fd473df0caf3c10bfcfdfab4fd473df0caf3c10bfc 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,1,first,192,310,118 192,8,2353,1095,0,0xfdfab4fd473df0caf3c10bfcfdfab4fd473df0caf3c10bfc 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,1,each,192,310,118 192,8,2353,1095,0,0xfdfab4fd473df0caf3c10bfcfdfab4fd473df0caf3c10bfc 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,2,plan,192,328,136 192,8,2421,1173,0,0xfc7ef356477cfeeefafe4ffcfc7ef356477cfeeefafe4ffc 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,2,first,192,328,136 192,8,2421,1173,0,0xfc7ef356477cfeeefafe4ffcfc7ef356477cfeeefafe4ffc 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,2,9,2,each,192,328,136 192,8,2421,1173,0,0xfc7ef356477cfeeefafe4ffcfc7ef356477cfeeefafe4ffc 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,3,0,plan,192,305,48 103 154,8,1511,531,0,0xfff000fff000000000000000fff000fff 0xfef000eeb000fefacaeeb4ff03facf01433df80bcf0007ff 0xfffbcfefebcf02efffeacffffffacffff4fcfefefaeebeff
+1,3,3,0,first,192,304,56 93 155,4,1523,453,0,0xfffefb10430c000000000000fffefb10430c 0x3f004febc8003facaeeb0cc03facf01433ffefacb10430c 0xfffbcfffeffcfffefffac30fbffacfeffcfefffefaeebecc
+1,3,3,0,each,192,304,56 93 155,4,1523,453,0,0xfffefb10430c000000000000fffefb10430c 0x3f004febc8003facaeeb0cc03facf01433ffefacb10430c 0xfffbcfffeffcfffefffac30fbffacfeffcfefffefaeebecc
+1,3,3,1,plan,192,295,48 103 144,8,1515,512,0,0x3f03f03f03f00000000000003f03f03f03f 0xfefac0ec0880ffeaceeff0fc02feff00400dfafa8f02f00f 0xfeffcfeebcff03fabbeab03ffefecffeecccfffabaefbbff
+1,3,3,1,first,192,291,56 93 142,8,1529,456,0,0xfef430fef430000000000000fef430fef430 0x2fac0f80c81feeec003f0fc02feff004001fefa8efef003 0xffffcbfab8f1fefebefeb03ffefacffaecc0fefebaeebff3
+1,3,3,1,each,192,289,56 98 135,8,1562,419,0,0xfef430fef430000000000000fef430fef430 0x3facff80c80feeec102f0f0fffaf0fd4000fefa80fef000 0xfefbcffeb8f0fefebefeb033fefacf02e8cefefeb1eebff3
+1,3,3,2,plan,192,305,48 103 154,4,1494,519,0,0x3f03f00000003f03f00000003f03f00000003f03f 0x2f000ebe33dfc0140f3c7fffffefb03a031fbeeba02803f 0xfffffbeabc7fffeffaf2b3fffc0eebfbff3fbfebcaf3ffff
+1,3,3,2,first,192,304,56 93 155,4,1511,441,0,0x3f00403b00c03f00403b00c03f00403b00c03f00403b00c 0x3f004eba30cffe144f38fcc000ffb03a8f0fffeba12800c 0xfffffbfab8fcfffffaf2bbccffffeffbbfccfffbcef3f3fc
+1,3,3,2,each,192,304,56 93 155,4,1511,441,0,0x3f00403b00c03f00403b00c03f00403b00c03f00403b00c 0x3f004eba30cffe144f38fcc000ffb03a8f0fffeba12800c 0xfffffbfab8fcfffffaf2bbccffffeffbbfccfffbcef3f3fc
+1,3,4,0,plan,192,368,64 125 179,4,1848,691,0,0xefb000000fbeeba000c30000efb000000fbeeba000c30 0xfefeebee32a2fefeaaafb4f3fefeebfaae08bbebcb4007fc 0xffffffffcf7dfbeffffbfffffffffffffe7effffbbfbffff
+1,3,4,0,first,192,368,64 125 179,4,1848,691,0,0xefb000000fbeeba000c30000efb000000fbeeba000c30 0xfefeebee32a2fefeaaafb4f3fefeebfaae08bbebcb4007fc 0xffffffffcf7dfbeffffbfffffffffffffe7effffbbfbffff
+1,3,4,0,each,192,368,64 125 179,4,1848,691,0,0xefb000000fbeeba000c30000efb000000fbeeba000c30 0xfefeebee32a2fefeaaafb4f3fefeebfaae08bbebcb4007fc 0xffffffffcf7dfbeffffbfffffffffffffe7effffbbfbffff
+1,3,4,1,plan,192,358,60 123 175,8,1916,711,0,0x2f030001000fee430fc340002f030001000fee430fc3400 0xfafbfacc0acbf2eff3f82ec1fbfffaffeefbfee022fc3020 0xfffffbfffa7fffffbffffaeefefffffefeefffffffef77fe
+1,3,4,1,first,192,358,60 123 175,8,1916,711,0,0x2f030001000fee430fc340002f030001000fee430fc3400 0xfafbfacc0acbf2eff3f82ec1fbfffaffeefbfee022fc3020 0xfffffbfffa7fffffbffffaeefefffffefeefffffffef77fe
+1,3,4,1,each,192,357,60 124 173,8,1914,705,0,0x2f030001000fee430fc340002f030001000fee430fc3400 0xfafbfacc0a8bf2eff3f8e4f1fbfffaffeefbfee022fc3020 0xfffffbfffa3fffefbfffbafefefffffefeefffffffef77fe
+1,3,4,2,plan,192,368,64 125 179,8,1836,689,0,0x2f000eeb00302f000eeb00302f000eeb00302f000eeb003 0xfeefebefe2fdfafa80ea8003fffbf0eff8f1fbeebbeaa00f 0xffffebfef6ffffffffffbfffffffebfff7fffefbeffff7ff
+1,3,4,2,first,192,368,64 125 179,8,1836,689,0,0x2f000eeb00302f000eeb00302f000eeb00302f000eeb003 0xfeefebefe2fdfafa80ea8003fffbf0eff8f1fbeebbeaa00f 0xffffebfef6ffffffffffbfffffffebfff7fffefbeffff7ff
+1,3,4,2,each,192,368,64 125 179,8,1836,689,0,0x2f000eeb00302f000eeb00302f000eeb00302f000eeb003 0xfeefebefe2fdfafa80ea8003fffbf0eff8f1fbeebbeaa00f 0xffffebfef6ffffffffffbfffffffebfff7fffefbeffff7ff
+1,3,5,0,plan,192,425,80 154 191,4,2259,819,0,0xfffefb000000fbeeba000000fffefb000000fbeeba000000 0xbffffbeafeabfbeefb5ffedfbffffbfaaf1cbfffef534fdf 0xffffffffffffffffffffefffffffffffffffffffffffffff
+1,3,5,0,first,192,425,80 154 191,4,2259,819,0,0xfffefb000000fbeeba000000fffefb000000fbeeba000000 0xbffffbeafeabfbeefb5ffedfbffffbfaaf1cbfffef534fdf 0xffffffffffffffffffffefffffffffffffffffffffffffff
+1,3,5,0,each,192,425,80 154 191,4,2259,819,0,0xfffefb000000fbeeba000000fffefb000000fbeeba000000 0xbffffbeafeabfbeefb5ffedfbffffbfaaf1cbfffef534fdf 0xffffffffffffffffffffefffffffffffffffffffffffffff
+1,3,5,1,plan,192,410,66 154 190,4,2286,927,0,0x2feeb43030cfee00010040002feeb43030cfee000100400 0xebffefefbbcfffed2cff77f9ffffebefcfbcfffefcfb4f2b 0xffffffffffffffffffffffffffffefffffffffffefffffff
+1,3,5,1,first,192,410,66 154 190,4,2286,927,0,0x2feeb43030cfee00010040002feeb43030cfee000100400 0xebffefefbbcfffed2cff77f9ffffebefcfbcfffefcfb4f2b 0xffffffffffffffffffffffffffffefffffffffffefffffff
+1,3,5,1,each,192,410,66 154 190,4,2286,927,0,0x2feeb43030cfee00010040002feeb43030cfee000100400 0xebffefefbbcfffed2cff77f9ffffebefcfbcfffefcfb4f2b 0xffffffffffffffffffffffffffffefffffffffffefffffff
+1,3,5,2,plan,192,425,80 154 191,8,2232,826,0,0xfef000eeb000fef000eeb000fef000eeb000fef000eeb000 0xfbeff4efb7ffffff85efe07dfafeffeffefbfefebeefbeb1 0xffffffffffffffffffffffffffffffffffffffffefffffff
+1,3,5,2,first,192,425,80 154 191,8,2232,826,0,0xfef000eeb000fef000eeb000fef000eeb000fef000eeb000 0xfbeff4efb7ffffff85efe07dfafeffeffefbfefebeefbeb1 0xffffffffffffffffffffffffffffffffffffffffefffffff
+1,3,5,2,each,192,425,80 154 191,8,2232,826,0,0xfef000eeb000fef000eeb000fef000eeb000fef000eeb000 0xfbeff4efb7ffffff85efe07dfafeffeffefbfefebeefbeb1 0xffffffffffffffffffffffffffffffffffffffffefffffff
+1,3,6,0,plan,192,460,88 180 192,4,2442,953,0,0xfffaf0ed0000fbeab0e90000fffaf0ed0000fbeab0e90000 0xfffbfbfebfffffebfffffffffffff5fffffcfffff7ff7fff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,0,first,192,460,88 180 192,4,2442,953,0,0xfffaf0ed0000fbeab0e90000fffaf0ed0000fbeab0e90000 0xfffbfbfebfffffebfffffffffffff5fffffcfffff7ff7fff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,0,each,192,460,88 180 192,4,2442,953,0,0xfffaf0ed0000fbeab0e90000fffaf0ed0000fbeab0e90000 0xfffbfbfebfffffebfffffffffffff5fffffcfffff7ff7fff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,1,plan,192,442,78 172 192,8,2574,931,0,0xfc0bc0ec0000faf03301f03cfc0bc0ec0000faf03301f03c 0xff7ffdffeefefffef3f9fffffefffdfefebdffffb7fffebf 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,1,first,192,442,78 172 192,8,2574,931,0,0xfc0bc0ec0000faf03301f03cfc0bc0ec0000faf03301f03c 0xff7ffdffeefefffef3f9fffffefffdfefebdffffb7fffebf 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,1,each,192,442,78 172 192,8,2574,931,0,0xfc0bc0ec0000faf03301f03cfc0bc0ec0000faf03301f03c 0xff7ffdffeefefffef3f9fffffefffdfefebdffffb7fffebf 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,2,plan,192,460,88 180 192,4,2479,973,0,0xfefeebeaa000fef0410c3000fefeebeaa000fef0410c3000 0xfffffffffffffffbffff77f1fffffffbe7fffeffbfefffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,2,first,192,460,88 180 192,4,2479,973,0,0xfefeebeaa000fef0410c3000fefeebeaa000fef0410c3000 0xfffffffffffffffbffff77f1fffffffbe7fffeffbfefffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,6,2,each,192,460,88 180 192,4,2479,973,0,0xfefeebeaa000fef0410c3000fefeebeaa000fef0410c3000 0xfffffffffffffffbffff77f1fffffffbe7fffeffbfefffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,0,plan,192,481,98 191 192,8,2635,1066,0,0xfffaf0edc8b0f90ab341082cfffaf0edc8b0f90ab341082c 0xffffffffffbfffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,0,first,192,480,100 188 192,8,2714,1044,0,0xfd0bf0ed0af0f93bb341c82cfd0bf0ed0af0f93bb341c82c 0xfdffffffeffffffffffffffffdffffffffffff7fffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,0,each,192,480,100 188 192,8,2714,1044,0,0xfd0bf0ed0af0f93bb341c82cfd0bf0ed0af0f93bb341c82c 0xfdffffffeffffffffffffffffdffffffffffff7fffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,1,plan,192,464,86 186 192,8,2633,1026,0,0x410bccf80e4303f03cfcf031410bccf80e4303f03cfcf031 0xffbffffb3ffffffffffffffffffbffffff7fffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,1,first,192,464,86 186 192,8,2633,1026,0,0x410bccf80e4303f03cfcf031410bccf80e4303f03cfcf031 0xffbffffb3ffffffffffffffffffbffffff7fffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,1,each,192,464,86 186 192,8,2633,1026,0,0x410bccf80e4303f03cfcf031410bccf80e4303f03cfcf031 0xffbffffb3ffffffffffffffffffbffffff7fffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,2,plan,192,481,98 191 192,4,2690,1076,0,0xfefec10c0b82fc1feba803c2fefec10c0b82fc1feba803c2 0xffffffffffffffffffffffffffffffefffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,2,first,192,480,100 188 192,0,2780,1082,0,0xfefec1faee8207104d0f30cefefec1faee8207104d0f30ce 0xffffffffffffb7ffffffffffffffffffffffe7ffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,7,2,each,192,480,100 188 192,0,2780,1082,0,0xfefec1faee8207104d0f30cefefec1faee8207104d0f30ce 0xffffffffffffb7ffffffffffffffffffffffe7ffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,0,plan,192,500,116 192 192,4,2943,1065,0,0xfffefbfbe38efbe0000c3b2cfffefbfbe38efbe0000c3b2c 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,0,first,192,500,116 192 192,4,2943,1065,0,0xfffefbfbe38efbe0000c3b2cfffefbfbe38efbe0000c3b2c 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,0,each,192,500,116 192 192,4,2943,1065,0,0xfffefbfbe38efbe0000c3b2cfffefbfbe38efbe0000c3b2c 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,1,plan,192,484,100 192 192,8,2849,1055,0,0xc10bffc10bffecd030fcf810c10bffc10bffecd030fcf810 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,1,first,192,484,100 192 192,8,2849,1055,0,0xc10bffc10bffecd030fcf810c10bffc10bffecd030fcf810 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,1,each,192,484,100 192 192,8,2849,1055,0,0xc10bffc10bffecd030fcf810c10bffc10bffecd030fcf810 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,2,plan,192,500,116 192 192,8,3068,1198,0,0xfefef8ec0730fefef8ec0730fefef8ec0730fefef8ec0730 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,2,first,192,500,116 192 192,8,3068,1198,0,0xfefef8ec0730fefef8ec0730fefef8ec0730fefef8ec0730 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,8,2,each,192,500,116 192 192,8,3068,1198,0,0xfefef8ec0730fefef8ec0730fefef8ec0730fefef8ec0730 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,0,plan,192,520,136 192 192,4,3053,1187,0,0xfff57bfbe73ed2e249debbeffff57bfbe73ed2e249debbef 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,0,first,192,520,136 192 192,4,3053,1187,0,0xfff57bfbe73ed2e249debbeffff57bfbe73ed2e249debbef 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,0,each,192,520,136 192 192,4,3053,1187,0,0xfff57bfbe73ed2e249debbeffff57bfbe73ed2e249debbef 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,1,plan,192,502,118 192 192,8,2839,1135,0,0xfdfab4fd473df0caf3c10bfcfdfab4fd473df0caf3c10bfc 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,1,first,192,502,118 192 192,8,2839,1135,0,0xfdfab4fd473df0caf3c10bfcfdfab4fd473df0caf3c10bfc 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,1,each,192,502,118 192 192,8,2839,1135,0,0xfdfab4fd473df0caf3c10bfcfdfab4fd473df0caf3c10bfc 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,2,plan,192,520,136 192 192,8,3188,1266,0,0xfc7ef356477cfeeefafe4ffcfc7ef356477cfeeefafe4ffc 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,2,first,192,520,136 192 192,8,3188,1266,0,0xfc7ef356477cfeeefafe4ffcfc7ef356477cfeeefafe4ffc 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff
+1,3,9,2,each,192,520,136 192 192,8,3188,1266,0,0xfc7ef356477cfeeefafe4ffcfc7ef356477cfeeefafe4ffc 0xffffffffffffffffffffffffffffffffffffffffffffffff 0xffffffffffffffffffffffffffffffffffffffffffffffff

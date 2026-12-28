@@ -144,3 +144,7 @@ python -m mechanism.panel.history --replicate --root scratch/v3fits --out scratc
 The V3 switch invokes exactly the M8 training and M9 history routines with fresh GRU seeds 301–316 and saves a separate history.csv. Without `--replicate`, passing only `--out` reads an existing history file. Run `python -m mechanism.panel.results scratch/transfer-results` after the M8 learner command to compute paired seed effects, and paired world effects where worlds were sampled. The two sources of variation are reported separately.
 
 To audit duplicate trials under label and instrument permutations and a global dial swap, run `python -m mechanism.panel.overlap`. This reconstructs the tree banks from seeds. [Interpretation and limitations](../../reports/panel.md#what-is-fresh-about-a-new-seed).
+
+## Does planning for a future request require a sacrifice?
+
+Run `python -m mechanism.panel.invest --root scratch/invest-parts --out scratch/invest` for the [M13 diagnostic](../../reports/panel.md#m13--is-it-worth-learning-something-for-a-later-order). Use empty directories on changed code. Each row fixes the first order (0 AC, 1 AD, 2 BD). The remaining requests are revealed one at a time. In each episode mask, bits from least significant to most significant follow permutations of the remaining orders, then settings in lexicographic order, then prior.assignments. The first macro in initial_test is 4 × instrument + 2 × X + Y, with instrument 3 for production. The solver runs only on the four-label path with no retries.

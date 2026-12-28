@@ -191,3 +191,36 @@ The two small M8 paths and V3 use complete censuses in training and evaluation. 
 Counts of evaluation draws with at least one match in training. The indexed comparison ignores wiring and keeps sensor and label numbering intact. For the other columns, ignore names and sensor indexing and allow a global swap of the two axes. Layouts include the directed instruments and the first or all ordered requests. Systems also require the same calibration on corresponding labels and operation on corresponding instruments. We root a tree at the first X label, mark each vertex with its roles in the requests, sort child subtrees and canonicalize over axis conventions. This captures the stated symmetries only. Short trajectories can be indistinguishable more often.
 
 The four-label random condition checks generalization within a small set of recurring structures. The eight-label condition gives a much stronger test of new wiring, although 219/256 draws reuse the same indexed bit vector as a training trial. V2 first-order enumeration covers every hidden assignment on its sampled layouts, so zero sampled full-system matches does not imply disjoint enumerated support. [Audit table](../results/adaptation/transfer/overlap.csv) · [Code](../mechanism/panel/overlap.py) · [Cross-check by enumerating relabelings](../tests/mechanism/test_panel_overlap.py).
+
+## M13 · is it worth learning something for a later order?
+
+Carrying evidence is useful. A stricter question is whether an agent should ever accept a **lower chance of success now** to get that evidence. The answer on the four-label path is yes, but rarely enough to change the average appreciably.
+
+Try an order for AC on the path AB, BC, CD with one absolute reference. Three actions per order. Suppose a first reading of BC at 00 stays dark, leaving 48 possible systems, half the support. With two actions left and no later order, change Y to one and produce 01. This solves 14/48. With two further orders after AC, there are 96 equally likely continuations, including both possible future request sequences. Compare two strategies conditional on the same reading.
+
+| Next action | Current wins | Future wins | Total |
+|---|---:|---:|---:|
+| Set Y to one and deliver | 28 | 119 | 147 |
+| Read CD, then deliver 00 | 20 | 128 | 148 |
+
+The extra experiment costs eight early wins and earns nine later ones. CD is useful even though D is absent from the current goal. This decision occurs with probability 1/6 if a policy always starts AC with BC. Another optimal plan starts with CD. The conditional opportunity alone does not force any particular first action.
+
+### How large is the benefit over all trials?
+
+Compare three **optimal** policies. Plan maximizes total reward, favoring current success on ties. First insists on maximizing immediate success on the first order, with the highest possible trial total subject to that constraint. Each applies the same requirement at every order, granting the best future among tied immediate choices. These controls can remember everything, change their experiments and plan for the future on ties.
+
+| Family | Orders | Actions each | Trials | Plan wins | First | Each | Gain per trial over Each |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Clean | 3 | 3 | 96 | 175 | 175 | 174 | 0.0104 |
+| Clean | 3 | 6 | 96 | 262 | 262 | 262 | 0 |
+| One reference | 2 | 7 | 576 | 850 | 848 | 848 | 0.0035 |
+| One reference | 3 | 3 | 576 | 905 | 899 | 897 | 0.0139 |
+| One reference | 3 | 4 | 576 | 1,094 | 1,094 | 1,093 | 0.0017 |
+| One reference | 3 | 6 | 576 | 1,362 | 1,362 | 1,362 | 0 |
+| One reference | 3 | 7 | 576 | 1,426 | 1,424 | 1,424 | 0.0035 |
+
+These are all positive contrasts and the two M8 training settings. At every other combination of two or three orders and three to nine actions the gap is zero. All 28 miss the 0.05-point development target. The M8 settings are useful for measuring **reuse**. Immediate sacrifice is unnecessary there. A zero gap still allows future knowledge to influence tie breaking.
+
+Exact uniform census of the ordered requests AC, AD and BD without replacement and all compatible latent systems. The solver sums over unseen future requests only at boundaries. Every experiment, failed or successful delivery and final-step reading updates the compatible set. Shortest dial moves suffice between triggers. Waiting without information can be replaced by an attempt at production. The search bounds each decision by its best possible immediate score plus perfect future success. All 28,224 trial replays (308,982 actions) matched the scalar model. A separate primitive-action calculation agreed on short tasks including the 905 vs 897 contrast. These are exposed finite populations. No sampling intervals apply.
+
+[Raw trial masks](../results/adaptation/invest/trials.csv) · [Timings](../results/adaptation/invest/timing.csv) · [Solver](../mechanism/panel/invest.py) · [Tests](../tests/mechanism/test_panel_invest.py).

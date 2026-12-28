@@ -77,3 +77,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 05:11 UTC. Previously verified 913b2e7. M12 [offline lab](mechanism/panel/README.md) complete. Generate with python -m mechanism.panel.viewer > lab.html after setup. V2 and M8 continue as above. Next audit overlap under label and sensor permutations, then run V3 after M8. Keep the 09:50:08 UTC deadline.
 
 - 05:13 UTC. Previously verified 2033297. [Tree overlap audit](results/adaptation/transfer/overlap.csv) completed. M13 asks if it ever pays to give up immediate success to investigate for a future goal, using the existing small exposed paths. M8, V2, V3 status as at 05:11 UTC.
+
+- 05:21 UTC. Previously verified 506b2e9. M13 [future-information test](results/adaptation/invest) complete, with little advantage from sacrificing the present goal. Investigating how many experiment choices need to depend on readings in the longer endpoint paths. M8 and V2 continue, V3 queued for after M8. Deadline 09:50:08 UTC.
