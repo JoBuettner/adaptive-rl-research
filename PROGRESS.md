@@ -25,3 +25,5 @@ Completed P12 on 2026-12-27 around 23:55 UTC. [Report](reports/probes.md) · [re
 Started 2026-12-28 01:12:30 UTC on new local branch codex/mechanism from 61b9c05. No user deadline. Planning checkpoint at 03:12:30 UTC. Validate each milestone before committing it separately. The local branch and bundle preserve rollback points. No remote write was requested. Keep the final test sample untouched.
 
 3A validated with python -m unittest and python -m mechanism.demo --auto. See mechanism/README.md.
+
+3B from 7cfdf56. Exact and sampled outputs in results/mechanism. The adaptive gap exists only for selected budgets, and the known calibration structure is easy for a hand-designed controller.

@@ -76,3 +76,7 @@ At 5d336a4 the three original CSVs and summary reproduced from a clean archive i
 ## 3A · 2026-12-28 01:14 UTC
 
 Local branch codex/mechanism. Scalar implementation, three hand-built worlds and inspector. All 31 unittest cases passed. Recovery replay succeeded on the last step after an initial lockout and one reset. The user-selected single objective and optional resets supersede the earlier multiple-order protocol. No exposed gate polarities.
+
+## 3B · 01:17 UTC · development
+
+The four-world exact frontier gives 1/3/4 wins for blind/fixed/adaptive at five actions, versus 1/4/4 at six. Destructive seven-step one-reset gives 2/3/4. Sampled seeds 0–127, uniform policy stream 9000+i, one/two/four stages both variants. Adaptive and entropy won all. Fixed 97/75/38 per 128. Sweep 31/5/1 in clean and 8/0/0 in destructive. There are repeated equivalent tasks, especially four latent assignments for one stage. No confidence claims on repeated layouts. Use richer structural controls in 3F. Rule hypotheses are deliberately known to public reference agents.
