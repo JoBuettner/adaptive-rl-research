@@ -92,10 +92,59 @@ def shape_sensitivity(path):
         ]
 
 
+def fixed_effects(path):
+    rows = read(path)
+    if {int(r["seed"]) for r in rows} != set(range(330000, 330384)) or len(rows) != 384:
+        raise ValueError("expected the complete V4 sample")
+    for a, b in [
+        ("flexible", "fixed"),
+        ("greedy", "fixed"),
+        ("greedy", "library"),
+        ("fixed", "library"),
+    ]:
+        diff = []
+        by_shape = defaultdict(list)
+        for r in rows:
+            v = (int(r[a]) - int(r[b])) / int(r["draws"])
+            by_shape[r["shape"]].append(v)
+            diff.append(v)
+        m, gap = paired(diff, 1.96)
+        yield [
+            a,
+            b,
+            len(rows),
+            len(by_shape),
+            sum(v > 0 for v in diff),
+            sum(v == 0 for v in diff),
+            sum(v < 0 for v in diff),
+            *(
+                round(v, 6)
+                for v in (m, m - gap, m + gap, mean(map(mean, by_shape.values())))
+            ),
+        ]
+
+
 if __name__ == "__main__":
     path = Path(sys.argv[1])
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    if (path / "controls.csv").exists():
+    if path.name == "fixed.csv":
+        writer.writerow(
+            [
+                "method",
+                "comparison",
+                "layouts",
+                "unique",
+                "wins",
+                "ties",
+                "losses",
+                "difference",
+                "low",
+                "high",
+                "equal_shape_difference",
+            ]
+        )
+        writer.writerows(fixed_effects(path))
+    elif (path / "controls.csv").exists():
         writer.writerow(
             [
                 "task",

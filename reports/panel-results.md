@@ -77,3 +77,22 @@ When the previous action, final reading and reward matched between the two flips
 This checks **use** of earlier evidence. It leaves open whether collecting that evidence was deliberate. The flips deliberately violate the usual stationarity of the system, so these are diagnostic scores. The paired t intervals describe variation over training seeds. All 64 clean or 384 harder eligible starting trials are evaluated per fit. This replicates training on finite, exposed support. It does not test new wiring.
 
 [Per-fit history contrasts and outcome masks](../results/adaptation/replication/history.csv) · [Runs](../results/adaptation/replication/runs.csv) · [Illustrated example from development](panel.md#a-matched-pair-from-a-trained-gru). One CPU training process, 38m19s, 177,983,172 training actions, no resets, peak RSS 709 MiB, other CPU studies concurrent.
+
+## V4 · a stronger fixed control changes the interpretation
+
+The [independent follow-up](fixed-validation.md) used 384 new eight-label layouts with the same 12-action deadline. Each result integrates all 3,584 hidden states. **Greedy probing loses to a well-chosen fixed list.** An adaptive continuation does beat every fixed list on average within each layout. Its mean advantage narrowly misses the planned five-point target.
+
+| Policy | Mean success | Difference from exact fixed, percentage points | Paired 95% interval |
+|---|---:|---:|---:|
+| V2 goal-aware library | 50.98% | −9.13 | −9.27 to −8.99 |
+| V2 greedy | 58.53% | −1.58 | −1.98 to −1.17 |
+| Optimal fixed list | 60.11% | 0 | Reference |
+| Same start, then adaptive | 64.74% | +4.63 | +4.50 to +4.75 |
+
+Greedy beats the library by 7.55 points (7.10 to 8.01), close to V2. Against the optimal list it wins on 144 layouts, ties on one and loses on 239. The adaptive continuation executes the start of the chosen fixed list until a measurement reaches or crosses step four. This was four readings on every layout. It then chooses optimally from the evidence within the remaining time. It can always follow the original list. Its gain ranges from 3.01 to 7.70 points by layout. It wins on 15.36% of assignments where the fixed list loses, while the reverse occurs on 10.73% of assignments. These are fractions of **all** assignments. The bound applies to fixed physical tests with adaptive stopping and delivery. A single feedback-dependent revision may explain some of the benefit.
+
+Both five-point comparisons miss. There are 380 distinct first-order shapes. Giving each equal weight yields +4.63 points for the continuation and −1.59 points for greedy. Twenty-three of the 384 layouts have a first-order shape in V2. No parameters were learned. The sampling unit and paired intervals follow V2.
+
+The optional native evaluator used the M6 subset argument on 2,091,199 affordable subsets per layout, 803,020,416 total. The Python decoder reproduced every winning fixed script's count, and scalar replay matched the predictions for a sampled assignment per layout and strategy. The native solver also agreed with the independent NumPy implementation for all 64 six-label orientation and gate-count cases from M6 and M16 at twelve actions. Run time 59m24s, one worker with a sequential helper, peak reported RSS 255.5 MiB per process, concurrent training. Candidate 63f674d44fe6f716c5709497f83e762e452b3ffa.
+
+[All counts, scripts and times](../results/adaptation/validation/fixed.csv) · [Native helper](../mechanism/panel/subsets.cpp) · [Public replay](../mechanism/panel/fixed_audit.py). Recompute paired effects using `python -m mechanism.panel.results results/adaptation/validation/fixed.csv`.

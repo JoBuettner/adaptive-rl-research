@@ -99,3 +99,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 07:05 UTC. Previously verified 330e655. [V3 replication](reports/panel-results.md) complete. V4 and M18 active. See scratch/adapt/v4.log and scratch/adapt/m18.log. Next prepare isolated CPU measurements, clean-checkout reproduction and handoff. Deadline 09:50:08 UTC.
 
 - 07:09 UTC. Previously verified 656a2eb. New [paired evaluation API](mechanism/panel/README.md#run-a-paired-experiment) and benchmark entry points. V4 and M18 still active. Run isolated python -m mechanism.panel.benchmark and python -m mechanism.panel.benchmark --fits scratch/adapt/fits after both jobs. Deadline 09:50:08 UTC.
+
+- 07:40 UTC. Previously verified 3b13e74. [V4 stronger fixed control](reports/panel-results.md) complete. M18 and clean-clone reproduction under scratch/adapt/repro are active. Save time for the isolated timing commands once both finish. Deadline 09:50:08 UTC.

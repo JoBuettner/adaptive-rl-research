@@ -316,3 +316,7 @@ All 32 fresh GRU fits completed in 38m19s. The clean-path primary effect replica
 ## 07:09 UTC · experiment entry points
 
 Added a small paired evaluator that passes only public observations to a fresh policy generator per trial. Its control traces agree with the order study. The default 128-trial quick checks for six labels and eight labels ran in about two seconds combined, using development seeds 500000–500127 only. These convenience runs should not replace exact contrasts. Verified timing entry points with three simulator smoke runs and four two-update subprocesses. Final timing will follow the training study to avoid contention.
+
+## 07:40 UTC · V4 complete
+
+Finished all 384 layouts at 07:38:18 UTC, wall time 59m24s. All deterministic support and script checks passed. Greedy minus exact fixed −1.58 points. Flexible continuation minus exact fixed +4.63 points, below the prespecified five even though positive on every layout. Both five-point tests miss. Additional independent cross-check of the native executable on M6/M16 six-label counts agreed with NumPy on all 64 orientation and gate-count pairs at twelve actions. Rechecked V4 script scores from saved rows. A local clean clone of 3b13e74 started recomputing M6, M14 and M13 while M18 runs.
