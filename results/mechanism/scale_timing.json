@@ -1,0 +1,202 @@
+[
+  {
+    "stages": 1,
+    "mixed": false,
+    "horizon": 5,
+    "first_call": 0.7628502050010866,
+    "seconds": 0.0016778780009190086,
+    "valid_steps": 528,
+    "padded_slots": 1408,
+    "layout_signatures": 4
+  },
+  {
+    "stages": 1,
+    "mixed": true,
+    "horizon": 6,
+    "first_call": 0.0017872179996629711,
+    "seconds": 0.0016762859995651525,
+    "valid_steps": 628,
+    "padded_slots": 1408,
+    "layout_signatures": 12
+  },
+  {
+    "stages": 1,
+    "mixed": true,
+    "horizon": 7,
+    "first_call": 0.0015422440010297578,
+    "seconds": 0.00142211299862538,
+    "valid_steps": 728,
+    "padded_slots": 1408,
+    "layout_signatures": 12
+  },
+  {
+    "stages": 1,
+    "mixed": true,
+    "horizon": 11,
+    "first_call": 0.001520961999631254,
+    "seconds": 0.001390326000546338,
+    "valid_steps": 1128,
+    "padded_slots": 1408,
+    "layout_signatures": 12
+  },
+  {
+    "stages": 2,
+    "mixed": false,
+    "horizon": 10,
+    "first_call": 0.6598816080004326,
+    "seconds": 0.004332538999733515,
+    "valid_steps": 1184,
+    "padded_slots": 2816,
+    "layout_signatures": 16
+  },
+  {
+    "stages": 2,
+    "mixed": true,
+    "horizon": 12,
+    "first_call": 0.004608303999702912,
+    "seconds": 0.003967018999901484,
+    "valid_steps": 1476,
+    "padded_slots": 2816,
+    "layout_signatures": 97
+  },
+  {
+    "stages": 2,
+    "mixed": true,
+    "horizon": 14,
+    "first_call": 0.004632852000213461,
+    "seconds": 0.004274421000445727,
+    "valid_steps": 1720,
+    "padded_slots": 2816,
+    "layout_signatures": 97
+  },
+  {
+    "stages": 2,
+    "mixed": true,
+    "horizon": 22,
+    "first_call": 0.004258983000909211,
+    "seconds": 0.004249773999617901,
+    "valid_steps": 2696,
+    "padded_slots": 2816,
+    "layout_signatures": 97
+  },
+  {
+    "stages": 4,
+    "mixed": false,
+    "horizon": 20,
+    "first_call": 0.7291743589994439,
+    "seconds": 0.012871517999883508,
+    "valid_steps": 2560,
+    "padded_slots": 5632,
+    "layout_signatures": 125
+  },
+  {
+    "stages": 4,
+    "mixed": true,
+    "horizon": 24,
+    "first_call": 0.011952543000006699,
+    "seconds": 0.012084902000424336,
+    "valid_steps": 3072,
+    "padded_slots": 5632,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 4,
+    "mixed": true,
+    "horizon": 28,
+    "first_call": 0.01179547199899389,
+    "seconds": 0.011983464999502758,
+    "valid_steps": 3584,
+    "padded_slots": 5632,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 4,
+    "mixed": true,
+    "horizon": 44,
+    "first_call": 0.014549917999829631,
+    "seconds": 0.014467222999883234,
+    "valid_steps": 5632,
+    "padded_slots": 5632,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 8,
+    "mixed": false,
+    "horizon": 40,
+    "first_call": 0.9118000269991171,
+    "seconds": 0.03820278400053212,
+    "valid_steps": 5120,
+    "padded_slots": 11264,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 8,
+    "mixed": true,
+    "horizon": 48,
+    "first_call": 0.03945212899998296,
+    "seconds": 0.04016038999907323,
+    "valid_steps": 6144,
+    "padded_slots": 11264,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 8,
+    "mixed": true,
+    "horizon": 56,
+    "first_call": 0.04406040399953781,
+    "seconds": 0.04198068299956503,
+    "valid_steps": 7168,
+    "padded_slots": 11264,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 8,
+    "mixed": true,
+    "horizon": 88,
+    "first_call": 0.04402664299959724,
+    "seconds": 0.039962930999536184,
+    "valid_steps": 11264,
+    "padded_slots": 11264,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 12,
+    "mixed": false,
+    "horizon": 60,
+    "first_call": 0.7620195220006281,
+    "seconds": 0.10172112300097069,
+    "valid_steps": 7680,
+    "padded_slots": 16896,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 12,
+    "mixed": true,
+    "horizon": 72,
+    "first_call": 0.10540728300111368,
+    "seconds": 0.09954457000094408,
+    "valid_steps": 9216,
+    "padded_slots": 16896,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 12,
+    "mixed": true,
+    "horizon": 84,
+    "first_call": 0.10219798899925081,
+    "seconds": 0.10015533899968432,
+    "valid_steps": 10752,
+    "padded_slots": 16896,
+    "layout_signatures": 128
+  },
+  {
+    "stages": 12,
+    "mixed": true,
+    "horizon": 132,
+    "first_call": 0.10077645199999097,
+    "seconds": 0.1061254350006493,
+    "valid_steps": 16896,
+    "padded_slots": 16896,
+    "layout_signatures": 128
+  }
+]

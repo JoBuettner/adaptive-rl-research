@@ -46,3 +46,25 @@ python -m mechanism.evaluation.analyze scratch/adaptation > scratch/adaptation.j
 The adaptation command reruns all 25 fits. Add --smoke for two-update wiring checks. The analyzer cross-checks every recorded greedy trajectory against the scalar simulator. Codes 0–3 mean 00, 01, 10 and 11. One row per seed, arm and code. Tiny and recovery use all four codes. Transfer uses two stages, training only on even total bit parity. All individual settings appear on both sides. Fresh wiring IDs are canonicalized. This is a finite census, not 1,000 independent mechanisms.
 
 Reset ablation erases the GRU before processing the first observation after physical reset. Erase zeroes it at every step. Yoked measures replaying a complete action script from an independent uniform code draw, including chance matches, with no feedback. This weak control differs from the exact fixed-experiment ceiling. For response, pair worlds within an evaluation and find their first different public outcome. If a probe caused it and both can act again, compare their next actions. These pairs overlap. Their counts are descriptive. Short/long change horizon by -2/+3. Resets toggles the initial allowance between 0 and 1. No retraining on those conditions.
+
+## 3F · scaling and crossed wiring
+
+The binary sensor at stage i now tests its X and a publicly routed Y from stage j. Each Y serves exactly one binary sensor. The operation on the two match indicators is a hidden AND, OR or XOR. Outputs still use their own matching X and Y and any prerequisite output. Readings are repeatable in mixed worlds. Use the entity network when training on mixed wiring. It shares a stage encoder, includes messages from the routed neighbor, pools to one GRU and shares the action head. Other neural controls assume the original stage wiring. All are given public role alignment and the prerequisite-ready bit.
+
+```bash
+python -m mechanism.demo --config configs/mechanism/medium.toml --seed 40000 --policy mixed_adaptive
+python -m mechanism.viewer > replay.html
+python -m mechanism.benchmark --device cpu --stages 1 4 8 12 --batches 32 128 512
+python -m mechanism.train --agent entity --config configs/mechanism/small.toml --seed 20 --updates 1000 --out scratch/entity
+python -m mechanism.evaluation.scale --checkpoint scratch/entity --out scratch/scale
+python -m mechanism.evaluation.curriculum --out scratch/curriculum
+for size in medium large long; do
+    python -m mechanism.train --agent entity --config configs/mechanism/$size.toml --seed 20 --num-envs 32 --updates 100 --out scratch/$size
+done
+```
+
+Open replay.html locally. It shows all five recorded training seeds in the two one-stage cases, two references and both public and privileged views. For a directly reproducible example of the first GRU use the tiny training command above with `--seed 11 --updates 1000`. Use `--device gpu` for an explicit accelerator run on a compatible machine. Start with a small batch. Increasing --num-envs also changes the optimizer batch. Keep it fixed for matched experiments. A GPU run should include the device tests and end-to-end software and hardware timings before drawing speed conclusions.
+
+Use `python -m mechanism.evaluate --checkpoint scratch/large --samples 128` to sample rather than enumerate larger or mixed worlds. The scale command tests a clean two-stage network without retraining. The separate short training probes time direct learning attempts. The curriculum command resets optimizer moments between blocks, preserves weights, and uses the same public policy on increasingly large clean worlds.
+
+[Evidence and limitations](../reports/mechanism.md)

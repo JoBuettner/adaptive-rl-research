@@ -16,8 +16,8 @@ from mechanism.training.ppo import rollout
 
 
 def census(c, split="iid"):
-    if c.stages > 4:
-        raise ValueError("use a sample above four stages")
+    if c.stages > 4 or c.mixed:
+        raise ValueError("provide --samples for mixed gates or more than four stages")
     return [
         generate(c, 30000 + i, codes=codes)
         for i, codes in enumerate(product(range(4), repeat=c.stages))
@@ -33,7 +33,14 @@ def evaluate(path, mode="carry", samples=0):
     traj = jax.device_get(
         jax.jit(
             lambda state, w: rollout(
-                state, w, key, c.horizon, cfg.width, greedy=True, memory=mode
+                state,
+                w,
+                key,
+                c.horizon,
+                cfg.width,
+                greedy=True,
+                memory=mode,
+                entity=cfg.agent == "entity",
             )
         )(state, w)
     )
@@ -42,7 +49,7 @@ def evaluate(path, mode="carry", samples=0):
         acts = traj.action[:, j][traj.valid[:, j]]
         records.append(
             {
-                "code": [v for _, v in case.signature],
+                "code": [r[1] for r in case.signature],
                 "win": int(traj.reward[:, j].sum()),
                 "actions": acts.tolist(),
             }

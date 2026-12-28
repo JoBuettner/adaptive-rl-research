@@ -45,3 +45,12 @@ class Training(unittest.TestCase):
         self.assertFalse(a.valid[5:].any())
         self.assertTrue((a.reward.sum(0) <= 1).all())
         self.assertTrue(np.isfinite(a.logp).all())
+
+    def test_entity_size_change(self):
+        cfg = Settings(agent="entity", width=8)
+        state = initialize(cfg, bank(Config(), 2, 1))
+        w = bank(Config(3, 10, mixed=True), 5, 4)
+        t = rollout(state, w, jax.random.key(50), 10, cfg.width, entity=True)
+        self.assertEqual(t.action.shape, (10, 4))
+        self.assertEqual(t.mask.shape, (10, 4, 46))
+        self.assertTrue(np.isfinite(t.logp).all())

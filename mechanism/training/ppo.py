@@ -37,7 +37,9 @@ def initialize(cfg, w):
     o = observe_batch(w, init_batch(w))
     model = ActorCritic(cfg.agent, cfg.width)
     h = jnp.zeros((w.horizon.shape[0], cfg.width))
-    params = model.init(jax.random.key(cfg.seed), h, features(o), o.mask)["params"]
+    params = model.init(
+        jax.random.key(cfg.seed), h, features(o, cfg.agent == "entity"), o.mask
+    )["params"]
     tx = optax.chain(optax.clip_by_global_norm(0.5), optax.adam(cfg.lr, eps=1e-5))
     return TrainState.create(apply_fn=model.apply, params=params, tx=tx)
 
@@ -46,14 +48,16 @@ def selected(logits, a):
     return jnp.take_along_axis(jax.nn.log_softmax(logits), a[..., None], -1)[..., 0]
 
 
-def rollout(state, w, key, horizon, width, *, greedy=False, memory="carry"):
+def rollout(
+    state, w, key, horizon, width, *, greedy=False, memory="carry", entity=False
+):
     """RESET preserves h by default. World start always creates fresh h."""
 
     def tick(carry, _):
         s, h, key = carry
         key, sample = jax.random.split(key)
         o = observe_batch(w, s)
-        x = features(o)
+        x = features(o, entity)
         if memory == "reset":
             h = jnp.where((s.previous == o.mask.shape[-1] - 1)[:, None], 0.0, h)
         elif memory == "erase":
@@ -93,7 +97,9 @@ def trainer(cfg, horizon):
         key, pick, sample = jax.random.split(key, 3)
         idx = jax.random.randint(pick, (cfg.batch,), 0, pool.horizon.shape[0])
         w = jax.tree.map(lambda x: x[idx], pool)
-        traj = rollout(state, w, sample, horizon, cfg.width)
+        traj = rollout(
+            state, w, sample, horizon, cfg.width, entity=cfg.agent == "entity"
+        )
         # One terminal reward, so every valid time has the same return.
         targets = traj.reward.sum(0, keepdims=True)
         adv = targets - traj.value

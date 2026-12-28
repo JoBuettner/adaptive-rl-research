@@ -97,6 +97,10 @@ def calibrate(o, strategy):
 
 
 def policy(name, o, seed=0):
+    if name in ("mixed_fixed", "mixed_adaptive"):
+        from mechanism.agents.mixed import mixed
+
+        return mixed(o, name == "mixed_adaptive")
     if name == "random":
         return uniform(o, seed)
     if name == "sweep":

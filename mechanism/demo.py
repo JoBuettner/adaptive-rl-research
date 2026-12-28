@@ -1,9 +1,13 @@
 """Manual inspector with optional hidden rules and stepwise replay."""
 
 import argparse
+import tomllib
+from pathlib import Path
 
 from mechanism.examples import EXAMPLES, REPLAYS
+from mechanism.generator import Config, generate
 from mechanism.reference.simulator import initialize, observe, step
+from mechanism.study import play
 
 
 def inspect(world, replay=(), privileged=False, auto=False):
@@ -58,5 +62,16 @@ if __name__ == "__main__":
     p.add_argument("--example", choices=EXAMPLES, default="recovery")
     p.add_argument("--privileged", action="store_true")
     p.add_argument("--auto", action="store_true")
+    p.add_argument("--config", type=Path)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--policy", default="adaptive")
     a = p.parse_args()
-    inspect(EXAMPLES[a.example](), REPLAYS[a.example], a.privileged, a.auto)
+    if a.config:
+        cfg = Config(**tomllib.loads(a.config.read_text()))
+        case = generate(cfg, a.seed)
+        if a.policy == "oracle" and not a.privileged:
+            p.error("oracle replay requires --privileged")
+        trace = play(case.world, a.policy, 0, case.witness)[3]
+        inspect(case.world, trace, a.privileged, a.auto)
+    else:
+        inspect(EXAMPLES[a.example](), REPLAYS[a.example], a.privileged, a.auto)

@@ -91,6 +91,7 @@ def observe(w, s, wiring=True):
 
 def step(w, s, a):
     """Masked invalid or post-terminal steps freeze a lane and emit zero reward."""
+    a = jnp.asarray(a, dtype=jnp.int32)
     n = s.bits.shape[0]
     i = jnp.clip(a // 3, 0, n - 1)
     k = w.layout.kinds[i]

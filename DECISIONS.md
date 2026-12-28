@@ -31,3 +31,7 @@ A1 demonstrated a large return to carrying information in Symbolic Alchemy, but 
 ## D006 · 2026-12-27 · Separate feedback use from feedback value
 
 Keep CausalVerse for external causal inference checks. Retain the five- and eight-probe Boolean tasks and the path price and horizon switches as exact diagnostic tests. EIG changed its next action in 56 of 96 response replays, while the mean advantage over a fixed cycle missed both practical thresholds. Perfect lock coverage and the unstable location loss rule out those particular scores as our sole criterion. The finite tasks can be scripted. No release decision or further environment construction in Phases 1 and 2.
+
+## D007 · 2026-12-28 · Mechanism through 3F
+
+Use one public target per lifetime, a binary terminal reward, time-limited SET, TRIGGER and physical RESET. No reward shaping. The exact five-action diagnostic separates changing an experiment from fixed probing plus optimal decoding. The sampled mixed family introduces crossed wiring and operator uncertainty. Hold both for review. The strong programmed controller and failed learned transfer make a release premature. Keep this branch separate from the benchmark branch. Do not treat the exposed development censuses as final tests.

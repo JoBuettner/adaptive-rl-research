@@ -1,3 +1,16 @@
+# Mechanism · test-time adaptation
+
+[Run the environment](mechanism/README.md) · [Results and limitations](reports/mechanism.md) · [Milestones](PROGRESS.md)
+
+Discover hidden logic through ordinary SET and TRIGGER actions. RESET restores the system while keeping the same world, objective and agent memory. The only reward is one point for success.
+
+```bash
+python3 -m mechanism.demo --auto
+python3 -m mechanism.viewer > replay.html
+```
+
+The simulator and replay above use the standard library. For CPU training run `./mechanism/setup.sh` and activate `.venv`. The branch contains research milestones through 3F. The earlier studies follow below.
+
 # Relay · within-trial adaptation on a CPU
 
 A courier gets twelve orders, two inspection tickets and a dial. Which station clocks should it pay to read? Can a failed delivery teach it how to serve a route it has never tried?

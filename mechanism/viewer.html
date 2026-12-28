@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanism · Experiment replay</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:30px 20px;font:16px/1.5 system-ui;color:#162e38;background:#f4f6f7}
+h1{font:500 clamp(36px,6vw,54px)/1.1 Georgia;margin:14px 0}p{margin:8px 0;max-width:78ch}
+label{font-weight:550;font-size:14px}small{font-weight:650;color:#0c6a69;letter-spacing:.13em;text-transform:uppercase}
+select,button{padding:9px 10px;font:inherit;border:1px solid #aebfc2;background:white;border-radius:7px;cursor:pointer;color:inherit}
+input{accent-color:#00766a;vertical-align:middle}button:disabled{opacity:.5}.line,.grid{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:15px 0}
+.grid{align-items:stretch}.grid>article{background:white;border:1px solid #d6dfdf;border-radius:12px;flex:1 1 345px;padding:18px;min-width:0}
+article select{font-weight:650;width:100%}.diagram{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+.node{grid-column:span 2;background:#edf0f4;color:#344958;text-align:center;padding:12px 0;border-radius:8px;font-size:14px}
+.node:nth-child(-n+2){grid-column:span 3}.node b{display:block;font:600 19px monospace}
+.on{background:#d4f4e3;color:#02543e}.broken{background:#ffe5d9;color:#9e3b18}.current{outline:2px solid #097079}
+.badge{color:#08665c;font-weight:650}.note{font-size:14px;color:#425969}
+ol{font:14px/1.8 monospace;padding-left:28px;margin-bottom:4px}li.now{font-weight:700;color:#00665b}
+#details{padding:10px 15px;border-left:3px solid #098073;background:#e6eeed}#slider{width:min(250px,60vw)}
+</style>
+<small>Mechanism &nbsp; / &nbsp; Phase 3</small>
+<h1>What did the agent learn?</h1>
+<p>Two switches control a fragile output. The agent can test a sensor on X or a second sensor on X and Y. Triggering the output at the wrong settings locks it. Success pays one point.</p>
+<div class="line"><label>World <select id="task"><option value="tiny">Clean probes</option><option value="recovery">Destructive probes</option></select></label>
+<label>Case <select id="code"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3" selected>D</option></select></label>
+<label><input type="checkbox" id="reveal"> Reveal hidden rules</label></div>
+<div id="details"></div>
+<div class="line"><button id="restart">Start</button><button id="prev">Back</button><input id="slider" aria-label="Step" type="range" min="0" max="5" value="2"><button id="next">Next</button><strong id="step"></strong></div>
+<div class="grid"><article><select aria-label="Left policy" id="left"></select><div id="a"></div></article><article><select aria-label="Right policy" id="right"></select><div id="b"></div></article></div>
+<p class="note">GRU and MLP replays show recorded greedy decisions from five independent training runs per architecture. The two references use the same decoder. The fixed reference samples both sensors at zero. The adaptive reference can change X before sampling the second sensor. Each view stops when the agent finishes.</p>
+<script>
+const traces=/*TRACES*/;
+const el=id=>document.getElementById(id);
+const labels=['X','Y','Sensor X','Sensor XY','Output'];
+for (const id of ['left','right']){
+ const menu=el(id);
+ for(const model of ['gru','mlp'])for(let i=11;i<=15;i++)menu.add(new Option(model.toUpperCase()+' · training seed '+i,model+i));
+ menu.add(new Option('Fixed reference','fixed'));menu.add(new Option('Adaptive reference','adaptive'));
+}
+el('right').value='fixed';
+function action(a){return a===15?'Reset hardware':a%3===2?'Trigger '+labels[Math.floor(a/3)]:'Set '+labels[Math.floor(a/3)]+' to '+(a%3)}
+function render(){
+ const d=el('task').value==='recovery',code=+el('code').value,all=traces[el('task').value+code];
+ const max=d?7:5; el('slider').max=max;
+ const t=+el('slider').value;
+ el('step').textContent='Step '+t+' of '+max;
+ el('prev').disabled=!t;el('next').disabled=t===max;
+ el('details').textContent=(d?'A sensor reading leaves damage or a latched bit. Reset before completing the task. You have one reset.':'Readings remain visible. There are no resets.')+
+ (el('reveal').checked?' Sensor X tests X = '+Math.floor(code/2)+'. Sensor XY and the output require X = '+Math.floor(code/2)+' and Y = '+code%2+'.':'');
+ for(const [menu,id] of [['left','a'],['right','b']]){
+  const path=all[el(menu).value], i=Math.min(t,path.length-1);
+  const [a,bits,locks,steps,resets,won]=path[i];
+  const cards=labels.map((text,j)=>'<div class="node '+(locks[j]?'broken':bits[j]?'on':'')+(a!==null&&Math.floor(a/3)===j?' current':'')+'">'+text+'<b>'+(locks[j]?'Locked':bits[j])+'</b></div>').join('');
+  const history=path.slice(1,i+1).map(([v],k)=>'<li class="'+(k+1===i?'now':'')+'">'+action(v)+'</li>').join('');
+  el(id).innerHTML='<div class="diagram">'+cards+'</div><div class="badge">'+(won?'Success · reward 1':steps===0?'Timeout · reward 0':i===path.length-1?'Stopped · reward 0':steps+' actions left · '+resets+' resets left')+'</div><ol>'+history+'</ol>';
+ }
+}
+for(const id of ['code','task','reveal','left','right','slider'])el(id).oninput=render;
+el('prev').onclick=()=>{el('slider').stepDown();render()};
+el('next').onclick=()=>{el('slider').stepUp();render()};
+el('restart').onclick=()=>{el('slider').value=0;render()};
+render();
+</script></html>

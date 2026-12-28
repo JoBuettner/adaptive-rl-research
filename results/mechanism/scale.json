@@ -1,0 +1,397 @@
+[
+  {
+    "stages": 1,
+    "mixed": 0,
+    "horizon": 5,
+    "worlds": 128,
+    "wins": {
+      "entity": 28,
+      "sweep": 31,
+      "random": 20,
+      "adaptive": 128,
+      "oracle": 128,
+      "fixed": 97
+    },
+    "delta": 0.2421875,
+    "normal95": [
+      0.1676781190261898,
+      0.3166968809738102
+    ]
+  },
+  {
+    "stages": 1,
+    "mixed": 1,
+    "horizon": 6,
+    "worlds": 128,
+    "wins": {
+      "entity": 28,
+      "sweep": 31,
+      "random": 21,
+      "adaptive": 60,
+      "oracle": 128,
+      "mixed_fixed": 50,
+      "mixed_adaptive": 65
+    },
+    "delta": 0.1171875,
+    "normal95": [
+      0.034058194009165974,
+      0.200316805990834
+    ]
+  },
+  {
+    "stages": 1,
+    "mixed": 1,
+    "horizon": 7,
+    "worlds": 128,
+    "wins": {
+      "entity": 28,
+      "sweep": 31,
+      "random": 21,
+      "adaptive": 60,
+      "oracle": 128,
+      "mixed_fixed": 70,
+      "mixed_adaptive": 97
+    },
+    "delta": 0.2109375,
+    "normal95": [
+      0.11213933090120738,
+      0.30973566909879263
+    ]
+  },
+  {
+    "stages": 1,
+    "mixed": 1,
+    "horizon": 11,
+    "worlds": 128,
+    "wins": {
+      "entity": 28,
+      "sweep": 31,
+      "random": 26,
+      "adaptive": 60,
+      "oracle": 128,
+      "mixed_fixed": 128,
+      "mixed_adaptive": 128
+    },
+    "delta": 0,
+    "normal95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "stages": 2,
+    "mixed": 0,
+    "horizon": 10,
+    "worlds": 128,
+    "wins": {
+      "entity": 12,
+      "sweep": 0,
+      "random": 2,
+      "adaptive": 128,
+      "oracle": 128,
+      "fixed": 79
+    },
+    "delta": 0.3828125,
+    "normal95": [
+      0.29827374905018106,
+      0.46735125094981894
+    ]
+  },
+  {
+    "stages": 2,
+    "mixed": 1,
+    "horizon": 12,
+    "worlds": 128,
+    "wins": {
+      "entity": 6,
+      "sweep": 0,
+      "random": 3,
+      "adaptive": 35,
+      "oracle": 128,
+      "mixed_fixed": 44,
+      "mixed_adaptive": 62
+    },
+    "delta": 0.140625,
+    "normal95": [
+      0.07637396309700337,
+      0.20487603690299663
+    ]
+  },
+  {
+    "stages": 2,
+    "mixed": 1,
+    "horizon": 14,
+    "worlds": 128,
+    "wins": {
+      "entity": 6,
+      "sweep": 0,
+      "random": 3,
+      "adaptive": 35,
+      "oracle": 128,
+      "mixed_fixed": 71,
+      "mixed_adaptive": 102
+    },
+    "delta": 0.2421875,
+    "normal95": [
+      0.1645712281984249,
+      0.3198037718015751
+    ]
+  },
+  {
+    "stages": 2,
+    "mixed": 1,
+    "horizon": 22,
+    "worlds": 128,
+    "wins": {
+      "entity": 6,
+      "sweep": 0,
+      "random": 4,
+      "adaptive": 35,
+      "oracle": 128,
+      "mixed_fixed": 128,
+      "mixed_adaptive": 128
+    },
+    "delta": 0,
+    "normal95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "stages": 4,
+    "mixed": 0,
+    "horizon": 20,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 128,
+      "oracle": 128,
+      "fixed": 45
+    },
+    "delta": 0.6484375,
+    "normal95": [
+      0.5653970786173061,
+      0.7314779213826939
+    ]
+  },
+  {
+    "stages": 4,
+    "mixed": 1,
+    "horizon": 24,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 5,
+      "oracle": 128,
+      "mixed_fixed": 22,
+      "mixed_adaptive": 49
+    },
+    "delta": 0.2109375,
+    "normal95": [
+      0.13672605843070218,
+      0.2851489415692978
+    ]
+  },
+  {
+    "stages": 4,
+    "mixed": 1,
+    "horizon": 28,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 5,
+      "oracle": 128,
+      "mixed_fixed": 70,
+      "mixed_adaptive": 112
+    },
+    "delta": 0.328125,
+    "normal95": [
+      0.24361901389255242,
+      0.4126309861074476
+    ]
+  },
+  {
+    "stages": 4,
+    "mixed": 1,
+    "horizon": 44,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 5,
+      "oracle": 128,
+      "mixed_fixed": 128,
+      "mixed_adaptive": 128
+    },
+    "delta": 0,
+    "normal95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "stages": 8,
+    "mixed": 0,
+    "horizon": 40,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 128,
+      "oracle": 128,
+      "fixed": 16
+    },
+    "delta": 0.875,
+    "normal95": [
+      0.8174807461198501,
+      0.9325192538801499
+    ]
+  },
+  {
+    "stages": 8,
+    "mixed": 1,
+    "horizon": 48,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 0,
+      "oracle": 128,
+      "mixed_fixed": 7,
+      "mixed_adaptive": 34
+    },
+    "delta": 0.2109375,
+    "normal95": [
+      0.1399818782035721,
+      0.2818931217964279
+    ]
+  },
+  {
+    "stages": 8,
+    "mixed": 1,
+    "horizon": 56,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 0,
+      "oracle": 128,
+      "mixed_fixed": 54,
+      "mixed_adaptive": 114
+    },
+    "delta": 0.46875,
+    "normal95": [
+      0.38195907384867517,
+      0.5555409261513249
+    ]
+  },
+  {
+    "stages": 8,
+    "mixed": 1,
+    "horizon": 88,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 0,
+      "oracle": 128,
+      "mixed_fixed": 128,
+      "mixed_adaptive": 128
+    },
+    "delta": 0,
+    "normal95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "stages": 12,
+    "mixed": 0,
+    "horizon": 60,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 128,
+      "oracle": 128,
+      "fixed": 7
+    },
+    "delta": 0.9453125,
+    "normal95": [
+      0.905768012957397,
+      0.984856987042603
+    ]
+  },
+  {
+    "stages": 12,
+    "mixed": 1,
+    "horizon": 72,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 1,
+      "oracle": 128,
+      "mixed_fixed": 1,
+      "mixed_adaptive": 30
+    },
+    "delta": 0.2265625,
+    "normal95": [
+      0.15375756181336162,
+      0.29936743818663836
+    ]
+  },
+  {
+    "stages": 12,
+    "mixed": 1,
+    "horizon": 84,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 1,
+      "oracle": 128,
+      "mixed_fixed": 55,
+      "mixed_adaptive": 125
+    },
+    "delta": 0.546875,
+    "normal95": [
+      0.46029705803757626,
+      0.6334529419624237
+    ]
+  },
+  {
+    "stages": 12,
+    "mixed": 1,
+    "horizon": 132,
+    "worlds": 128,
+    "wins": {
+      "entity": 0,
+      "sweep": 0,
+      "random": 0,
+      "adaptive": 1,
+      "oracle": 128,
+      "mixed_fixed": 128,
+      "mixed_adaptive": 128
+    },
+    "delta": 0,
+    "normal95": [
+      0.0,
+      0.0
+    ]
+  }
+]

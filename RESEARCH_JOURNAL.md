@@ -100,3 +100,15 @@ Run five fresh training seeds (11–15), 1000 updates each. Compare greedy GRU a
 ## 3F · development plan
 
 The four-world policy can be hard-coded. Measure scale separately from mechanism transfer. Evaluate a shared per-stage recurrent policy with visible prerequisites at 1, 2, 4 and 8 stages after training on two. Add a structural shift using existing AND, OR and XOR gates with crossed signal wiring, while preserving the three operations, terminal reward and deterministic transitions. Compare uncertainty-driven vs fixed observations with the same decoder under limited and generous budgets. Use seeds 40000–40127 for scale screens. Report all results, including failure. Measure CPU throughput and compilation at larger shapes. GPU execution depends on hardware availability.
+
+## 3F · 01:26 UTC · scale settings
+
+Dev seeds 0–249 on mixed gates, full information-gathering scripts all solved with generous 16 actions per stage. Expected local steps including deployment 6.33 adaptive and 7.17 fixed. Keep all 6, 7 and 11 action-per-stage conditions on 40000–40127. Primary contrast 7 at eight stages. Both probes plan solely from public evidence and use exact elimination. Fixed picks one order minimizing mean steps and allows early stopping. This does not optimize the probability of winning by a deadline. Test the shared recurrent agent trained on clean two-stage calibration (one exploratory seed 20, 1,000 updates) at 1, 2, 4, 8 and 12 stages. No hyperparameter search. Measure short training and pure simulation performance separately.
+
+## 3F · 01:29 UTC · after direct training
+
+Entity policy trained on two ordinary stages failed at 4+ stages. Direct mixed training speed checks gave zero successes in 3,200 lifetimes at each of 4/8/12. Run one bounded curriculum check, seed 20, unchanged sparse objective and shared network. Train 1,000 clean single-stage updates, then 1,000 on two clean stages, then 200 on four. Reset Adam statistics at size changes. Measure the same model on the fixed 128 development worlds at 1/2/4/8 stages after each block. This is exploratory. No additional tuning.
+
+## 3F · 01:32 UTC · outcome and recovery
+
+From 70aa957. At 40 components, 56 actions, adaptive mixed inference solved 114/128 against 54/128 for fixed order. Both perfect at 88 actions. Shared entity policy 0 at four or more stages. The single curriculum run also left greedy transfer unchanged. CPU only. See reports/mechanism.md. Clean checkout of the staged source installed from cache in 2.58 s. 47 tests passed, one GPU-only test skipped. Matched exact and reference studies, viewer HTML and the seed-11 greedy replay byte for byte after retraining in 9.8 s. The multi-seed study and scale training were run once. Chromium checked all 96 traces and controls in memory including a 360-pixel viewport. Local Git history and source archive provided. No background runs pending.

@@ -1,0 +1,26 @@
+{
+  "init_s": 4.427124892001302,
+  "process_s": 15.14009384900055,
+  "device": "TFRT_CPU_0",
+  "updates": 100,
+  "worlds": 3200,
+  "valid_steps": 179200,
+  "physical_resets": 0,
+  "peak_kib": 589448,
+  "curve": [
+    {
+      "update": 50,
+      "success": 0.0,
+      "steps": 89600,
+      "resets": 0,
+      "s": 6.721235536000677
+    },
+    {
+      "update": 100,
+      "success": 0.0,
+      "steps": 89600,
+      "resets": 0,
+      "s": 3.9829603700000007
+    }
+  ]
+}

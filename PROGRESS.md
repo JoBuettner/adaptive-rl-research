@@ -33,3 +33,16 @@ Started 2026-12-28 01:12:30 UTC on new local branch codex/mechanism from 61b9c05
 3D from b37e491. CPU PPO trained both neural controls and verified checkpoint continuation. Development curves and evaluation traces in results/mechanism/learning. The 3E contrasts are recorded in RESEARCH_JOURNAL.md.
 
 3E from 6058050. The GRU beats the fixed ceiling in the tiny clean task. The destructive and withheld pair studies failed to show the same behavior. See results/mechanism/adaptation.json and runs.csv.
+
+3F complete around 2026-12-28 01:33 UTC. [Mechanism report](reports/mechanism.md) · [setup and reproduction](mechanism/README.md). Needs revision before any freeze. The shared policy failed at larger scales. The mixed hand-written comparison shows an adaptive advantage at intermediate budgets. GPU replay remains unverified. No 3G release or final evaluation. All work is local on codex/mechanism. The previous branch remains at 61b9c05.
+
+| Restore point | Commit | Validation before commit |
+|---|---|---|
+| 3A | 7cfdf56 | 31 tests and recovery demonstration |
+| 3B | 2b0d2f4 | 34 tests, exact and sampled reruns |
+| 3C | b37e491 | 37 tests and batched CPU measurements |
+| 3D | 6058050 | 39 tests, five training runs and continuation check |
+| 3E | 70aa957 | 42 tests, 25 fits and scalar replay of evaluation trajectories |
+| 3F | Branch tip at handoff | 47 passed, GPU test skipped, clean setup and training reproduction |
+
+To inspect any milestone without moving the branch, use a separate worktree, for example `git worktree add --detach ../mechanism-3b 2b0d2f4`. For the complete history from the bundle use `git clone -b codex/mechanism <bundle-path> mechanism-recovered`.

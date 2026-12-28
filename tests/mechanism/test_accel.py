@@ -68,3 +68,16 @@ class Accelerated(unittest.TestCase):
         w = sim.pack(worlds)
         for x in jax.tree.leaves(sim.observe_batch(w, sim.init_batch(w))):
             self.assertTrue((x == x[0]).all())
+
+    def test_mixed(self):
+        cases = [generate(Config(4, 28, mixed=True), i) for i in range(24)]
+        self.compare([i.world for i in cases], [()] * len(cases))
+
+    def test_gpu_replay_if_available(self):
+        try:
+            gpu = sim.device("gpu")
+        except RuntimeError:
+            self.skipTest("no GPU backend")
+        with jax.default_device(gpu):
+            self.test_mixed()
+            self.test_examples()

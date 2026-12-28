@@ -74,7 +74,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--config", type=Path, default=Path("configs/mechanism/tiny.toml"))
     p.add_argument("--device", default="auto")
-    p.add_argument("--agent", choices=["mlp", "gru"], default="gru")
+    p.add_argument("--agent", choices=["mlp", "gru", "entity"], default="gru")
     p.add_argument("--num-envs", type=int, default=128)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--updates", type=int, default=500)
