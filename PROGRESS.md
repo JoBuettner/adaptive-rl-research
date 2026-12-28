@@ -31,3 +31,5 @@ Started 2026-12-28 01:12:30 UTC on new local branch codex/mechanism from 61b9c05
 3C from 2b0d2f4. Use mechanism/setup.sh for the device path. CPU verified, GPU unmeasured.
 
 3D from b37e491. CPU PPO trained both neural controls and verified checkpoint continuation. Development curves and evaluation traces in results/mechanism/learning. The 3E contrasts are recorded in RESEARCH_JOURNAL.md.
+
+3E from 6058050. The GRU beats the fixed ceiling in the tiny clean task. The destructive and withheld pair studies failed to show the same behavior. See results/mechanism/adaptation.json and runs.csv.

@@ -35,3 +35,14 @@ python -m mechanism.train --resume scratch/tiny --updates 100 --out scratch/cont
 Other agents and configs in the development runs were mlp on tiny, mlp and gru on small (1200 updates), and gru on recovery (1200). All used seed 0. Checkpoints contain optimizer and RNG. Resume restores configuration and adds updates. Use separate output folders. Set --num-envs to change training batch. Use --samples 1024 on evaluate for larger configurations. Actions in the results are in canonical role order X,Y,unary,binary,output for each stage. The canonicalizer uses public wiring to relabel components before simulation. It deliberately removes arbitrary ID permutations, so this is not a test of learning permutation equivariance.
 
 One PPO update samples 128 worlds with replacement from 512 generated training layouts (10000–10511), collects complete lifetimes, masks padding after terminal actions, then takes three full-batch clipped steps. Returns use gamma=1. Each reset spends time and preserves recurrent memory. There is no shaping or curriculum. Evaluation uses greedy actions and the entire tiny code census with new layouts. The latent code combinations are familiar. Monitor bits can serve as external memory even for the MLP.
+
+## 3E · controlled evaluation
+
+```bash
+python -m mechanism.evaluation.adaptation --device cpu --out scratch/adaptation
+python -m mechanism.evaluation.analyze scratch/adaptation > scratch/adaptation.json
+```
+
+The adaptation command reruns all 25 fits. Add --smoke for two-update wiring checks. The analyzer cross-checks every recorded greedy trajectory against the scalar simulator. Codes 0–3 mean 00, 01, 10 and 11. One row per seed, arm and code. Tiny and recovery use all four codes. Transfer uses two stages, training only on even total bit parity. All individual settings appear on both sides. Fresh wiring IDs are canonicalized. This is a finite census, not 1,000 independent mechanisms.
+
+Reset ablation erases the GRU before processing the first observation after physical reset. Erase zeroes it at every step. Yoked measures replaying a complete action script from an independent uniform code draw, including chance matches, with no feedback. This weak control differs from the exact fixed-experiment ceiling. For response, pair worlds within an evaluation and find their first different public outcome. If a probe caused it and both can act again, compare their next actions. These pairs overlap. Their counts are descriptive. Short/long change horizon by -2/+3. Resets toggles the initial allowance between 0 and 1. No retraining on those conditions.

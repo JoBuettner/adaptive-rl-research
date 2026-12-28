@@ -92,3 +92,11 @@ From b37e491. Seed 0, no curriculum. Five runs in results/mechanism/learning. At
 ## 3E · plan before evaluation
 
 Run five fresh training seeds (11–15), 1000 updates each. Compare greedy GRU and MLP, carry vs recurrent erasure at reset and every step, exact fixed ceiling on tiny, and monitor responses. Primary conditions are one clean stage at five actions and one destructive stage at seven actions with one reset. Run GRU on even parity two-stage training, evaluate both even and unseen odd combinations. All code assignments, no optional stopping. The finite code census replaces redundant draws. New layouts alone do not constitute holdout. Vary horizon and reset availability at inference. Seek a 15 percentage point gain over fixed and 15 points from memory. Report independent seed spread, all nulls and exposure. Keep final tests untouched.
+
+## 3E · 01:24 UTC · from 6058050
+
+25 independent fits on CPU took 142.1 s total with compilation reuse. 17,676,864 actual training actions and 928,203 physical resets. Tiny GRU mean .95, .20 above exact fixed ceiling, MLP .70. Every first divergent GRU monitor response with a subsequent action changed that action (29/29 paired opportunities across five fits). Destructive GRU .50, falling to .25 under reset erasure, with zero differing monitor pairs leading to a next action. The identical .50 MLP score and repeatable guess strategies preclude crediting this drop to scientific experimentation. Transfer failure on odd parity (0 vs .125 even) for GRU. All greedy traces replay in the scalar model. Intervals describe seed variability only. No final evaluation.
+
+## 3F · development plan
+
+The four-world policy can be hard-coded. Measure scale separately from mechanism transfer. Evaluate a shared per-stage recurrent policy with visible prerequisites at 1, 2, 4 and 8 stages after training on two. Add a structural shift using existing AND, OR and XOR gates with crossed signal wiring, while preserving the three operations, terminal reward and deterministic transitions. Compare uncertainty-driven vs fixed observations with the same decoder under limited and generous budgets. Use seeds 40000–40127 for scale screens. Report all results, including failure. Measure CPU throughput and compilation at larger shapes. GPU execution depends on hardware availability.
