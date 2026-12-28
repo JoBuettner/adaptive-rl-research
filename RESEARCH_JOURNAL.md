@@ -230,3 +230,11 @@ For an illustration inspected seed 201 on the clean census. The first matching t
 ## M9–M10 check · 04:06 UTC
 
 Second M9 replay reproduced all 48 original rows exactly. Among 76 matched-action clean GRU pairs, 12 changed the immediate next decision and the same-world condition solved 39 more orders. See the example and denominator caveat in reports/panel.md. Mixed nine-step retry census with one reset 59 adaptive vs 32 retry-only out of 64. With two resets 59 vs 48, and three resets at eleven actions 64 vs 64. Keep no-retry default. Added the path-graph configuration for the long-range diagnostic so the runner can sample the same orientation family. 77 tests passed and two conditional GPU tests skipped.
+
+## M11 comparator development · 04:07 UTC
+
+The original sweep treats public sensor indices as a meaningful order. Before fresh validation, test a stronger control. For each visible graph and current goal compare fixed physical lists ranked by index, distance to either endpoint, or distance to the path linking the endpoints. Try interleaving and blocking tests and both directions around the four dial settings. The controller may use the prior and previous orders to pick its best list by exact expected immediate success, then stop based on observations. Compare on development timings first, using 120000–120007 only. Reserve 300000 and above for a locked validation plan. The main question is how much information acquisition a fixed strategy can explain under the same decoder, not how to improve a learner.
+
+## Validation lock · 04:10 UTC
+
+The comparator smoke and runtime checks used seeds 120000–120003. Two twelve-label twenty-action pilot layouts took 6.3 and 9.6 seconds to score the library. One-step greedy won on those two, with no inferential claim. Eight focused tests including brute force on all 96 systems of a small graph passed. Lock V2 graphs and V3 training-seed replication in reports/panel-validation.md before running. Keep all earlier evidence as development.

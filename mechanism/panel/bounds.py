@@ -8,7 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
-from mechanism.panel.prior import Prior, deploy, next_test, sweep
+from mechanism.panel.prior import Prior, sweep, winning
 
 
 def observations(prior, targets):
@@ -119,20 +119,6 @@ def fixed_values(prior, targets):
     return upper, exact, scripts
 
 
-def score(prior, targets, script, mode, h):
-    """Evaluate every reachable public history once, weighting all worlds equally."""
-
-    def count(b, xy, h, plan):
-        q, rest = next_test(b, targets, xy, h, prior, plan, mode)
-        if q is None:
-            return deploy(b, targets, xy, h)[0]
-        yes = b & prior.queries[q]
-        left = h - 1 - (xy ^ (q % 4)).bit_count()
-        return sum(count(part, q % 4, left, rest) for part in (yes, b ^ yes) if part)
-
-    return count(prior.all, 0, h, script)
-
-
 def path(orientation):
     return tuple((j + 1, j) if b else (j, j + 1) for j, b in enumerate(orientation))
 
@@ -143,7 +129,7 @@ def run(edges):
     upper, exact, scripts = fixed_values(prior, targets)
     for h in range(3, len(upper)):
         values = [
-            score(prior, targets, sweep(edges), mode, h)
+            winning(prior, targets, sweep(edges), mode, h).bit_count()
             for mode in ("fixed", "skip", "greedy")
         ]
         assert values[0] <= exact[h] <= upper[h] <= prior.all.bit_count()

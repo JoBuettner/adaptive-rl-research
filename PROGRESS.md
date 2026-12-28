@@ -69,3 +69,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 03:44 UTC. Previously verified a39d2d3. Full M6 scalar verification passed including the exact fixed scripts. M8 training still active under scratch/adapt/m8. M9 will use the completed small-path checkpoints for counterfactual prior-history replay. The cloud study deadline remains 09:50:08 UTC.
 
 - 04:06 UTC. M9 and M10 measured on the small path conditions. [Counterfactual history and retry results](reports/panel.md). M8 tree fits remain active. Use the original deadline. Next validate strong goal-directed fixed experiments and transfer on fresh graphs, benchmark throughput and prepare a concise user walkthrough. Previous verified a39d2d3.
+
+- 04:10 UTC. Previously verified 5ef724d. V2 and V3 [validation plan](reports/panel-validation.md) locked. M8 study still active. Validation uses separate fresh seeds. Allow CPU time for the twelve-label reference runs, then reserve the final half hour for handoff at 09:50:08 UTC.

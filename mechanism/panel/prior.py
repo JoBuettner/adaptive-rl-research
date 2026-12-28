@@ -142,6 +142,33 @@ def next_test(belief, targets, xy, h, prior, script, mode):
     return None, ()
 
 
+def winning(prior, targets, script, mode, h, belief=None):
+    """Bit set of successful hypotheses under the specified public decisions."""
+
+    def visit(b, xy, left, plan):
+        q, rest = next_test(b, targets, xy, left, prior, plan, mode)
+        if q is None:
+            return b & targets[-deploy(b, targets, xy, left)[1]]
+        yes = b & prior.queries[q]
+        remaining = left - 1 - (xy ^ (q % 4)).bit_count()
+        return sum(
+            visit(part, q % 4, remaining, rest) for part in (yes, b ^ yes) if part
+        )
+
+    return visit(prior.all if belief is None else belief, 0, h, script)
+
+
+def choose_script(prior, belief, edges, order, h):
+    from mechanism.panel.challenge import scripts
+
+    targets = prior.targets(order)
+
+    def score(script):
+        return winning(prior, targets, script, "fixed", h, belief).bit_count()
+
+    return max(scripts(edges, order), key=score)
+
+
 def controller(o, *, mode, mixed=True, anchors=None, memory=True, order=None):
     """Public acquisition and decoding for reset-free trials.
 
@@ -157,6 +184,10 @@ def controller(o, *, mode, mixed=True, anchors=None, memory=True, order=None):
     belief = prior.all
     while True:
         targets = prior.targets(o.order)
+        if mode == "library":
+            script = choose_script(
+                prior, belief, o.edges, o.order, o.machine.state.steps
+            )
         xy = 0
         while True:
             h = o.machine.state.steps
@@ -170,7 +201,15 @@ def controller(o, *, mode, mixed=True, anchors=None, memory=True, order=None):
                 ]
                 q = select(belief, targets, xy, h, prior.queries, possible)
             else:
-                q, script = next_test(belief, targets, xy, h, prior, script, mode)
+                q, script = next_test(
+                    belief,
+                    targets,
+                    xy,
+                    h,
+                    prior,
+                    script,
+                    "fixed" if mode == "library" else mode,
+                )
             p = -deploy(belief, targets, xy, h)[1] if q is None else q % 4
             for site, value in enumerate(divmod(p, 2)):
                 if o.machine.state.bits[site] != value:
