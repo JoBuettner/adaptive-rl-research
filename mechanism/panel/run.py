@@ -21,6 +21,7 @@ from mechanism.simulator import device as select_device
 from mechanism.training.checkpoint import save
 from mechanism.training.ppo import Settings, rollout, trainer
 from mechanism.training.ppo import initialize as init_policy
+from mechanism.types import Op
 
 
 def sample(c, split, start, size):
@@ -30,7 +31,11 @@ def sample(c, split, start, size):
         return [
             t
             for t in cases(c.mixed, c.horizon)
-            if split == "iid" or sum(t.settings) % 2 == int(split == "odd")
+            if (split == "iid" or sum(t.settings) % 2 == int(split == "odd"))
+            and (
+                c.anchors is None
+                or sum(r.op != Op.XOR for r in t.worlds[0].rules[2:-1]) == c.anchors
+            )
         ]
     return [generate(c, i, split) for i in range(start, start + size)]
 

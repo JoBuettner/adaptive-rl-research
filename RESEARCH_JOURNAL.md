@@ -158,3 +158,13 @@ Compare greedy returns to exact blind and fixed bounds, and to erasing recurrent
 ## M1 final result · 02:24 UTC
 
 64 fits finished in 1,704 s including setup, 129,691,645 training actions. On two linked stages, almost all early batches saw rewards, with setting errors in every greedy failure. On four linked stages only 23 training trials out of 3,072,000 succeeded, greedy success zero for both models. Repeating the one-stage GRU achieved 65.8% with a programmed scheduler across eight fits. Pair result 78.1% against 37.5% for joint GRU. Scalar analysis replayed 4,672 final trajectories and verified the scheduler product law under new ID permutations. No algorithm follow-up.
+
+## M5 design · 02:41 UTC
+
+Audit whether a larger graph forces inference beyond sensors touching the requested labels. For a single order, give a local observer the **complete** truth tables for free on every incident edge. Compare ceilings after one, two and three rounds of adding adjacent edges. Under IID calibration, any connected component containing only XOR sensors leaves a global flip ambiguous. Average the exact ceiling over hidden operators for each public layout. Pair 512 development layouts per size using seeds 90000–90511, sizes 3/4/6/8/12/16/24, tree and up to n−1 additional chords with at least one uninstrumented edge. Analyze the existing mixed prior and compare conditioning on exactly one or two absolute sensors (AND or OR). Record component edge counts as sufficient statistics for each layout.
+
+If the incident-only ceiling exceeds 80% in the ordinary eight-label task, and conditioning on one absolute sensor lowers it by at least 20 percentage points, add that option to the same generator for a structural stress test. It should not add any actions or change the reward. A low local ceiling alone does not establish that extending the search pays under a finite deadline. Next test actual public strategies. Keep tasks with different priors separate.
+
+## M5 result · 02:44 UTC
+
+From 3e6971d. Eight-label tree ceiling 85.49% under the original mixed prior vs 52.49% under one anchor. Drop 33.0 points, paired half width 0.91. Both prespecified criteria met. Added optional anchors to the existing generator and kept the default distribution. Enumeration verifies the calculation on a five-label chain. One-hop ceilings fall as size grows, but two-hop coverage remains high. Information availability alone puts no lower bound on finite-budget performance.

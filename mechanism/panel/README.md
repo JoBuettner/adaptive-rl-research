@@ -77,3 +77,9 @@ python -m mechanism.panel.learning --root scratch/m4 --out scratch/m4-eval
 ```
 
 The full run fits 128 policies. Each uses 4,000 updates with a nine-step padded scan. The mixed and clean arms train at fixed budgets. The varied arm samples 3/5/7/9 uniformly and the even arm sees only even parity in mixed training. Both fixed and varying horizons are evaluated at 3/5/7/9 on mixed. Each row gives the bit masks for greedy wins and for wins after memory erasure, least significant bit first in census order. The first action is natural. The two following actions are recorded after forcing a first AB measurement, once per possible observation. Model files stay under scratch. To reproduce a single clean fit use the tiny config and pass its seed and update count to panel.run.
+
+## Scaling beyond the local sensors
+
+The optional `anchors` count in mixed mode fixes how many hidden gates provide an absolute reference (AND or OR, equiprobable). Their positions are sampled uniformly without replacement. All other gates are XOR. A policy may know the count. It must discover which instruments they are. Leaving this setting out preserves the original mixed distribution. `configs/panel/bridge.toml` is an eight-label single-order example.
+
+Run `python -m mechanism.panel.locality scratch/structure` for ceilings on observers limited to the sensors touching the requested labels or their wider neighborhoods. The raw layout rows record the number of observable edges in each target component, separated by a space when the two targets are disconnected. The ceilings assume unlimited free readings on those edges.

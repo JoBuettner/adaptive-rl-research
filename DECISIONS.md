@@ -43,3 +43,7 @@ Treat success from repeating a small local controller as evidence that scaling a
 ## D009 · 2026-12-28 · Give the instruments shared hidden factors
 
 M2 shows why permutations do little in 3F. No test on one input pair provides evidence about the next. Prototype a connected panel built from the same gates and dials. Adjacent tests share one unknown calibration, and the required combination is never directly available as a test. Keep the original stages available as regression controls. Use the same application of the hidden rules on each episode, with fresh goals and reset hardware. Do not mix scores across episode counts.
+
+## D010 · 2026-12-28 · Control how far evidence must travel
+
+Keep free local truth tables as an adversarial control. Add a configurable count of absolute references in mixed panels. M5 triggered both decision thresholds. The remaining instruments provide relative information only. This changes neither the public graph nor the action space. Keep the prior public and the assignments private. Evaluate under real time budgets before recommending a setting.

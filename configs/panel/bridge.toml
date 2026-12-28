@@ -1,0 +1,4 @@
+labels = 8
+horizon = 20
+mixed = true
+anchors = 1

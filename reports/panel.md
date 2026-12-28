@@ -47,3 +47,21 @@ Break the connection between the two occurrences of B **in the controller's prio
 Each hidden setting defines the eight possible readings and a required production configuration. The [solver](../mechanism/panel/exact.py) groups systems by public history, considers all reachable guesses and all next measurements, and charges one action per dial change and trigger. A shortest sequence of writes suffices between readings. Fully adaptive search can drop uninformative readings. For fixed physical tests, repetitions convey no new information. Enumerate all 40,320 permutations and allow stopping separately on every history. For fixed sensors, allow the dials to change with feedback. Start with balanced sequences, then search prefixes, bounding each unfinished suffix by granting adaptive choice of the remaining sensors. The deadline bounds the depth because production needs one action.
 
 [Tests](../tests/mechanism/test_panel_exact.py) replay the selected plans on the scalar hardware for all thirty conditions and check the first-action values against the independent primitive-action solver at budgets three and four. [Generator tests](../tests/mechanism/test_panel.py) cover reset and episode boundaries, unobservable rules, complete readout identifiability and solution witnesses.
+
+## M5 · how far does the evidence have to travel?
+
+Consider an agent that knows the entire truth table of every instrument touching either requested label. Give it all of this information for free. Let it pick the best possible output. How often can it succeed if it never investigates a more distant instrument?
+
+| Labels in a tree | Default mixed | Exactly two absolute references | Exactly one absolute reference |
+|---:|---:|---:|---:|
+| 3 | 100% | 100% | 100% |
+| 6 | 87.9% | 76.7% | 62.9% |
+| 8 | 85.5% | 64.4% | 52.5% |
+| 12 | 84.2% | 51.7% | 42.8% |
+| 24 | 82.5% | 38.4% | 33.9% |
+
+In a connected set of readings, an AND or OR truth table pins down two absolute settings. An XOR truth table says only whether the preferred bits agree. A component containing only XOR sensors leaves two equally likely explanations related by flipping every setting in that component. A target that depends on one such component can be guessed with probability 1/2. With two separate ambiguous components it is 1/4. The [calculation](../mechanism/panel/locality.py) averages these probabilities exactly over hidden gate assignments for each sampled graph. A separate [brute-force test](../tests/mechanism/test_local_ceiling.py) counts identical local tables.
+
+The default eight-label tree allows high local accuracy. With one hidden AND or OR the ceiling drops by 33.0 points (paired approximate 95% interval 32.1 to 33.9). Expanding visibility by one more edge raises that ceiling to 88.0%. Adding seven chords instead raises the first-neighborhood ceiling to 69.4%. This is why the **number of absolute references** is a useful difficulty control. It changes what has to be inferred without changing public wiring, operations available to the agent or reward.
+
+These are single-order, IID ceilings with zero resets. They describe the information available to a restricted observer, without charging for its experiments. They do not measure an agent's performance under a real deadline. [512 paired development layouts per condition](../results/adaptation/structure/layouts.csv) · [all sizes, graph densities and radii](../results/adaptation/structure/ceilings.csv).

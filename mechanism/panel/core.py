@@ -20,6 +20,7 @@ class Config:
     mixed: bool = False
     extra_edges: int = 0
     canonical: bool = False  # fixed path and order for the tiny census
+    anchors: int | None = None  # optional known count of hidden AND/OR edges
 
     def __post_init__(self):
         n = self.labels
@@ -27,6 +28,10 @@ class Config:
             raise ValueError("invalid budgets or dimensions")
         if not 1 <= self.episodes <= n * (n - 1) // 2 - self.sensors:
             raise ValueError("need a distinct unmeasured pair for each order")
+        if self.anchors is not None and (
+            not self.mixed or not 1 <= self.anchors <= self.sensors
+        ):
+            raise ValueError("specify 1 to S anchors only in mixed mode")
         if self.canonical and n != 3:
             raise ValueError("canonical is for the three-label diagnostic")
 
@@ -93,6 +98,8 @@ def build(c, edges, orders, settings, ops):
             break
     if len(connected) != c.labels or all(op == Op.XOR for op in ops):
         raise ValueError("need a connected graph and an absolute reference")
+    if c.anchors is not None and sum(op != Op.XOR for op in ops) != c.anchors:
+        raise ValueError("unexpected number of anchors")
     if not c.mixed and any(op != Op.AND for op in ops):
         raise ValueError("unexpected operation")
     if c.canonical and (edges != ((0, 1), (1, 2)) or orders != ((0, 2),)):
@@ -152,10 +159,15 @@ def generate(c, seed, split="iid"):
     ops = [Op.AND] * c.sensors
     if c.mixed:
         rng = Random(f"panel/ops/{seed}")
-        while True:
-            ops = [rng.choice(tuple(Op)) for _ in range(c.sensors)]
-            if any(op != Op.XOR for op in ops):
-                break
+        if c.anchors is None:
+            while True:
+                ops = [rng.choice(tuple(Op)) for _ in range(c.sensors)]
+                if any(op != Op.XOR for op in ops):
+                    break
+        else:
+            ops = [Op.XOR] * c.sensors
+            for j in rng.sample(range(c.sensors), c.anchors):
+                ops[j] = rng.choice((Op.AND, Op.OR))
     return build(c, *layout(c, seed), settings, ops)
 
 
