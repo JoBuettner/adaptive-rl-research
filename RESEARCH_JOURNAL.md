@@ -346,3 +346,7 @@ The first of eight fits achieved about .25 on evaluation. A single success rate 
 ## 08:29 UTC · M21 complete
 
 From the 2e0f37b fit wrapper, training and paired evaluations finished at 08:28:25 UTC in 840 seconds. All eight fits and every requested draw recorded. 26.89% mean success, 10.05% after erasure, 25% blind. Even with free final dial moves the public histories support only 31.76% for an optimal decoder. Six fits never read the middle. Confirmed every saved reading total and win mask against the public-trace audit. The tiny exhaustive test checks the conditional probabilities against actual wins. Added a deadline chart derived directly from M15, M16 and M19. M18 has two fits remaining.
+
+## 08:39 UTC · M18 and M20
+
+All 24 M18 fits complete at 08:37:45 UTC in 93m25s. M18 uses the 9717034 sampling control. The change improves four-label transfer by .165 per trial and eight-label transfer by .118, with separate trial margins of .110 and .143. Both score below .35 per order. The M20 reading intervention at 85e91e7 completed for redraw at 08:38:49 UTC. All carry masks and analytical controls match their original runs. Benefits of intact readings under .2 percentage points on all four first-order and overall comparisons. Failing to exploit the sensors is compatible with high measurement counts and useful memory. At 08:38:55 UTC began the isolated CPU simulator and end-to-end timing protocol from 3b13e74. Training diagnostics complete. No new fits except timing and reproduction.

@@ -107,3 +107,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 08:17 UTC. Previously verified 85e91e7. M19 and the M8 instrument substitution results complete. M21 active in scratch/adapt/m21.log alongside M18. M20 still needs the M18 checkpoints after training. Then run isolated timing, final report and clean verification. Deadline 09:50:08 UTC.
 
 - 08:29 UTC. Previously verified 2e0f37b. [M21](reports/panel.md#m21--what-did-the-learner-actually-find-out) and trace diagnostic complete. M18 remains active. Run the M20 instrument audit on its checkpoints, then measure isolated CPU performance. The closing half hour begins at 09:20 UTC.
+
+- 08:39 UTC. Previously verified 5a4b310. M18 and M20 complete, all fits included. [Tree learning and reading substitution](reports/panel.md#m18--redraw-the-hidden-rules-on-each-exposure). Timing is active in results/adaptation/timing, fits under scratch/adapt/fits. Next finish the report and reproduce from a clean checkout before 09:50:08 UTC.

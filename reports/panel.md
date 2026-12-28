@@ -375,3 +375,37 @@ Reevaluate the 48 M8 random-tree checkpoints greedily on the original 512 traini
 All four declines exceed .10 per order. The new-rule scores are close to blind guessing. Complementing the hidden bits makes the familiar answers systematically wrong, and all four policies do worse than blind. Repeating the original fresh-bank evaluation reproduced every M8 mask. This supports a strong dependence on training-specific associations. It does not distinguish exact memorization from interpolation using features of the layout. The same observation space can expose different evidence **after** the first action.
 
 The paired margins are approximate 95% half-widths, separately across 12 fits and across training trials. The latter describe variability within the fitted bank. They are not out-of-sample guarantees. No retraining. [All masks](../results/adaptation/transfer/bank.csv) · [Intervention](../mechanism/panel/banks.py). One CPU core, 2m21s, 575 MiB peak process RSS, 1,312,545 actions, no resets.
+
+## M18 · redraw the hidden rules on each exposure
+
+Repeat the random-tree GRUs with the same 512 training layouts and evaluation worlds, replacing the private rule assignment on each training draw. Calibrations and gate types still persist through every order in a trial. Keep the same 12 seeds (201–212), 4,000 updates of batch 128, PPO settings, reward and observation space as M8. Use the same greedy evaluation on seeds 82000–82255. M17 motivated this change, so the comparisons are exploratory.
+
+| Tree | M8 frozen bank | New rules each draw | Erased at boundary | Delivery feedback alone | Readings per trial | Success by order with new training |
+|---|---:|---:|---:|---:|---:|---|
+| Four labels, 3 orders | .715 | .880 | .660 | .973 | 2.08 | .222 .310 .348 |
+| Eight labels, 6 orders | 1.436 | 1.554 | 1.392 | 2.340 | 14.48 | .206 .256 .287 .258 .268 .280 |
+
+- **New rules minus frozen bank.** The total gains were .165 (±.022 across fits, ±.110 across draws) and .118 (±.048, ±.143). The second gain is uncertain across new trials.
+- **Carrying memory versus erasure.** The gains were .219 (±.021, ±.101) and .161 (±.053, ±.128). Only the smaller task clears .05 per order. Both miss the .10 per order above blind target, with success per order of .293 and .259. The delivery-only reference updates beliefs after each attempt and beats both mean returns.
+- **Training behavior.** Average sampled rewards in the first and last 500 updates were .831 to .965 and 1.516 to 1.734. The high training scores on reused full worlds have disappeared. Learning through delivery feedback alone could explain a rise over orders. M20 checks for reliance on the sensors.
+
+Use redraw for experiments on generalization. It prevents a fixed association between a training layout and its answer. It retains a finite bank of layouts and order sequences. The margins are approximate paired 95% half-widths, t across fits and normal across draws after averaging fits. Wall time 93m25s on CPU, concurrent studies, peak process RSS 797 MiB, 248,569,021 training and 219,823 neural evaluation actions, no resets. Every evaluation replayed against the scalar environment.
+
+[Training curves](../results/adaptation/redraw/curve.csv) · [Evaluation masks](../results/adaptation/redraw/rows.csv) · [Matched controls](../results/adaptation/redraw/controls.csv) · [Reproduction](../mechanism/panel/README.md#controlling-memorization-of-training-layouts).
+
+## M20 · do the tree policies use relevant readings?
+
+Supply the readings of an independent hidden system on the same wiring. Keep every delivery requirement unchanged. On the first order the agent has no delivery feedback before committing, so a score drop directly tests the benefit of relevant measurements. Compare the same 256 evaluation worlds for each of the 12 fitted GRUs per condition. In a separate intervention change only first-order readings and look at the second order.
+
+| Training | Labels | First-order gain | Mean gain per order | Second-order gain from correct first-order readings |
+|---|---:|---:|---:|---:|
+| Frozen bank | 4 | 0.00 (0.00, 0.20) | −0.04 (0.19, 0.18) | −0.03 (0.20, 0.28) |
+| Frozen bank | 8 | +0.16 (0.33, 0.33) | +0.08 (0.22, 0.21) | +0.03 (0.27, 0.26) |
+| Redraw | 4 | −0.03 (0.07, 0.06) | −0.05 (0.25, 0.37) | −0.13 (0.56, 0.56) |
+| Redraw | 8 | +0.13 (0.31, 0.16) | +0.04 (0.21, 0.26) | +0.10 (0.37, 0.33) |
+
+All values in **percentage points** of success. Each entry gives intact minus substituted, with approximate 95% half-widths across fits and trials in parentheses. For mean gain we difference trial totals and divide by order count. No effect approaches the five-point target. The eight-label redraw GRUs took 14.48 measurements per trial. Substitution changed their total reward from 1.554/6 to 1.551/6. Counting measurements or comparing against memory erasure alone would miss this failure.
+
+The test measures net benefit. Actions may still change, and different effects can cancel. After a delivery, the unrelated readings can contradict previous outcomes. The first-only intervention may also change the first delivery itself. All ordinary scores reproduced exactly. One core per run, 81s and 61s respectively, peak process RSS 553 MiB, 374,701 and 386,824 evaluation actions, no resets.
+
+[Original bank masks](../results/adaptation/transfer/instruments.csv) · [Redraw masks](../results/adaptation/redraw/instruments.csv) · [Intervention and analysis](../mechanism/panel/banks.py) · [Commands](../mechanism/panel/README.md#restricting-observations).
