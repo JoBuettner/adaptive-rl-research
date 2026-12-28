@@ -19,3 +19,7 @@ Completed A1 around 23:23 UTC. [Report](reports/alchemy.md) and [setup](alchemy/
 Started 2026-12-27 23:38:54 UTC at 8914b55. Local planning cutoff 2026-12-28 00:15 UTC. Evaluate three upstream tasks and solve small diagnostic decision problems exactly. No new remote write requested. Keep the prior studies, final evaluation and algorithm search untouched.
 
 Completed P12 on 2026-12-27 around 23:55 UTC. [Report](reports/probes.md) · [reproduction and interactive reader](probes/README.md) · [evidence](results/probes). Needs revision before any benchmark freeze. From clean source at 228cb28, 28 local tests passed and the full comparison reproduced in 94.49 seconds after setup. All 82 CausalVerse unit and statistical tests passed separately. The fixed-vs-adaptive gaps and nulls are development evidence. No pending runs or later-phase work. Follow-up commits remain local on codex/benchmark-v1. The last previously verified remote revision was d4870c3.
+
+## Mechanism · milestones 3A–3F
+
+Started 2026-12-28 01:12:30 UTC on new local branch codex/mechanism from 61b9c05. No user deadline. Planning checkpoint at 03:12:30 UTC. Validate each milestone before committing it separately. The local branch and bundle preserve rollback points. No remote write was requested. Keep the final test sample untouched.
