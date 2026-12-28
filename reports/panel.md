@@ -1,6 +1,6 @@
 # Mechanism Panel · can evidence guide the next experiment?
 
-[Try the demonstration](../mechanism/panel/README.md) · [Public validation](panel-results.md) · [Data](../results/adaptation/panel) · [Why change the original setting?](diagnostics.md)
+[Main report](benchmark.md) · [Try the demonstration](../mechanism/panel/README.md) · [Public validation](panel-results.md) · [Data](../results/adaptation/panel) · [Why change the original setting?](diagnostics.md)
 
 The earlier long tasks could be decomposed into independent calibration problems. On a panel the same hidden calibration appears in several instruments. The agent has to produce a combination it cannot read directly. Two dials and a small set of deterministic gates suffice. No navigation or reward for measuring.
 

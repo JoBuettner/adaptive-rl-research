@@ -87,6 +87,7 @@ Layout, calibration and operation use separate seeded streams. Bits are IID unle
 
 ## Timing
 
+[CPU results, costs and GPU setup](../../reports/panel-cost.md).
 Run `python -m mechanism.panel.benchmark` for synchronized generation, packing, compilation and sustained simulation measurements. For the full learning loop use `python -m mechanism.panel.benchmark --fits scratch/measure` with an empty destination. This launches four separate training processes in sequence and includes startup, compilation, saving and evaluation. Use `--smoke` on either command for wiring checks. The optional `--device gpu` requires a compatible JAX installation. No GPU timings have been measured.
 
 ## Reproduce the tiny census
@@ -158,6 +159,22 @@ python -m mechanism.panel.transfer --root scratch/transfer --out scratch/transfe
 ```
 
 The second command is a long CPU study. It resumes by completed fit. The small path uses three orders in every possible sequence on AB, BC, CD. Clean uses AND, anchor uses one hidden absolute reference. Reversal of label IDs is a paired observation intervention. The tree and large conditions sample random layouts and evaluate on fresh development seeds. Each masks entry in rows.csv is one hexadecimal integer per order, low bit for trial zero. For a single eight-label run use `python -m mechanism.panel.run --config configs/panel/transfer.toml --updates 100 --out scratch/transfer-quick`.
+
+### Try the four-label reuse test
+
+To study reuse on the **same wiring** for all trials, try this smaller comparison from Python at the repository root. Orders AC, AD and BD arrive in random order on the directed path AB, BC, CD. Only the current request is visible. The clean condition uses AND throughout. The harder condition hides one AND or OR among two XOR gates. Each delivery gets six actions. These tiny comparisons cover all 96 and 576 trials, respectively. Their complete training and evaluation support overlaps by design.
+
+```python
+from pathlib import Path
+from mechanism.panel import history, transfer
+
+root = Path("scratch/reuse")
+for task in ("clean", "anchor"):
+    transfer.run(root, task, "gru", seeds=(201,))
+history.study(root, root / "checks", seeds=(201,), agents=("gru",))
+```
+
+This trains two ordinary GRUs, then changes one label's earlier readings and measures the effect on a later order. Read `scratch/reuse/checks/example.csv` for the worked trajectory and `history.csv` for the two comparisons. One seed illustrates the method. [V3](../../reports/panel-results.md#v3--which-earlier-evidence-changes-behavior) reports the 16-seed replication. For your own generator policy, loop over `transfer.trials("clean")` and call `play.play` on each trial. The generic four-label random tree generator uses different wiring and goals.
 
 ## Matching which evidence the agent receives
 

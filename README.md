@@ -1,8 +1,10 @@
 # Mechanism Panel · active experiments and changed goals
 
-[Start here](mechanism/panel/README.md) · [Evidence and limitations](reports/panel.md) · [Original task audit](reports/diagnostics.md)
+[Research report](reports/benchmark.md) · [Run an experiment](mechanism/panel/README.md) · [Public validation](reports/panel-results.md) · [Development studies](reports/panel.md)
 
-Calibrate two dials for an order that no individual instrument can check. The instruments share hidden settings. Discover when a reading is worth spending an action, and which knowledge transfers to a different order.
+Calibrate two dials for an order that no individual instrument can check. The instruments share hidden settings. Each action costs time. Only correct delivery pays a point.
+
+**Research status · needs revision.** In the six-label, 15-action task a controller that chooses experiments after an initial sweep succeeds in 85.62% of cases. The best fixed list with flexible stopping and delivery succeeds in 67.81%. These are exact reference results. A small recurrent policy still struggles to collect the needed evidence.
 
 ```bash
 ./mechanism/setup.sh
@@ -12,7 +14,7 @@ python -m mechanism.panel.evaluate
 python -m mechanism.panel.viewer > lab.html
 ```
 
-The [paired evaluation](mechanism/panel/README.md#run-a-paired-experiment) runs on CPU and accepts your own policy. Open `lab.html` in a browser. Try a few readings, open **Which action is worth taking next?** and vary the time left. Then try **Transfer replay** to see a recorded policy use a reading from an earlier order.
+See [measured CPU costs and GPU setup](reports/panel-cost.md) for baseline training. The [paired evaluation](mechanism/panel/README.md#run-a-paired-experiment) runs on CPU and accepts your own policy. The quick command compares simple policies, including a sweep. See the [full study](reports/panel.md#m16--a-harder-test-of-experiment-selection) for the optimal fixed list. Open `lab.html` in a browser. Try a few readings, open **Which action is worth taking next?** and vary the time left. Then try **Transfer replay** to see a recorded policy use a reading from an earlier order.
 
 | Question | [Preset](configs/panel) | Labels | Actions per order | Orders |
 |---|---|---:|---:|---:|
@@ -20,7 +22,8 @@ The [paired evaluation](mechanism/panel/README.md#run-a-paired-experiment) runs 
 | Does the best next experiment depend on feedback? | path.toml | 3 | 9 | 1 |
 | Does it revise a longer plan as evidence arrives? | path_6x15.toml | 6 | 15 | 1 |
 | How strong is a single revision after a sweep? | long_path.toml | 6 | 20 | 1 |
-| What survives a change of goal? | transfer.toml | 8 | 12 | 6 |
+| Can a learner use a reading from an earlier order? | [Clean path](mechanism/panel/README.md#try-the-four-label-reuse-test) | 4 | 6 | 3 |
+| What survives a change of goal on a new tree? | transfer.toml | 8 | 12 | 6 |
 
 Run `python -m mechanism.panel.demo --long` or open **Longer task** in the lab to see which reading changes the best next instrument. For random-tree experiments use [fresh private rules](mechanism/panel/README.md#controlling-memorization-of-training-layouts) to avoid the fixed-bank shortcut.
 
@@ -43,7 +46,7 @@ The simulator and replay above use the standard library. For CPU training run `.
 
 A courier gets twelve orders, two inspection tickets and a dial. Which station clocks should it pay to read? Can a failed delivery teach it how to serve a route it has never tried?
 
-See the [study report](reports/benchmark.md), [locked validation plan](reports/plan.md) and [handoff](PROGRESS.md). [START_HERE.md](START_HERE.md) describes the original starter. This research branch includes the implementation.
+See the [study report](reports/relay.md), [locked validation plan](reports/plan.md) and [handoff](PROGRESS.md). [START_HERE.md](START_HERE.md) describes the original starter. This research branch includes the implementation.
 
 ## Follow-up studies
 
@@ -117,7 +120,7 @@ cmp scratch/ticket/ticket.csv.gz results/ticket/ticket.csv.gz
 python3 tools/plot.py
 ```
 
-The plotting script regenerates the SVG from the tracked summary files with standard-library Python. See [the report](reports/benchmark.md) for all comparisons and limitations.
+The plotting script regenerates the SVG from the tracked summary files with standard-library Python. See [the report](reports/relay.md) for all comparisons and limitations.
 
 ## Symbolic Alchemy comparison
 

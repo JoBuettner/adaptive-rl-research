@@ -1,6 +1,14 @@
 # Current handoff
 
-**Ready for review.** [Report and evidence](reports/benchmark.md) · [commands and public protocol](README.md) · [journal](RESEARCH_JOURNAL.md).
+**Mechanism Panel · needs revision before release.** [Current research report](reports/benchmark.md) · [Run the environment](mechanism/panel/README.md) · [Investigation log](#eight-hour-mechanism-investigation--active)
+
+Active on `codex/mechanism-adaptation`. Previous verified revision 8235ee1. All research comparisons complete. CPU timing complete. Clean verification and the handoff remain. Deadline 2026-12-28 09:50:08 UTC.
+
+The following earlier handoffs record the state at each historical milestone. Their recommendations, local-only notes and deadlines applied at the time.
+
+## Relay · earlier investigation
+
+**Ready for review.** [Report and evidence](reports/relay.md) · [commands and public protocol](README.md) · [journal](RESEARCH_JOURNAL.md).
 
 - Research branch `codex/benchmark-v1` from 6bc6b86. Previously verified d04967b5eeb53d957b16e6c4ceb196ef34aeb5b2. Verify this checkout with `python3 tools/verify_checkpoint.py`. No changes to main.
 - Run window 2026-12-27 22:15:26 to 2026-12-28 00:15:26 UTC. Finished early around 22:34 UTC with about 101 minutes unused. No pending runs or unsaved deliverables.
@@ -109,3 +117,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 08:29 UTC. Previously verified 2e0f37b. [M21](reports/panel.md#m21--what-did-the-learner-actually-find-out) and trace diagnostic complete. M18 remains active. Run the M20 instrument audit on its checkpoints, then measure isolated CPU performance. The closing half hour begins at 09:20 UTC.
 
 - 08:39 UTC. Previously verified 5a4b310. M18 and M20 complete, all fits included. [Tree learning and reading substitution](reports/panel.md#m18--redraw-the-hidden-rules-on-each-exposure). Timing is active in results/adaptation/timing, fits under scratch/adapt/fits. Next finish the report and reproduce from a clean checkout before 09:50:08 UTC.
+
+- 08:52 UTC. Previously verified 8235ee1. [Current report](reports/benchmark.md) and [CPU measurements](reports/panel-cost.md) ready. The 8235ee1 verifier matched the remote and warned about the ongoing untracked timing files. Those are included with the report. Clean reproduction runs under scratch/adapt/final-check. Inspect scratch/adapt/final-*.log and active processes on continuation. Deadline 09:50:08 UTC.

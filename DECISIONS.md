@@ -47,3 +47,11 @@ M2 shows why permutations do little in 3F. No test on one input pair provides ev
 ## D010 · 2026-12-28 · Control how far evidence must travel
 
 Keep free local truth tables as an adversarial control. Add a configurable count of absolute references in mixed panels. M5 triggered both decision thresholds. The remaining instruments provide relative information only. This changes neither the public graph nor the action space. Keep the prior public and the assignments private. Evaluate under real time budgets before recommending a setting.
+
+## D011 · 2026-12-28 · Separate active measurement from reuse
+
+Keep the six-label, 15-action task with two absolute references as a development diagnostic for revising a plan. The 20-action single-reference task allows a single revision to explain nearly all of the observed gain. The six-order score on random trees rewards memory so strongly that a fixed sweep approaches the ceiling. Test reuse separately, including the clean four-label intervention, and keep physical retries off unless studying retries. Preserve the sparse reward and existing hardware.
+
+## D012 · 2026-12-28 · Control repeated exposure to the same layout
+
+Redraw the private assignments independently at each training exposure for studies of generalization to new systems. The fixed bank remains available for reproducing the original shortcut. Use the same evaluator on paired trials, inspect earlier observation interventions and compare with delivery feedback alone. A recurrent memory advantage or a large number of measurements can occur with negligible benefit from the readings. Do not select a release or a private test sample from these exposed results.
