@@ -35,3 +35,22 @@ For each number of remaining pairs, store a vector indexed by available actions.
 **Limits.** The optimum is restricted to this serial class. A controller that switches back and forth between unfinished pairs might do better. No claim about the strongest possible global fixed policy follows. The public controller knows the generator family and the prior. It never sees a particular latent assignment. The analytic calculation excludes resets, destructive probes and parity-conditioned priors.
 
 [Full budget curves](../results/adaptation/deadline.csv) · [Calculation and public controller](../mechanism/research/deadline.py) · [Tests](../tests/mechanism/test_deadline.py). Checks cover 144 crossed two-pair assignments at every deadline from 6 to 22 for both methods, shuffled component IDs, the earlier cost totals and the independent tiny solver's values.
+
+## M1 · what the training failures tell us
+
+Train the original GRU and the shared entity model separately on each task for 1,500 PPO updates. Use eight independent fits each, seeds 31–38, with replacement from the full uniform census and 128 trials per update. No resets or shaping. Evaluate greedily on every code vector. As a shortcut control, record what the one-stage GRU does on public observation histories. Start that same table from scratch on each stage in an order determined by visible prerequisites. Allow five actions per stage.
+
+| Clean layout | Actions | Joint GRU | Entity model | Repeat one-stage GRU |
+|---|---:|---:|---:|---:|
+| One | 5 | 87.5% | 75.0% | 87.5% |
+| Two linked | 10 | 37.5% | 49.2% | 78.1% |
+| Two parallel | 10 | 43.0% | 70.3% | 78.1% |
+| Four linked | 20 | 0% | 0% | 65.8% |
+
+At two linked stages, repeating the small policy gains 40.6 points over joint training. The approximate paired 95% t interval over eight seed differences is +14.7 to +66.5 points. This comparison includes a programmed scheduler and a different training task. Four of the eight one-stage policies solve all settings. The other four solve three of four each. Their predicted four-stage success rates are therefore 100% and (3/4)⁴, respectively. All predictions match the scalar replay with shuffled IDs.
+
+**Two different failure modes emerged.** On two linked stages almost every 128-trial batch already contained a reward over the first 250 updates (98.7% GRU and 99.3% entity). Every final greedy failure first broke a latch with the wrong dial settings, with the prerequisite already met. Removing prerequisites improved the entity model in particular. This does not isolate a causal effect of order errors.
+
+At four stages **five GRU training trials and eighteen entity trials succeeded out of 1,536,000 attempts each**. Almost no batches contained a success. The greedy GRU repeated an already satisfied SET on average 16.75 times per 20 actions. For an example, entity seed 38 writes Y=1 at the first three stages, then alternates redundant writes until timeout. This task offers little training signal to these policies even though it admits the local shortcut. That motivates changing what the experiments tell the agent.
+
+[Curves](../results/adaptation/diagnosis/fit.csv) · [Final histories](../results/adaptation/diagnosis/trace.csv) · [Replay and analysis](../mechanism/research/locality.py). The development run took 1,704 s including setup, with 129,691,645 training actions, no resets and 910 MiB peak process RSS. One process used the CPU with compilation reuse. Some tests ran concurrently. The final actions were checked against the scalar simulator. All assignments were available during training.

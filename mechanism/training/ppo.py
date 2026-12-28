@@ -33,13 +33,18 @@ class Rollout(NamedTuple):
     valid: jax.Array
 
 
-def initialize(cfg, w):
-    o = observe_batch(w, init_batch(w))
+def initialize(cfg, w, *, protocol=None):
+    if protocol is None:
+        o = observe_batch(w, init_batch(w))
+        x, mask = features(o, cfg.agent == "entity"), o.mask
+    else:
+        if cfg.agent not in ("mlp", "gru"):
+            raise ValueError("panel supports the flat MLP and GRU")
+        o = protocol.observe_batch(w, protocol.init_batch(w))
+        x, mask, _ = protocol.inputs(o, "carry")
     model = ActorCritic(cfg.agent, cfg.width)
-    h = jnp.zeros((w.horizon.shape[0], cfg.width))
-    params = model.init(
-        jax.random.key(cfg.seed), h, features(o, cfg.agent == "entity"), o.mask
-    )["params"]
+    h = jnp.zeros((mask.shape[0], cfg.width))
+    params = model.init(jax.random.key(cfg.seed), h, x, mask)["params"]
     tx = optax.chain(optax.clip_by_global_norm(0.5), optax.adam(cfg.lr, eps=1e-5))
     return TrainState.create(apply_fn=model.apply, params=params, tx=tx)
 
@@ -49,29 +54,50 @@ def selected(logits, a):
 
 
 def rollout(
-    state, w, key, horizon, width, *, greedy=False, memory="carry", entity=False
+    state,
+    w,
+    key,
+    horizon,
+    width,
+    *,
+    greedy=False,
+    memory="carry",
+    entity=False,
+    protocol=None,
 ):
     """RESET preserves h by default. World start always creates fresh h."""
 
     def tick(carry, _):
         s, h, key = carry
         key, sample = jax.random.split(key)
-        o = observe_batch(w, s)
-        x = features(o, entity)
-        if memory == "reset":
-            h = jnp.where((s.previous == o.mask.shape[-1] - 1)[:, None], 0.0, h)
-        elif memory == "erase":
-            h = jnp.zeros_like(h)
-        elif memory != "carry":
-            raise ValueError(memory)
-        h, logits, v = state.apply_fn({"params": state.params}, h, x, o.mask)
+        if protocol is None:
+            o = observe_batch(w, s)
+            x, mask = features(o, entity), o.mask
+            if memory == "reset":
+                h = jnp.where((s.previous == mask.shape[-1] - 1)[:, None], 0.0, h)
+            elif memory == "erase":
+                h = jnp.zeros_like(h)
+            elif memory != "carry":
+                raise ValueError(memory)
+        else:
+            o = protocol.observe_batch(w, s)
+            x, mask, forget = protocol.inputs(o, memory)
+            h = jnp.where(forget[:, None], 0.0, h)
+        h, logits, v = state.apply_fn({"params": state.params}, h, x, mask)
         a = jnp.argmax(logits, -1) if greedy else jax.random.categorical(sample, logits)
-        t, reward, _, _ = step_batch(w, s, a)
-        rec = Rollout(x, o.mask, a, selected(logits, a), v, reward, o.mask.any(-1))
+        t, reward, _, _ = advance(w, s, a)
+        rec = Rollout(x, mask, a, selected(logits, a), v, reward, mask.any(-1))
         return (t, h, key), rec
 
-    h = jnp.zeros((w.horizon.shape[0], width))
-    return jax.lax.scan(tick, (init_batch(w), h, key), None, length=horizon)[1]
+    advance = step_batch if protocol is None else protocol.step_batch
+    initial = init_batch(w) if protocol is None else protocol.init_batch(w)
+    h = jnp.zeros(
+        (
+            initial.steps.shape[0] if protocol is None else initial.episode.shape[0],
+            width,
+        )
+    )
+    return jax.lax.scan(tick, (initial, h, key), None, length=horizon)[1]
 
 
 def actor_loss(params, state, traj, targets, adv, cfg):
@@ -89,19 +115,30 @@ def actor_loss(params, state, traj, targets, adv, cfg):
     return (loss * traj.valid).sum() / traj.valid.sum()
 
 
-def trainer(cfg, horizon):
+def trainer(cfg, horizon, *, protocol=None):
     """Compile repeated full-batch updates, keeping optimizer state on device."""
 
     def update(carry, _):
         state, key, pool = carry
         key, pick, sample = jax.random.split(key, 3)
-        idx = jax.random.randint(pick, (cfg.batch,), 0, pool.horizon.shape[0])
+        size = pool.horizon.shape[0] if protocol is None else pool.orders.shape[0]
+        idx = jax.random.randint(pick, (cfg.batch,), 0, size)
         w = jax.tree.map(lambda x: x[idx], pool)
         traj = rollout(
-            state, w, sample, horizon, cfg.width, entity=cfg.agent == "entity"
+            state,
+            w,
+            sample,
+            horizon,
+            cfg.width,
+            entity=cfg.agent == "entity",
+            protocol=protocol,
         )
-        # One terminal reward, so every valid time has the same return.
-        targets = traj.reward.sum(0, keepdims=True)
+        scores = traj.reward.sum(0, keepdims=True)
+        # Later orders can benefit from earlier measurements. Exclude rewards
+        # already earned in previous episodes from the return to go.
+        targets = (
+            scores if protocol is None else jnp.cumsum(traj.reward[::-1], axis=0)[::-1]
+        )
         adv = targets - traj.value
         valid = traj.valid.sum()
         adv = adv - (adv * traj.valid).sum() / valid
@@ -113,7 +150,7 @@ def trainer(cfg, horizon):
 
         state = jax.lax.fori_loop(0, cfg.epochs, epoch, state)
         resets = ((traj.action == traj.mask.shape[-1] - 1) & traj.valid).sum()
-        return (state, key, pool), (targets.mean(), valid, resets)
+        return (state, key, pool), (scores.mean(), valid, resets)
 
     def chunk(state, key, pool, updates):
         (state, key, _), stats = jax.lax.scan(

@@ -43,7 +43,7 @@ class ActorCritic(nn.Module):
 
     @nn.compact
     def __call__(self, h, x, mask):
-        b, n, _ = x.shape
+        b = x.shape[0]
         if self.agent == "entity":
             tokens = jnp.tanh(nn.Dense(self.width)(x))
             h, context = nn.GRUCell(self.width)(h, tokens.mean(1))
@@ -62,6 +62,6 @@ class ActorCritic(nn.Module):
             z = jnp.tanh(nn.Dense(self.width)(z))
         else:
             raise ValueError(self.agent)
-        logits = nn.Dense(n * 15 + 1, kernel_init=nn.initializers.normal(0.01))(z)
+        logits = nn.Dense(mask.shape[-1], kernel_init=nn.initializers.normal(0.01))(z)
         v = nn.Dense(1)(z).squeeze(-1)
         return h, jnp.where(mask, logits, -1e9), v

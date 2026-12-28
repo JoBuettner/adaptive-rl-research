@@ -51,3 +51,29 @@ python -m pytest -q tests/mechanism/test_panel*.py
 ```
 
 [Exact win counts and controls](../../results/adaptation/panel). In tiny.csv, script digits encode 4 × sensor + 2 × X + Y. The sensors column stores only the sensor indices. Read both as strings to preserve leading zeroes. The last seven columns force each first action before optimal continuation. In link.csv, case IDs enumerate bit tuples in lexicographic order, then operation pairs in AND, OR, XOR order excluding double XOR. In choice.csv, the first reading is always AB at 00. Every outcome is counted, with no sampling.
+
+## Batched simulation and baseline training
+
+Use the existing [JAX setup](../README.md) and activate the environment. The following commands run a short CPU training experiment, evaluate a saved checkpoint and continue training with the optimizer and random state restored. Use fresh output directories.
+
+```bash
+python -m mechanism.panel.run --config configs/panel/path.toml --updates 500 --out scratch/path
+python -m mechanism.panel.run --resume scratch/path --updates 0 --memory erase --out scratch/path-erased
+python -m mechanism.panel.run --resume scratch/path --updates 500 --out scratch/path-continued
+python -m mechanism.panel.run --config configs/panel/orders.toml --updates 100 --batch 32 --out scratch/orders
+```
+
+Use `--agent mlp` for the feedforward comparison. Defaults are the original 32-unit GRU, 128 trials per batch, seed 101. The policy samples from legal actions and observes dial and gate states, damage, previous action, last reading, reward, remaining steps and resets, episode counts and one-hot public pairs. It receives no future orders. Every trial starts at zero recurrent state. Training carries memory through physical resets and episode changes and uses undiscounted return to go across all remaining episodes. No auxiliary objectives or shaping. Evaluation uses greedy actions. `--memory episode` clears recurrent state and boundary feedback for a new order. `reset` clears recurrent state after a physical reset. `erase` clears it at every step, preserving public observations. Select the same memory setting for a matched evaluation from a checkpoint. Only evaluation changes.
+
+For zero-reset canonical paths the training and evaluation banks cover all settings, subject to `--split even` and `--eval-split odd` when requested. Other configurations sample 512 training trials (80000–80511) and evaluate on fresh development seeds starting at 81000 (128 by default). These ranges concern layouts as well as mechanisms. They do not guarantee disjoint latent assignments. Inspect settings.json for the training configuration and report.json for timing, transitions and per-episode returns. traces.json preserves actions and scores. The runner checks each trajectory against the scalar implementation.
+
+Use `--device gpu` with a compatible installation to require GPU execution. The batched simulator in device.py exposes pack, init_batch, observe_batch and step_batch. Keep sensor and episode counts fixed per batch. Invalid or completed lanes freeze for JIT padding. Check masks before acting. The scalar simulator remains authoritative.
+
+### Reproduce M4
+
+```bash
+python -m mechanism.panel.learning --smoke --root scratch/m4-wiring
+python -m mechanism.panel.learning --root scratch/m4 --out scratch/m4-eval
+```
+
+The full run fits 128 policies. Each uses 4,000 updates with a nine-step padded scan. The mixed and clean arms train at fixed budgets. The varied arm samples 3/5/7/9 uniformly and the even arm sees only even parity in mixed training. Both fixed and varying horizons are evaluated at 3/5/7/9 on mixed. Each row gives the bit masks for greedy wins and for wins after memory erasure, least significant bit first in census order. The first action is natural. The two following actions are recorded after forcing a first AB measurement, once per possible observation. Model files stay under scratch. To reproduce a single clean fit use the tiny config and pass its seed and update count to panel.run.
