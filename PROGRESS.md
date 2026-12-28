@@ -140,3 +140,7 @@ Completed development and verification by 10:28 UTC. The deadline sweep, early s
 ## 2026-12-28 · Phases 1–3
 
 Started 10:54 UTC at 0e87464 on codex/mechanism-adaptation. User requests completion without a time allocation or deadline. No additional remote write requested. Keep the hardware, public inputs and sparse objective fixed. Audit the fixed vs adaptive opportunity across sizes and orientations. Train matched systematic and adaptive policies on fresh assignments. Isolate inference, experiment choice and combined learning. Development evidence only, no final sample.
+
+## 11:08 UTC · progress on the three phases
+
+09ebd56 contains the complete 144-cell deadline study (2,528 layout rows). New code runs paired fixed and adaptive fits, decoder controls, imitation and lookup. Under scratch/phases, fits holds training state and scored holds evaluation summaries and trajectories. The combined report will distinguish the exact generator, disjoint development systems and the smaller number of training seeds. No release decision or private evaluation.
