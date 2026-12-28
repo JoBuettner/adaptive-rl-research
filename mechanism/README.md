@@ -68,3 +68,24 @@ Open replay.html locally. It shows all five recorded training seeds in the two o
 Use `python -m mechanism.evaluate --checkpoint scratch/large --samples 128` to sample rather than enumerate larger or mixed worlds. The scale command tests a clean two-stage network without retraining. The separate short training probes time direct learning attempts. The curriculum command resets optimizer moments between blocks, preserves weights, and uses the same public policy on increasingly large clean worlds.
 
 [Evidence and limitations](../reports/mechanism.md)
+
+## M1 · does a longer chain require more inference?
+
+After CPU setup, run the following from the repository root.
+
+```bash
+python -m mechanism.research.diagnose --root scratch/m1-smoke --smoke
+python -m mechanism.research.diagnose --root scratch/m1 --out scratch/diagnosis
+python -m mechanism.research.locality scratch/diagnosis > scratch/diagnosis.json
+```
+
+The second command trains 64 baseline fits and can resume completed fits from the same directory. Use a fresh directory after changing code. To replay the analysis alone, pass `results/adaptation/diagnosis` to the last command. Each training draw is uniform over all code vectors, sampled with replacement. The diagnostic uses the same complete support at evaluation. The stage scheduler compiles the one-stage greedy traces to a policy indexed by the public observation history. It restarts that policy for each stage in visible prerequisite order, spends at most five actions each and gives up when a stage fails. It has no access to the code at inference. The analysis checks that all shuffled-layout scores agree with the exact product prediction and that the recorded rollouts replay in the scalar model. Intervals describe training seeds only.
+
+## M2 · deadline and locality audit
+
+```bash
+python -m mechanism.research.deadline > scratch/deadline.csv
+python -m pytest -q tests/mechanism/test_deadline.py
+```
+
+[Interpretation](../reports/diagnostics.md). CSV columns are exact counts of winning assignments. Divide by draws. Blank earlier-policy columns denote conditions outside the earlier mixed study. Fixed and adaptive both optimize success within the class of policies that process independent pairs in sequence.

@@ -53,3 +53,7 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - New branch `codex/mechanism-adaptation` from `codex/mechanism` at fd942f453a3515a1de3a59353b6fa456b35c87cb, verified against origin before branching. The user authorized milestone commits and pushes to this new branch only.
 - First reproduce the collapse, separate exploration, credit assignment and representation effects, and test transfer using public structure. Then test stronger controls for feedback-dependent behavior, recovery and shortcut use. Keep the environment interface and terminal reward intact. Reserve fresh evaluation worlds for locked comparisons. No final release or private test.
 - On continuation check the latest entries here and in RESEARCH_JOURNAL.md, git status and active processes. Use the existing .venv with one BLAS thread. Keep only compact evidence in Git.
+
+- 01:55 UTC, scope confirmed. Keep the focus on environment design and validation, using policies to diagnose the task. M0 verified at c24d0f9. No research on new algorithms. M1 training under scratch/adapt/m1 uses 64 CPU fits and resumes by completed fit.
+
+- 01:59 UTC. Latest previously verified revision c24d0f9. M1 runner, scalar replay and scheduler checked in alongside M2 [exact deadline audit](reports/diagnostics.md). M1 still running on CPU, see scratch/adapt/m1.log. 54 tests passed, one GPU-only skip. The fixed control closes much of the original gap. Plan an environment revision to make evidence overlap across decisions.

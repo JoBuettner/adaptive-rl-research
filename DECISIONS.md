@@ -35,3 +35,7 @@ Keep CausalVerse for external causal inference checks. Retain the five- and eigh
 ## D007 · 2026-12-28 · Mechanism through 3F
 
 Use one public target per lifetime, a binary terminal reward, time-limited SET, TRIGGER and physical RESET. No reward shaping. The exact five-action diagnostic separates changing an experiment from fixed probing plus optimal decoding. The sampled mixed family introduces crossed wiring and operator uncertainty. Hold both for review. The strong programmed controller and failed learned transfer make a release premature. Keep this branch separate from the benchmark branch. Do not treat the exposed development censuses as final tests.
+
+## D008 · 2026-12-28 · Evaluate the task before improving the solver
+
+Treat success from repeating a small local controller as evidence that scaling alone fails to force more complex inference. Keep small exact cases for calibration. Assess whether the proposed longer tasks require different experiments in response to evidence, and whether a shared rule matters in a changed situation. Preserve the semantic observation, minimal terminal score and CPU target. The environment is the research output.
