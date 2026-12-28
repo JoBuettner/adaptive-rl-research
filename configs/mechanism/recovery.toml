@@ -1,0 +1,4 @@
+stages = 1
+horizon = 7
+resets = 1
+destructive = true

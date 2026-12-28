@@ -84,3 +84,11 @@ The four-world exact frontier gives 1/3/4 wins for blind/fixed/adaptive at five 
 ## 3C · 01:18 UTC · accelerated simulator
 
 CPU only. Differential tests covered 96 mixed worlds over 30 ticks plus example replays. Three device checks passed. On two stages, batch 32/128/512 delivered 0.58/3.19/3.73 million transitions per second including uniform legal-action sampling. Timings and peak RSS in results/mechanism/cpu.jsonl. Compilation and generation excluded from sustained rates. No NVIDIA device exposed.
+
+## 3D · 01:21 UTC · PPO development runs
+
+From b37e491. Seed 0, no curriculum. Five runs in results/mechanism/learning. At 600 updates both MLP and GRU solved 3/4 tiny. At 1200 both solved 4/16 small, above sweep and chance, below fixed. GRU recovery 2/4, using production retries. Empirical training distribution overweights some codes, so the tiny training mean near 80% differs from uniform census accuracy. Some training commands overlapped. Timings are descriptive. Resume test compared a further optimization chunk byte-equivalently. No learned advantage over the best fixed control established.
+
+## 3E · plan before evaluation
+
+Run five fresh training seeds (11–15), 1000 updates each. Compare greedy GRU and MLP, carry vs recurrent erasure at reset and every step, exact fixed ceiling on tiny, and monitor responses. Primary conditions are one clean stage at five actions and one destructive stage at seven actions with one reset. Run GRU on even parity two-stage training, evaluate both even and unseen odd combinations. All code assignments, no optional stopping. The finite code census replaces redundant draws. New layouts alone do not constitute holdout. Vary horizon and reset availability at inference. Seek a 15 percentage point gain over fixed and 15 points from memory. Report independent seed spread, all nulls and exposure. Keep final tests untouched.

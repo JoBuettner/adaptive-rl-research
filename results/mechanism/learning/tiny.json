@@ -1,0 +1,171 @@
+{
+  "success": 0.75,
+  "rows": [
+    {
+      "code": [
+        0
+      ],
+      "win": 1,
+      "actions": [
+        11,
+        11,
+        14
+      ]
+    },
+    {
+      "code": [
+        1
+      ],
+      "win": 0,
+      "actions": [
+        11,
+        1,
+        11,
+        4,
+        14
+      ]
+    },
+    {
+      "code": [
+        2
+      ],
+      "win": 1,
+      "actions": [
+        11,
+        1,
+        11,
+        14
+      ]
+    },
+    {
+      "code": [
+        3
+      ],
+      "win": 1,
+      "actions": [
+        11,
+        1,
+        11,
+        4,
+        14
+      ]
+    }
+  ],
+  "curve": {
+    "init_s": 4.146030626001448,
+    "process_s": 8.585829139001362,
+    "device": "TFRT_CPU_0",
+    "updates": 600,
+    "worlds": 76800,
+    "valid_steps": 309218,
+    "physical_resets": 0,
+    "peak_kib": 549832,
+    "curve": [
+      {
+        "update": 50,
+        "success": 0.2668749988079071,
+        "steps": 26177,
+        "resets": 0,
+        "s": 2.3067082649995427
+      },
+      {
+        "update": 100,
+        "success": 0.2796874940395355,
+        "steps": 25145,
+        "resets": 0,
+        "s": 0.2450623929998983
+      },
+      {
+        "update": 150,
+        "success": 0.27828124165534973,
+        "steps": 25364,
+        "resets": 0,
+        "s": 0.1893200140002591
+      },
+      {
+        "update": 200,
+        "success": 0.6312500238418579,
+        "steps": 25781,
+        "resets": 0,
+        "s": 0.18618769299973792
+      },
+      {
+        "update": 250,
+        "success": 0.8037499785423279,
+        "steps": 25976,
+        "resets": 0,
+        "s": 0.19099732799986668
+      },
+      {
+        "update": 300,
+        "success": 0.7931249737739563,
+        "steps": 25912,
+        "resets": 0,
+        "s": 0.18095301299945277
+      },
+      {
+        "update": 350,
+        "success": 0.7979687452316284,
+        "steps": 25486,
+        "resets": 0,
+        "s": 0.19455914500031213
+      },
+      {
+        "update": 400,
+        "success": 0.7992187738418579,
+        "steps": 25678,
+        "resets": 0,
+        "s": 0.1856232700010878
+      },
+      {
+        "update": 450,
+        "success": 0.801562488079071,
+        "steps": 25835,
+        "resets": 0,
+        "s": 0.1959680740001204
+      },
+      {
+        "update": 500,
+        "success": 0.7979687452316284,
+        "steps": 26431,
+        "resets": 0,
+        "s": 0.18619187799959036
+      },
+      {
+        "update": 550,
+        "success": 0.8010937571525574,
+        "steps": 25734,
+        "resets": 0,
+        "s": 0.18267848699906608
+      },
+      {
+        "update": 600,
+        "success": 0.8057812452316284,
+        "steps": 25699,
+        "resets": 0,
+        "s": 0.19156912300059048
+      }
+    ]
+  },
+  "settings": {
+    "world": {
+      "stages": 1,
+      "horizon": 5,
+      "resets": 0,
+      "destructive": false,
+      "topology": "random",
+      "permute": true
+    },
+    "training": {
+      "agent": "gru",
+      "width": 32,
+      "batch": 128,
+      "epochs": 3,
+      "lr": 0.003,
+      "entropy": 0.01,
+      "seed": 0
+    },
+    "updates": 600,
+    "split": "iid"
+  }
+}

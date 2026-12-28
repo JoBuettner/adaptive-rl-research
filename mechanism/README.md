@@ -21,3 +21,17 @@ The sampled fixed agent uses both monitors at zero, with the same posterior elim
 On Linux with uv run `./mechanism/setup.sh` then `source .venv/bin/activate`. Use a fresh environment and `./mechanism/setup.sh cuda13` on a compatible NVIDIA driver (cuda12 is also selectable). Only CPU tested. Use `python -m pytest -q tests` and `python -m mechanism.benchmark --device cpu`. The latter runs one compiled 512-step warmup then three synchronized repetitions per batch. It samples legal actions on device and reinitializes individual finished lanes on their same worlds. It includes masking and action sampling, excludes training and times one-time host construction separately.
 
 Use simulator.pack once for uniform-size batches. init_batch, observe_batch and step_batch accept those device arrays. Ports carry -1 padding. The device function freezes masked or completed lanes for compiled rollouts. The scalar debug interface raises on invalid calls. Never train from padded actions. Use --device gpu to require a working GPU rather than silently falling back.
+
+## 3D · PPO
+
+Run after setup and activation, from the repository root.
+
+```bash
+python -m mechanism.train --config configs/mechanism/tiny.toml --agent gru --updates 600 --out scratch/tiny
+python -m mechanism.evaluate --checkpoint scratch/tiny
+python -m mechanism.train --resume scratch/tiny --updates 100 --out scratch/continued
+```
+
+Other agents and configs in the development runs were mlp on tiny, mlp and gru on small (1200 updates), and gru on recovery (1200). All used seed 0. Checkpoints contain optimizer and RNG. Resume restores configuration and adds updates. Use separate output folders. Set --num-envs to change training batch. Use --samples 1024 on evaluate for larger configurations. Actions in the results are in canonical role order X,Y,unary,binary,output for each stage. The canonicalizer uses public wiring to relabel components before simulation. It deliberately removes arbitrary ID permutations, so this is not a test of learning permutation equivariance.
+
+One PPO update samples 128 worlds with replacement from 512 generated training layouts (10000–10511), collects complete lifetimes, masks padding after terminal actions, then takes three full-batch clipped steps. Returns use gamma=1. Each reset spends time and preserves recurrent memory. There is no shaping or curriculum. Evaluation uses greedy actions and the entire tiny code census with new layouts. The latent code combinations are familiar. Monitor bits can serve as external memory even for the MLP.
