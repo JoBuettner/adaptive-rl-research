@@ -1,3 +1,17 @@
+# Mechanism Panel · active experiments and changed goals
+
+[Start here](mechanism/panel/README.md) · [Evidence and limitations](reports/panel.md) · [Original task audit](reports/diagnostics.md)
+
+Calibrate two dials for an order that no individual instrument can check. The instruments share hidden settings. Discover when a reading is worth spending an action, and which knowledge transfers to a different order.
+
+```bash
+./mechanism/setup.sh
+source .venv/bin/activate
+python -m mechanism.panel.demo
+```
+
+This branch contains development studies. The previous environments and their original commands follow.
+
 # Mechanism · test-time adaptation
 
 [Run the environment](mechanism/README.md) · [Results and limitations](reports/mechanism.md) · [Milestones](PROGRESS.md)

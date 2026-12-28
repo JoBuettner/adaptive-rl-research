@@ -57,3 +57,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 01:55 UTC, scope confirmed. Keep the focus on environment design and validation, using policies to diagnose the task. M0 verified at c24d0f9. No research on new algorithms. M1 training under scratch/adapt/m1 uses 64 CPU fits and resumes by completed fit.
 
 - 01:59 UTC. Latest previously verified revision c24d0f9. M1 runner, scalar replay and scheduler checked in alongside M2 [exact deadline audit](reports/diagnostics.md). M1 still running on CPU, see scratch/adapt/m1.log. 54 tests passed, one GPU-only skip. The fixed control closes much of the original gap. Plan an environment revision to make evidence overlap across decisions.
+
+- 02:18 UTC. Previously verified 2f03303. M3 [panel prototype](mechanism/panel/README.md) and [tiny exact evidence](reports/panel.md) added. Shared labels, unmeasurable goal combinations, new orders within a trial. Keep separate from the original stage family. CPU scalar and exact tests pass. Next measure trainability, separate physical resets from changed goals and audit generalization to fresh layouts.

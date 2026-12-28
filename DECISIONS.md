@@ -39,3 +39,7 @@ Use one public target per lifetime, a binary terminal reward, time-limited SET, 
 ## D008 · 2026-12-28 · Evaluate the task before improving the solver
 
 Treat success from repeating a small local controller as evidence that scaling alone fails to force more complex inference. Keep small exact cases for calibration. Assess whether the proposed longer tasks require different experiments in response to evidence, and whether a shared rule matters in a changed situation. Preserve the semantic observation, minimal terminal score and CPU target. The environment is the research output.
+
+## D009 · 2026-12-28 · Give the instruments shared hidden factors
+
+M2 shows why permutations do little in 3F. No test on one input pair provides evidence about the next. Prototype a connected panel built from the same gates and dials. Adjacent tests share one unknown calibration, and the required combination is never directly available as a test. Keep the original stages available as regression controls. Use the same application of the hidden rules on each episode, with fresh goals and reset hardware. Do not mix scores across episode counts.
