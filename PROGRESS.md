@@ -81,3 +81,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 05:21 UTC. Previously verified 506b2e9. M13 [future-information test](results/adaptation/invest) complete, with little advantage from sacrificing the present goal. Investigating how many experiment choices need to depend on readings in the longer endpoint paths. M8 and V2 continue, V3 queued for after M8. Deadline 09:50:08 UTC.
 
 - 05:24 UTC. Previously verified 0695073. M14 [two-stage control](results/adaptation/structure/two_stage.csv) complete. High six-label scores need very little revision after the first sweep. Next check other absolute-instrument counts. M8, V2, V3 scheduling unchanged. Deadline 09:50:08 UTC.
+
+- 05:25 UTC. Previously verified f5e10c2. M15 started. See scratch/adapt/m15.log, scratch/adapt/m8.log and scratch/adapt/v2.log. Resume M15 with python -m mechanism.panel.depth --root scratch/adapt/m15 --out results/adaptation/structure if inactive and incomplete. V3 still follows M8. Deadline 09:50:08 UTC.

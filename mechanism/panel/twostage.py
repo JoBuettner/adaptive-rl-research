@@ -26,8 +26,8 @@ def groups(prior):
             yield code, b
 
 
-def study(edges):
-    prior = Prior(edges, anchors=1)
+def study(edges, anchors=1):
+    prior = Prior(edges, anchors=anchors)
     size = len(edges)
     targets = prior.targets((0, size))
     data = observations(prior, targets)
@@ -44,7 +44,7 @@ def study(edges):
     return curves
 
 
-def policy(obs, *, scripts):
+def policy(obs, *, scripts, anchors=1):
     """Get the first readings before choosing the layout's continuation list."""
     history = [obs]
     code = 0
@@ -54,7 +54,9 @@ def policy(obs, *, scripts):
         history.append(obs)
     # Reconstruct the controller's belief from public feedback alone.
     sweep = tuple(range(0, 4 * len(obs.edges), 4))
-    agent = controller(history[0], mode="fixed", anchors=1, order=sweep + scripts[code])
+    agent = controller(
+        history[0], mode="fixed", anchors=anchors, order=sweep + scripts[code]
+    )
     a = next(agent)
     for j, reading in enumerate(history[1:]):
         assert a == trigger(2 + j)

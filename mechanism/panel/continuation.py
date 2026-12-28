@@ -41,11 +41,11 @@ def planner(prior, targets, limit):
     return best
 
 
-def controller(o, *, cached=None):
+def controller(o, *, cached=None, anchors=1):
     """Public version of the post-sweep plan for a single small path."""
     if len(o.edges) > 5 or o.episodes != 1 or o.machine.state.resets:
         raise ValueError("use a small single-order panel without resets")
-    prior = Prior(o.edges, anchors=1)
+    prior = Prior(o.edges, anchors=anchors)
     targets = prior.targets(o.order)
     best = cached or planner(prior, targets, o.machine.state.steps)
     b = prior.all
@@ -84,8 +84,8 @@ def controller(o, *, cached=None):
         b = yes if o.last_reading else b ^ yes
 
 
-def continuation(edges):
-    prior = Prior(edges, anchors=1)
+def continuation(edges, anchors=1):
+    prior = Prior(edges, anchors=anchors)
     targets = prior.targets((0, len(edges)))
     limit = 4 * len(edges) + 6
     pretests = prior.queries[::4]

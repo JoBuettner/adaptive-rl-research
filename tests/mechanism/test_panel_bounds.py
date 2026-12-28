@@ -134,3 +134,27 @@ class TwoStage(unittest.TestCase):
                     for plan in permutations(remaining)
                 )
                 self.assertEqual(wins, direct)
+
+    def test_gate_counts(self):
+        from mechanism.panel.continuation import controller as adaptive
+        from mechanism.panel.continuation import planner
+        from mechanism.panel.twostage import policy, study
+
+        edges = path((1, 0, 0))
+        h = 12
+        for k in (2, 3, None):
+            c = Config(4, h, mixed=True, anchors=k)
+            prior = Prior(edges, anchors=k)
+            targets = prior.targets((0, 3))
+            best = planner(prior, targets, h)
+            lists = study(edges, k)[h]
+            scripts = {r[0]: r[3] for r in lists}
+            fixed = free = 0
+            for bits in product(range(2), repeat=4):
+                for ops in assignments(3, True, k):
+                    t = build(c, edges, ((0, 3),), bits, ops)
+                    fixed += play(t, policy, scripts=scripts, anchors=k)[-1].reward
+                    free += play(t, adaptive, cached=best, anchors=k)[-1].reward
+            self.assertEqual(fixed, sum(r[2] for r in lists))
+            self.assertEqual(free, continuation(edges, k)[0][h])
+            self.assertLessEqual(fixed, free)
