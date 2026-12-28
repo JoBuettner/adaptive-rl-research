@@ -150,3 +150,66 @@ class DevicePanel(unittest.TestCase):
         self.assertEqual(new.worlds[0].rules[-1], other.worlds[0].rules[-1])
         self.assertNotEqual(new.worlds[0].rules[-1], shared.worlds[0].rules[-1])
         self.assertEqual(available([0, 1, 0, 1], ["a", "b", "a", "a"]), 0.75)
+
+
+class TrainingSampler(unittest.TestCase):
+    def test_draws_are_valid_worlds(self):
+        from functools import partial
+
+        for c in (
+            core.Config(4, 6, 3),
+            core.Config(6, 9, 4, 1, True, 1),
+            core.Config(8, 12, 6, mixed=True, anchors=1),
+            core.Config(6, 15, mixed=True, anchors=2, topology="path"),
+        ):
+            t = core.generate(c, 26)
+            pool = device.pack([t] * 64)
+            sample = jax.jit(partial(device.redraw, c))
+            key = jax.random.PRNGKey(71)
+            batch = sample(key, pool)
+            same = sample(key, pool)
+            for x, y in zip(jax.tree.leaves(batch), jax.tree.leaves(same)):
+                np.testing.assert_array_equal(x, y)
+            other = sample(jax.random.PRNGKey(72), pool)
+            self.assertFalse(
+                np.array_equal(batch.machines.required, other.machines.required)
+            )
+            worlds = []
+            for required, ops in zip(
+                np.asarray(batch.machines.required), np.asarray(batch.machines.ops)
+            ):
+                bits = [-1] * c.labels
+                for j, edge in enumerate(t.edges):
+                    for axis, i in enumerate(edge):
+                        bits[i] = int(required[0, j + 2, axis])
+                row = ops[0, 2:-1].tolist()
+                self.assertGreater(sum(op != 2 for op in row), 0)
+                if c.anchors is not None:
+                    self.assertEqual(sum(op != 2 for op in row), c.anchors)
+                if not c.mixed:
+                    self.assertEqual(set(row), {0})
+                worlds.append(core.build(c, t.edges, t.orders, bits, row))
+            self.assertGreater(len({t.settings for t in worlds}), 8)
+            ref = device.pack(worlds)
+            for x, y in zip(jax.tree.leaves(batch), jax.tree.leaves(ref)):
+                np.testing.assert_array_equal(x, y)
+            # Hidden redraw must leave the entire initial public batch unchanged.
+            before = device.observe_batch(pool, device.init_batch(pool))
+            after = device.observe_batch(batch, device.init_batch(batch))
+            for x, y in zip(jax.tree.leaves(before), jax.tree.leaves(after)):
+                np.testing.assert_array_equal(x, y)
+
+    def test_familiar_public_layout(self):
+        from mechanism.panel.banks import variants
+
+        v = variants("tree")
+        for t, f, r in zip(v["train"], v["flipped"], v["new_rules"]):
+            self.assertEqual(t.edges, f.edges)
+            self.assertEqual(t.orders, f.orders)
+            self.assertEqual(t.edges, r.edges)
+            self.assertEqual(t.orders, r.orders)
+            self.assertEqual(t.settings, tuple(1 - x for x in f.settings))
+            self.assertEqual(
+                [rule.op for rule in t.worlds[0].rules],
+                [rule.op for rule in f.worlds[0].rules],
+            )

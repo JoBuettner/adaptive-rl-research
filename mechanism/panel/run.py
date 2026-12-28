@@ -7,6 +7,7 @@ import argparse
 import json
 import resource
 import tomllib
+from functools import partial
 from pathlib import Path
 
 import jax
@@ -96,6 +97,8 @@ def run(args):
         cfg = Settings(agent=args.agent, batch=args.batch, seed=args.seed)
         state = init_policy(cfg, device.pack([generate(c, 0)]), protocol=device)
         offset, split, key = 0, args.split, jax.random.PRNGKey(10000 + cfg.seed)
+    redraw = split == "redraw" or split.startswith("redraw_transfer_")
+    source = "iid" if split == "redraw" else split.removeprefix("redraw_")
     if args.samples < 1 or cfg.batch < 1:
         raise ValueError("use positive batch and evaluation sizes")
     if args.updates < 0 or (args.updates == 0 and not args.resume):
@@ -105,12 +108,17 @@ def run(args):
     steps = resets = 0
     curve = []
     if args.updates:
-        pool = device.pack(sample(c, split, 80000, 512))
+        pool = device.pack(sample(c, source, 80000, 512))
         # M4 uses a shared nine-step scan with padding even on eight-step paths.
         horizon = c.horizon * c.episodes
         if c.canonical and c.resets == 0 and c.horizon <= 9:
             horizon = 9
-        fit = trainer(cfg, horizon, protocol=device)
+        fit = trainer(
+            cfg,
+            horizon,
+            protocol=device,
+            resample=partial(device.redraw, c) if redraw else None,
+        )
         for i in range(0, args.updates, 500):
             count = min(args.updates - i, 500)
             state, key, (scores, valid, used) = jax.block_until_ready(
@@ -129,10 +137,10 @@ def run(args):
             raise ArithmeticError("nonfinite model")
         save(args.out, c, cfg, state, key, offset + args.updates, split)
     trained = perf_counter()
-    if split.startswith("transfer_") and args.eval_split == "iid":
+    if source.startswith("transfer_") and args.eval_split == "iid":
         from mechanism.panel.transfer import trials as transfer_trials
 
-        trials = transfer_trials(split.removeprefix("transfer_"))
+        trials = transfer_trials(source.removeprefix("transfer_"))
     else:
         trials = sample(c, args.eval_split, 81000, args.samples)
     rewards, traces = greedy(state, c, cfg, trials, args.memory)
@@ -168,7 +176,7 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=101)
     p.add_argument("--batch", type=int, default=128)
     p.add_argument("--updates", type=int, default=500)
-    p.add_argument("--split", choices=["iid", "even"], default="iid")
+    p.add_argument("--split", choices=["iid", "even", "redraw"], default="iid")
     p.add_argument("--eval-split", choices=["iid", "even", "odd"], default="iid")
     p.add_argument(
         "--memory", choices=["carry", "erase", "episode", "reset"], default="carry"

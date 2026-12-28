@@ -5,6 +5,7 @@ import csv
 import json
 import resource
 from dataclasses import replace
+from functools import partial
 from itertools import permutations, product
 from pathlib import Path
 from time import perf_counter
@@ -67,19 +68,29 @@ def encode(scores):
     ]
 
 
-def run(root, task, agent, seeds=SEEDS, chunk=500, blocks=8):
+def run(root, task, agent, seeds=SEEDS, chunk=500, blocks=8, *, redraw=False):
     c = TASKS[task]
     cfg = Settings(agent=agent)
     w = device.pack(trials(task, True))
     test = trials(task)
     template = init_policy(cfg, w, protocol=device)
-    fit = trainer(cfg, c.episodes * c.horizon, protocol=device)
+    fit = trainer(
+        cfg,
+        c.episodes * c.horizon,
+        protocol=device,
+        resample=partial(device.redraw, c) if redraw else None,
+    )
+    split = ("redraw_transfer_" if redraw else "transfer_") + task
     for seed in seeds:
         folder = root / f"{task}-{agent}-{seed}"
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / "run.json"
         if path.exists():
-            if json.loads(path.read_text())["updates"] != chunk * blocks:
+            meta = json.loads((folder / "settings.json").read_text())
+            if (
+                meta["split"] != split
+                or json.loads(path.read_text())["updates"] != chunk * blocks
+            ):
                 raise ValueError(f"mismatched run in {folder}")
             continue
         tic = perf_counter()
@@ -132,7 +143,7 @@ def run(root, task, agent, seeds=SEEDS, chunk=500, blocks=8):
                     "masks": " ".join(encode(rewards)),
                 }
             )
-        save(folder, c, settings, state, key, blocks * chunk, "transfer_" + task)
+        save(folder, c, settings, state, key, blocks * chunk, split)
         result = {
             "updates": blocks * chunk,
             "curve": curve,
@@ -146,13 +157,13 @@ def run(root, task, agent, seeds=SEEDS, chunk=500, blocks=8):
         print(folder, round(float(scores.mean()), 4), result["wall_s"], flush=True)
 
 
-def collect(root, out):
+def collect(root, out, *, tasks=TASKS, agents=("gru", "mlp")):
     out.mkdir(exist_ok=True, parents=True)
     for key in ("curve", "rows"):
         writer = None
         with (out / f"{key}.csv").open("w") as f:
-            for task in TASKS:
-                for agent in ("gru", "mlp"):
+            for task in tasks:
+                for agent in agents:
                     for seed in SEEDS:
                         obj = json.loads(
                             (root / f"{task}-{agent}-{seed}" / "run.json").read_text()
@@ -173,7 +184,8 @@ def collect(root, out):
     with (out / "controls.csv").open("w") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["task", "trial", "none", "fixed", "skip", "greedy", "fresh"])
-        for task, c in TASKS.items():
+        for task in tasks:
+            c = TASKS[task]
             for i, t in enumerate(trials(task)):
                 writer.writerow(
                     [
@@ -193,10 +205,24 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path)
     p.add_argument("--device", default="cpu")
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--redraw", action="store_true")
     args = p.parse_args()
     with jax.default_device(select_device(args.device)):
         if args.smoke:
-            run(args.root, "anchor", "gru", (0,), 2, 1)
+            run(
+                args.root,
+                "tree" if args.redraw else "anchor",
+                "gru",
+                (0,),
+                2,
+                1,
+                redraw=args.redraw,
+            )
+        elif args.redraw:
+            for task in ("tree", "large"):
+                run(args.root, task, "gru", redraw=True)
+            if args.out:
+                collect(args.root, args.out, tasks=("tree", "large"), agents=("gru",))
         else:
             for task in TASKS:
                 for agent in ("gru", "mlp"):

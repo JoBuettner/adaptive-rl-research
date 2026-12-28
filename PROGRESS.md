@@ -91,3 +91,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 06:14 UTC. Previously verified 9265757. V4 [follow-up plan](reports/fixed-validation.md) locked. Run python -m mechanism.panel.fixed_audit --exe scratch/adapt/subsets --root scratch/adapt/v4 --out results/adaptation/validation/fixed.csv after M16 bounds. The native helper is compiled locally. V3 still follows M8. Deadline 09:50:08 UTC.
 
 - 06:27 UTC. Previously verified 63f674d. M8 complete. V3 active (scratch/adapt/v3.log). M16 fixed-list worker followed by V4. M17 frozen replay and M18 training sampler comparisons planned after V3. See journal. Deadline unchanged.
+
+- 06:30 UTC. Previously verified fbe04c2. M17/M18 code tested. After V3, use python -m mechanism.panel.banks --root scratch/adapt/m8 --out results/adaptation/transfer/bank.csv then python -m mechanism.panel.transfer --redraw --root scratch/adapt/m18 --out results/adaptation/redraw. Check processes before resuming. Next V4 starts after M16 bounds. Deadline 09:50:08 UTC.

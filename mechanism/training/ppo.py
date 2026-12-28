@@ -115,15 +115,21 @@ def actor_loss(params, state, traj, targets, adv, cfg):
     return (loss * traj.valid).sum() / traj.valid.sum()
 
 
-def trainer(cfg, horizon, *, protocol=None):
+def trainer(cfg, horizon, *, protocol=None, resample=None):
     """Compile repeated full-batch updates, keeping optimizer state on device."""
 
     def update(carry, _):
         state, key, pool = carry
+        # Domain-separate world generation without changing the existing
+        # layout-index, policy sampling or continuation streams.
+        if resample is not None:
+            world_key = jax.random.fold_in(key, 0x574F524C)
         key, pick, sample = jax.random.split(key, 3)
         size = pool.horizon.shape[0] if protocol is None else pool.orders.shape[0]
         idx = jax.random.randint(pick, (cfg.batch,), 0, size)
         w = jax.tree.map(lambda x: x[idx], pool)
+        if resample is not None:
+            w = resample(world_key, w)
         traj = rollout(
             state,
             w,

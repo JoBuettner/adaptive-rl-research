@@ -165,3 +165,23 @@ python -m mechanism.panel.frontier --bounds scratch/two-references --root scratc
 The masks in replay.csv put trial zero in the low bit, using settings in lexicographic order then prior.assignments. The default comparison uses the committed M15 depth.csv.
 
 See [V4](../../reports/fixed-validation.md) for the optional larger fixed-list audit on fresh eight-label trees. Its counting helper needs a C++17 compiler. The environment and learners do not depend on it.
+
+## Controlling memorization of training layouts
+
+The original training protocol samples 512 **complete trials** with replacement on the random trees. A policy could learn a mapping from a distinctive public layout to the hidden bits in that particular bank. Use `--split redraw` to sample a **new hidden system each time a trial is drawn**. The layout, including the unrevealed order sequence, still comes from the same public structure bank. Draws are IID with respect to the hidden factors, so a hidden system can naturally recur. Calibrations and sensor operations stay fixed for the duration of a trial. The resampling happens on device. It uses a separate random stream and preserves the layout selection and policy sampling streams. Evaluation uses the same fixed paired trials as before. The split is recorded in the checkpoint.
+
+```bash
+python -m mechanism.panel.run --config configs/panel/transfer.toml --split redraw --updates 100 --out scratch/new-systems
+python -m mechanism.panel.run --resume scratch/new-systems --updates 0 --memory episode --out scratch/new-systems-erased
+```
+
+For the M17 replay use the original M8 checkpoints. The M18 study draws fresh hidden rules on each exposure to the layout bank. It repeats just the GRU tree conditions. Keep the two training roots separate.
+
+```bash
+python -m mechanism.panel.banks --root scratch/transfer --out scratch/bank-replay.csv
+python -m mechanism.panel.transfer --redraw --smoke --root scratch/redraw-smoke
+python -m mechanism.panel.transfer --redraw --root scratch/redraw-fits --out scratch/redraw-results
+python -m mechanism.panel.results scratch/redraw-results
+```
+
+The M17 masks are in training-bank order except for eval, which uses the M8 evaluation order. The new_rules arm pairs the training layouts with new private draws at seeds 400000–400511. The flipped arm complements every calibration without changing the types or positions of the gates. Call banks with just `--out` to read a saved file. Each printed row gives the task, model, intervention, training and intervention means, then interval half-widths on the difference across seeds and across trials.

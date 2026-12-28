@@ -138,3 +138,51 @@ def inputs(o, memory):
     graph = jax.nn.one_hot(pairs, o.edges.shape[1] + 1).reshape(b, -1)
     x = jnp.concatenate((s.bits, s.damaged, action, feedback, counters, graph), 1)
     return x[:, None, :], mask, forget
+
+
+def redraw(c, key, batch):
+    """Sample fresh IID hidden systems on a batch of public layouts.
+
+    Called once per trial, after selecting bank entries. Bits are shared
+    across all uses of a label. Gate positions and types persist across orders.
+    """
+    from mechanism.types import Op
+
+    n = batch.edges.shape[0]
+    shape = n, c.sensors
+    bit_key, gate_key, location_key = jax.random.split(key, 3)
+    bits = jax.random.randint(bit_key, (n, c.labels), 0, 2)
+    if not c.mixed:
+        ops = jnp.full(shape, int(Op.AND), jnp.int32)
+    elif c.anchors is not None:
+        absolute = jax.random.randint(gate_key, shape, 0, 2)
+        ranks = jax.random.permutation(
+            location_key,
+            jnp.broadcast_to(jnp.arange(c.sensors), shape),
+            axis=1,
+            independent=True,
+        )
+        ops = jnp.where(ranks < c.anchors, absolute, int(Op.XOR))
+    else:
+
+        def invalid(ops):
+            return jnp.all(ops == int(Op.XOR), axis=1, keepdims=True)
+
+        def sample(carry):
+            key, ops = carry
+            key, k = jax.random.split(key)
+            return key, jnp.where(invalid(ops), jax.random.randint(k, shape, 0, 3), ops)
+
+        _, ops = jax.lax.while_loop(
+            lambda carry: invalid(carry[1]).any(),
+            sample,
+            (gate_key, jnp.full(shape, int(Op.XOR), jnp.int32)),
+        )
+    machines = batch.machines
+    lookup = jax.vmap(lambda lane, pairs: lane[pairs])
+    readings = lookup(bits, batch.edges)
+    answers = lookup(bits, batch.orders)
+    required = machines.required.at[:, :, 2:-1, :2].set(readings[:, None])
+    required = required.at[:, :, -1, :2].set(answers)
+    ops = machines.ops.at[:, :, 2:-1].set(ops[:, None])
+    return batch._replace(machines=machines._replace(required=required, ops=ops))
