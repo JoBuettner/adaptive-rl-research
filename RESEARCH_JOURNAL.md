@@ -80,3 +80,7 @@ Local branch codex/mechanism. Scalar implementation, three hand-built worlds and
 ## 3B · 01:17 UTC · development
 
 The four-world exact frontier gives 1/3/4 wins for blind/fixed/adaptive at five actions, versus 1/4/4 at six. Destructive seven-step one-reset gives 2/3/4. Sampled seeds 0–127, uniform policy stream 9000+i, one/two/four stages both variants. Adaptive and entropy won all. Fixed 97/75/38 per 128. Sweep 31/5/1 in clean and 8/0/0 in destructive. There are repeated equivalent tasks, especially four latent assignments for one stage. No confidence claims on repeated layouts. Use richer structural controls in 3F. Rule hypotheses are deliberately known to public reference agents.
+
+## 3C · 01:18 UTC · accelerated simulator
+
+CPU only. Differential tests covered 96 mixed worlds over 30 ticks plus example replays. Three device checks passed. On two stages, batch 32/128/512 delivered 0.58/3.19/3.73 million transitions per second including uniform legal-action sampling. Timings and peak RSS in results/mechanism/cpu.jsonl. Compilation and generation excluded from sustained rates. No NVIDIA device exposed.

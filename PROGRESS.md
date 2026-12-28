@@ -27,3 +27,5 @@ Started 2026-12-28 01:12:30 UTC on new local branch codex/mechanism from 61b9c05
 3A validated with python -m unittest and python -m mechanism.demo --auto. See mechanism/README.md.
 
 3B from 7cfdf56. Exact and sampled outputs in results/mechanism. The adaptive gap exists only for selected budgets, and the known calibration structure is easy for a hand-designed controller.
+
+3C from 2b0d2f4. Use mechanism/setup.sh for the device path. CPU verified, GPU unmeasured.
