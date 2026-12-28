@@ -308,3 +308,7 @@ Added paired frozen-checkpoint replays and a training split that resamples priva
 V4 began 06:38:54 UTC after the M16 fixed worker finished. Checked that all V4 computation sources matched 63f674d. M16 scalar verification finished 06:45:50. Exact fixed 55,552, one revision 63,008, adaptive continuation 70,140 per 81,920. All 245,760 replays matched. Added the path_6x15 preset. The selected pair at step nine of the worked example was found by searching for distinct optimal next instruments among reachable histories on the all-forward path. All cases retain the same analysis weights. Rechecked the interactive lab including the new tab in local Chromium.
 
 M17 ran 06:47:18–06:49:39 using a spare CPU core during V3 training. All four models show a material shortcut on fixed training trials. Greedy original versus same-layout new-rule losses 0.856 to 2.481 points. Repeated original evaluation masks matched. This motivates a direct comparison using the resampling split.
+
+## 07:04 UTC · V3 replication
+
+All 32 fresh GRU fits completed in 38m19s. The clean-path primary effect replicated at 19.24 points (14.64 to 23.84), with a 15.02-point contrast on matched final transitions. Single-reference effect −0.21 points (−2.62 to 2.19). All 16 seeds per condition reported. No new hidden population. M18 began at 07:04:21 UTC. V4 still running with 163/384 completed around the start of M18.

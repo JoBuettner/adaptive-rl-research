@@ -60,3 +60,20 @@ One independent layout per sampling unit. For a first order, average paired wins
 All 336 blocks finished. Across 5,376 layout and deadline pairs, 108,527,616 assignments were scored per first-order method, with 3,584, 18,432 or 90,112 assignments per layout respectively. Each sampled assignment was checked in the scalar environment. The 3,072 sampled sequences across three deadlines used 847,303 physical actions in total over nine methods. One CPU process, concurrent training, 117m22s, peak RSS 45 MiB. No private test sample.
 
 [Paired comparisons including parity](../results/adaptation/validation/effects.csv) · [Graph counts](../results/adaptation/validation/graphs.csv) · [Sampled sequences](../results/adaptation/validation/sequences.csv) · [Timing](../results/adaptation/validation/runtime.csv) · [Evaluator](../mechanism/panel/validation.py)
+
+## V3 · which earlier evidence changes behavior?
+
+**The clean-path finding replicated.** Train the same GRU with 16 fresh seeds, 301–316, for each of the two small paths. Freeze it and run every three-order sequence where the first and second orders share exactly one label. Keep the second order identical. During the first order only, flip the calibration of the newly needed label or of the unused label. Neither is tested by the first delivery. These interventions can change the agent's experience only through instrument readings and their consequences. The primary measure is second-order success after the irrelevant flip minus success after the newly needed flip.
+
+| Four-label family | Unchanged | Shared flip | Newly needed flip | Irrelevant flip | Erased | Primary effect and 95% interval |
+|---|---:|---:|---:|---:|---:|---|
+| Clean | 78.42% | 27.25% | 51.17% | 70.41% | 57.32% | +19.24 points [14.64, 23.84] |
+| One absolute reference | 41.60% | 15.76% | 38.57% | 38.36% | 25.00% | −0.21 points [−2.62, 2.19] |
+
+The clean effect clears the five-point target and was positive in 15 of 16 fits. It was +24.1 points in development. On the harder path the corresponding development estimate was +0.9 points. Here, carrying history still helps, but there is little evidence for selective use of the newly needed calibration. Both families respond strongly to the shared label, which can be learned from the first delivery itself.
+
+When the previous action, final reading and reward matched between the two flips, the clean effect was +15.02 points across 646 episode pairs and the harder effect was −0.21 points across 6,144. These subsets depend on the agents' behavior. On ordinary histories, the best possible decoder of the earlier readings, actions, rewards and order identities could predict the new bit with 73.54% and 58.46% accuracy, respectively. Using only the last transition and second order gives 59.08% and 50.00%.
+
+This checks **use** of earlier evidence. It leaves open whether collecting that evidence was deliberate. The flips deliberately violate the usual stationarity of the system, so these are diagnostic scores. The paired t intervals describe variation over training seeds. All 64 clean or 384 harder eligible starting trials are evaluated per fit. This replicates training on finite, exposed support. It does not test new wiring.
+
+[Per-fit history contrasts and outcome masks](../results/adaptation/replication/history.csv) · [Runs](../results/adaptation/replication/runs.csv) · [Illustrated example from development](panel.md#a-matched-pair-from-a-trained-gru). One CPU training process, 38m19s, 177,983,172 training actions, no resets, peak RSS 709 MiB, other CPU studies concurrent.
