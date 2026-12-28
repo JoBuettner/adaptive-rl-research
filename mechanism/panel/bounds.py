@@ -1,4 +1,4 @@
-"""Stress-test a path with one hidden absolute reference and distant targets."""
+"""Stress-test a path with hidden absolute references and distant targets."""
 
 import argparse
 import csv
@@ -133,8 +133,8 @@ def path(orientation):
     return tuple((j + 1, j) if b else (j, j + 1) for j, b in enumerate(orientation))
 
 
-def run(edges):
-    prior = Prior(edges, anchors=1)
+def run(edges, anchors=1):
+    prior = Prior(edges, anchors=anchors)
     targets = prior.targets((0, len(edges)))
     upper, exact, scripts = fixed_values(prior, targets)
     for h in range(3, len(upper)):
@@ -154,18 +154,18 @@ def run(edges):
         )
 
 
-def study(out, sizes):
+def study(out, sizes, anchors=1):
     out.mkdir(exist_ok=True, parents=True)
     for n in sizes:
-        if n < 3 or n > 6:
-            raise ValueError("choose 3–6 labels")
+        if n < 3 or n > 6 or not 1 <= anchors < n:
+            raise ValueError("choose 3–6 labels and 1 to S absolute instruments")
         for orientation in product(range(2), repeat=n - 1):
             stem = "".join(map(str, orientation))
-            dest = out / (stem + ".csv")
+            dest = out / (("" if anchors == 1 else f"k{anchors}-") + stem + ".csv")
             if dest.exists():
                 continue
             start = perf_counter()
-            rows = list(run(path(orientation)))
+            rows = list(run(path(orientation), anchors))
             with dest.with_suffix(".tmp").open("w") as f:
                 w = csv.writer(f, lineterminator="\n")
                 w.writerow(
@@ -193,5 +193,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--sizes", type=int, nargs="+", default=[4, 5, 6])
+    p.add_argument("--anchors", type=int, default=1)
     args = p.parse_args()
-    study(args.out, args.sizes)
+    study(args.out, args.sizes, args.anchors)

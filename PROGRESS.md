@@ -85,3 +85,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 05:25 UTC. Previously verified f5e10c2. M15 started. See scratch/adapt/m15.log, scratch/adapt/m8.log and scratch/adapt/v2.log. Resume M15 with python -m mechanism.panel.depth --root scratch/adapt/m15 --out results/adaptation/structure if inactive and incomplete. V3 still follows M8. Deadline 09:50:08 UTC.
 
 - 06:06 UTC. Previously verified e1548af. M15 [gate count sensitivity](results/adaptation/structure/depth.csv) complete. M16 will revisit the six-label path with two absolute instruments. V2 on final block, M8 final fits, V3 still follows M8. Deadline 09:50:08 UTC.
+
+- 06:10 UTC. Previously verified f29ba9a. [V2 public validation](reports/panel-results.md) complete. M16 fixed and replay processes under scratch/adapt/m16bounds and scratch/adapt/m16replay. Check both logs. If replay ever gets ahead of the fixed calculation resume it after bounds via python -m mechanism.panel.frontier --root scratch/adapt/m16replay --bounds scratch/adapt/m16bounds --out results/adaptation/frontier. M8 nears completion. Next run V3 under scratch/adapt/v3. Preserve the 09:50:08 UTC deadline.

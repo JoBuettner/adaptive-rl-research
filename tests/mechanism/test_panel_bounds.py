@@ -158,3 +158,23 @@ class TwoStage(unittest.TestCase):
             self.assertEqual(fixed, sum(r[2] for r in lists))
             self.assertEqual(free, continuation(edges, k)[0][h])
             self.assertLessEqual(fixed, free)
+
+    def test_six_label_audit_on_small_instance(self):
+        from mechanism.panel.depth import compare
+        from mechanism.panel.frontier import replay
+
+        stem = "101"
+        c = Config(4, 10, mixed=True, anchors=2, topology="path")
+        edges = path(map(int, stem))
+        fixed = next(row for row in run(edges, 2) if row[0] == c.horizon)
+        script = tuple(map(int, fixed[-1].split()))
+        expected = next(
+            row
+            for row in compare(tuple(map(int, stem)), 2)[0]
+            if row["budget"] == c.horizon
+        )
+        result = replay(c, stem, script)
+        self.assertEqual(
+            [r["wins"] for r in result],
+            [fixed[-2], expected["two_stage"], expected["adaptive"]],
+        )

@@ -276,3 +276,11 @@ M15 started at 05:24:55 UTC with one process concurrent with V2 and M8. Both pos
 ## 06:06 UTC · M15 result and M16 check
 
 M15 finished in 40m38s. No five-point effect at any of the intended longer deadlines. Across the already exposed grid there is a band of larger effects at 13–17 actions on the six-label path with two absolute references. M16 will compute the unrestricted fixed-test optimum for this prior over the full deadline grid. Replay at 15 actions, the observed maximum of the post-sweep contrast, to check all three strategies in the public simulator. This is a retrospective development check. No validation threshold or population changes.
+
+## V2 completed 06:07:40 UTC
+
+All 336 blocks, scalar checks, paired counts and graph shape checks passed. First-order greedy beats the library by 7.76 percentage points and the local ceiling by 8.23. Retaining knowledge gains 2.03 points out of six relative to erasing it, and 3.18 over delivery feedback alone. The six-order 0.29-point margin over the library fails the half-point target. Keep the missed threshold. [All results](reports/panel-results.md). A library comparison leaves open better fixed designs.
+
+## M16 started 06:06:32 UTC
+
+Used a spare process for the fixed ceiling. Added the three-way scalar replay at 06:07:48 UTC as each orientation becomes available. The smaller scalar comparison and all nine path tests passed. M8 is finishing on the other two CPU equivalents. Next check the feasibility of an exact fixed ceiling on random eight-label trees as a stronger independent challenge to the V2 result.

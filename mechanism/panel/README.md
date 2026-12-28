@@ -152,3 +152,14 @@ Run `python -m mechanism.panel.invest --root scratch/invest-parts --out scratch/
 Reproduce the M14 two-stage control with `python -m mechanism.panel.twostage --root scratch/stages --out scratch/stages-eval`. The first sensor is the low bit of each readings code in lists.csv. For each orientation supply the mapping from integer codes to tuples of queries to `twostage.policy` using the scripts keyword in `play.play`. The list encoding is the same as M6. The command also runs the scalar replay at six labels and twenty actions.
 
 For the M15 gate-count comparison use `python -m mechanism.panel.depth --root scratch/depth --out scratch/depth-data`. This is a long CPU calculation. The run resumes at the next missing orientation. In depth.csv, 0 in the anchors column means the default mixed prior. In the actual configuration omit the anchors field to select it.
+
+## Strong controls on the shorter six-label path
+
+M16 uses two absolute references, six labels, an end-to-end order and 15 actions. Calculate the optimal fixed list for each deadline, then compare the three methods at 15 actions with the scalar simulator. Both commands can resume from completed orientations in the same folders. For a changed revision start fresh.
+
+```bash
+python -m mechanism.panel.bounds --sizes 6 --anchors 2 --out scratch/two-references
+python -m mechanism.panel.frontier --bounds scratch/two-references --root scratch/two-replays --out scratch/two-results
+```
+
+The masks in replay.csv put trial zero in the low bit, using settings in lexicographic order then prior.assignments. The default comparison uses the committed M15 depth.csv.
