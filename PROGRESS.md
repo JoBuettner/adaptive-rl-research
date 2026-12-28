@@ -128,3 +128,7 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 09:14 UTC. Previously verified 8545e08. [Data index and verification](results/adaptation/README.md) complete. The clean-clone tests, demos, two examples using seed 201, restored checkpoints and continuation match. Check final-bounds, final-frontier, final-middle and final-resume under scratch/adapt for the remaining clean runs. Only reporting, verification and recovery remain.
 
 - 09:33 UTC. Previously verified f852479. All research comparisons and clean replays complete. The index, recommendations and reproduction commands are at the top of this file. Remaining time is for recovery and independent checks of the exported ZIP and bundle. No new development runs or changes to the task.
+
+## Deadline and policy diagnostics · follow-up
+
+Started 2026-12-28 10:10 UTC from verified 88b01a0 on codex/mechanism-adaptation. No new user deadline or push request. Use 11:10 UTC as a local planning limit. Build a reusable paired diagnostic for known public tasks, support variable training horizons and check the distinction between reacting, remembering and selecting valuable experiments. Keep the hardware, reward and learner fixed. All previous studies remain exposed.

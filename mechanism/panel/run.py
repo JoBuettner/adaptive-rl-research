@@ -7,6 +7,7 @@ import argparse
 import json
 import resource
 import tomllib
+from dataclasses import replace
 from functools import partial
 from pathlib import Path
 
@@ -89,9 +90,26 @@ def greedy(state, c, cfg, trials, memory):
     return episodes, traces
 
 
+def training_bank(c, source, deadlines):
+    """Cross the layout bank with the requested budgets before uniform sampling."""
+    if deadlines is None:
+        return sample(c, source, 80000, 512), c.horizon
+    if not deadlines or min(deadlines) < 3 or len(set(deadlines)) != len(deadlines):
+        raise ValueError("use distinct deadlines of at least three actions")
+    bank = [
+        t for h in deadlines for t in sample(replace(c, horizon=h), source, 80000, 512)
+    ]
+    return bank, max(deadlines)
+
+
 def run(args):
+    deadlines = args.deadlines
     if args.resume:
         c, cfg, state, key, offset, split = load(args.resume)
+        saved = json.loads((args.resume / "settings.json").read_text()).get("deadlines")
+        if deadlines is not None and deadlines != saved:
+            raise ValueError("resume uses the checkpoint's training deadlines")
+        deadlines = saved
     else:
         c = Config(**tomllib.loads(args.config.read_text()))
         cfg = Settings(agent=args.agent, batch=args.batch, seed=args.seed)
@@ -108,10 +126,11 @@ def run(args):
     steps = resets = 0
     curve = []
     if args.updates:
-        pool = device.pack(sample(c, source, 80000, 512))
+        bank, longest = training_bank(c, source, deadlines)
+        pool = device.pack(bank)
         # M4 uses a shared nine-step scan with padding even on eight-step paths.
-        horizon = c.horizon * c.episodes
-        if c.canonical and c.resets == 0 and c.horizon <= 9:
+        horizon = longest * c.episodes
+        if c.canonical and c.resets == 0 and longest <= 9:
             horizon = 9
         fit = trainer(
             cfg,
@@ -135,7 +154,16 @@ def run(args):
             )
         if not all(np.isfinite(p).all() for p in jax.tree.leaves(state.params)):
             raise ArithmeticError("nonfinite model")
-        save(args.out, c, cfg, state, key, offset + args.updates, split)
+        save(
+            args.out,
+            c,
+            cfg,
+            state,
+            key,
+            offset + args.updates,
+            split,
+            deadlines=deadlines,
+        )
     trained = perf_counter()
     if source.startswith("transfer_") and args.eval_split == "iid":
         from mechanism.panel.transfer import trials as transfer_trials
@@ -150,6 +178,8 @@ def run(args):
     )
     report = {
         "train_split": split,
+        "training_deadlines": deadlines,
+        "evaluation_horizon": c.horizon,
         "eval_split": args.eval_split,
         "memory": args.memory,
         "device": str(jax.tree.leaves(state.params)[0].device),
@@ -180,6 +210,12 @@ if __name__ == "__main__":
     p.add_argument("--eval-split", choices=["iid", "even", "odd"], default="iid")
     p.add_argument(
         "--memory", choices=["carry", "erase", "episode", "reset"], default="carry"
+    )
+    p.add_argument(
+        "--deadlines",
+        type=int,
+        nargs="+",
+        help="Uniform training budgets per order. Evaluate at the config horizon.",
     )
     p.add_argument("--samples", type=int, default=128)
     p.add_argument("--device", default="cpu")

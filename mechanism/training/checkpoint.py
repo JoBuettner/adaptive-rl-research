@@ -11,7 +11,7 @@ from mechanism.training.data import bank
 from mechanism.training.ppo import Settings, initialize
 
 
-def save(path, c, cfg, state, key, updates, split):
+def save(path, c, cfg, state, key, updates, split, *, deadlines=None):
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
     metadata = {
@@ -21,6 +21,8 @@ def save(path, c, cfg, state, key, updates, split):
         "split": split,
     }
     (path / "model.msgpack").write_bytes(serialization.to_bytes((state, key)))
+    if deadlines is not None:
+        metadata["deadlines"] = deadlines
     (path / "settings.json").write_text(json.dumps(metadata, indent=2) + "\n")
 
 

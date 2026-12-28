@@ -55,3 +55,7 @@ Keep the six-label, 15-action task with two absolute references as a development
 ## D012 · 2026-12-28 · Control repeated exposure to the same layout
 
 Redraw the private assignments independently at each training exposure for studies of generalization to new systems. The fixed bank remains available for reproducing the original shortcut. Use the same evaluator on paired trials, inspect earlier observation interventions and compare with delivery feedback alone. A recurrent memory advantage or a large number of measurements can occur with negligible benefit from the readings. Do not select a release or a private test sample from these exposed results.
+
+## D013 · 2026-12-28 · Evaluate deadline pressure and experiment choice separately
+
+Use paired deadlines with the same hidden systems. Include a short budget, an intermediate one with a certified fixed-list gap and a generous one at which a fixed list can win. Keep one reward for correct delivery. Measure retained information, the effect of replacing it on actions and success, and the value of the experiment tree relative to its own best list. Also report the strongest unrestricted fixed list. An agent may respond to a result, retain evidence or choose different experiments without benefiting from that choice. Forced histories are diagnostics and must stay separate from ordinary play.

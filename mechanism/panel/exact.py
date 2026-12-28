@@ -220,16 +220,19 @@ class Census:
             np.maximum(best, values[0], out=best)
         return best, scripts
 
-    def first(self, belief=None):
+    def first(self, belief=None, *, xy=0):
         """Force one physical action, then let an adaptive policy take over."""
         root = self.all if belief is None else belief
-        follow = [self.value(root, p) for p in (0, 2, 0, 1)]
-        for q in (0, 4):
+        if xy not in range(4):
+            raise ValueError("invalid dial position")
+        x, y = divmod(xy, 2)
+        follow = [self.value(root, p) for p in (y, 2 + y, 2 * x, 2 * x + 1)]
+        for q in (xy, 4 + xy):
             yes = self.yes[q] & root
-            follow.append(self.value(yes, 0) + self.value(root ^ yes, 0))
+            follow.append(self.value(yes, xy) + self.value(root ^ yes, xy))
         result = [shift(v, 1) for v in follow]
         production = np.zeros_like(result[0])
-        production[1:] = (root & self.answers[0]).bit_count()
+        production[1:] = (root & self.answers[xy]).bit_count()
         return [*result, production]
 
 
