@@ -109,3 +109,28 @@ class Bound(unittest.TestCase):
             _, actual, _ = fixed_values(prior, prior.targets((0, 2)))
             expected = [int(r["fixed"]) for r in rows if int(r["mixed"]) == mixed]
             np.testing.assert_array_equal(actual[3:], expected[: len(actual) - 3])
+
+
+class TwoStage(unittest.TestCase):
+    def test_optimal_second_list(self):
+        from itertools import permutations
+
+        from mechanism.panel.prior import winning
+        from mechanism.panel.twostage import groups, study
+
+        edges = path((0, 1))
+        p = Prior(edges, anchors=1)
+        targets = p.targets((0, 2))
+        remaining = (1, 2, 3, 5, 6, 7)
+        curves = study(edges)
+        for h in (6, 8, 10, 12):
+            for (code, b), (j, draws, wins, script) in zip(
+                groups(p), curves[h], strict=True
+            ):
+                self.assertEqual((code, b.bit_count()), (j, draws))
+                self.assertTrue(set(script).issubset(remaining))
+                direct = max(
+                    winning(p, targets, plan, "fixed", h - 2, b).bit_count()
+                    for plan in permutations(remaining)
+                )
+                self.assertEqual(wins, direct)

@@ -79,3 +79,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 05:13 UTC. Previously verified 2033297. [Tree overlap audit](results/adaptation/transfer/overlap.csv) completed. M13 asks if it ever pays to give up immediate success to investigate for a future goal, using the existing small exposed paths. M8, V2, V3 status as at 05:11 UTC.
 
 - 05:21 UTC. Previously verified 506b2e9. M13 [future-information test](results/adaptation/invest) complete, with little advantage from sacrificing the present goal. Investigating how many experiment choices need to depend on readings in the longer endpoint paths. M8 and V2 continue, V3 queued for after M8. Deadline 09:50:08 UTC.
+
+- 05:24 UTC. Previously verified 0695073. M14 [two-stage control](results/adaptation/structure/two_stage.csv) complete. High six-label scores need very little revision after the first sweep. Next check other absolute-instrument counts. M8, V2, V3 scheduling unchanged. Deadline 09:50:08 UTC.

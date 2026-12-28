@@ -81,10 +81,19 @@ def plan(subset, tour, last=None):
 def fixed_values(prior, targets):
     """Relaxed bound and exact fixed-test optimum for each budget >= 3."""
     rows = observations(prior, targets)
-    size = len(prior.queries)
+    return fixed_subsets(rows, len(prior.queries))
+
+
+def fixed_subsets(rows, size, *, omit_zero=False):
+    """Optimize a fixed list on a posterior starting at dial position 00.
+
+    If the entire 00 sweep is known, omit those redundant queries.
+    """
     routes = [tours(tuple(p for p in range(4) if j & (1 << p))) for j in range(16)]
     travel = np.array([v[0] for v in routes])
     choices = np.arange(1 << size, dtype=np.uint32)
+    if omit_zero:
+        choices = choices[(choices & sum(1 << i for i in range(0, size, 4))) == 0]
     used = np.bitwise_or.reduce([(choices >> i) & 15 for i in range(0, size, 4)])
     cost = np.bitwise_count(choices) + travel[used]
     counts = np.concatenate(
@@ -102,19 +111,20 @@ def fixed_values(prior, targets):
         # optimizing a decision to stop versus taking one last reading.
         full = int(np.argmax(np.where(cost <= h - 3, counts, -1)))
         exact[h] = counts[full]
-        scripts[h] = plan(full, routes[used[full]][1][0])
+        scripts[h] = plan(int(choices[full]), routes[used[full]][1][0])
         candidates = np.flatnonzero((cost == h - 2) & (counts > exact[h]))
         for idx in candidates[np.argsort(-counts[candidates])]:
             if counts[idx] <= exact[h]:
                 break
+            subset = int(choices[idx])
             for tour in routes[used[idx]][1]:
                 for q in range(tour[-1], size, 4):
-                    if not (int(idx) >> q) & 1:
+                    if not (subset >> q) & 1:
                         continue
-                    wins = final_test(rows, int(idx), q)
+                    wins = final_test(rows, subset, q)
                     if wins > exact[h]:
                         exact[h] = wins
-                        scripts[h] = plan(int(idx), tour, q)
+                        scripts[h] = plan(subset, tour, q)
         assert upper[h - 2] <= exact[h] <= upper[h - 1]
     return upper, exact, scripts
 

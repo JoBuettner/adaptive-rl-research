@@ -224,3 +224,21 @@ These are all positive contrasts and the two M8 training settings. At every othe
 Exact uniform census of the ordered requests AC, AD and BD without replacement and all compatible latent systems. The solver sums over unseen future requests only at boundaries. Every experiment, failed or successful delivery and final-step reading updates the compatible set. Shortest dial moves suffice between triggers. Waiting without information can be replaced by an attempt at production. The search bounds each decision by its best possible immediate score plus perfect future success. All 28,224 trial replays (308,982 actions) matched the scalar model. A separate primitive-action calculation agreed on short tasks including the 905 vs 897 contrast. These are exposed finite populations. No sampling intervals apply.
 
 [Raw trial masks](../results/adaptation/invest/trials.csv) · [Timings](../results/adaptation/invest/timing.csv) · [Solver](../mechanism/panel/invest.py) · [Tests](../tests/mechanism/test_panel_invest.py).
+
+## M14 · how often must a plan change?
+
+A stronger shortcut explains almost the entire M6 advantage. On the six-label, twenty-action path, read every sensor at 00. **Once**, after seeing all five responses, select a fixed list of follow-up experiments. Use every reading for stopping and the delivery. Allowing subsequent readings to change the experiment list adds only **30 successes out of 20,480** (0.15 percentage points).
+
+| Six-label actions | Best list chosen at start | One revision after sweep | Free choice after sweep |
+|---:|---:|---:|---:|
+| 12 | 54.06% | 59.84% | 60.06% |
+| 15 | 70.78% | 76.02% | 77.34% |
+| 17 | 78.43% | 84.26% | 85.84% |
+| 20 | 87.40% | 98.30% | 98.45% |
+| 21 | 90.00% | 100% | 100% |
+
+Both post-sweep strategies pay for the same initial tests. For each of the 32 public orientations and each possible sweep result we applied the exact M6 fixed-list method to the remaining hypotheses. Known 00 readings need never be repeated. The twenty-action lists were also replayed through the scalar environment, with 350,760 actions and exactly 20,132 successes. The lists are chosen from the **public** observation history. The control still needs substantial inference to choose and interpret them.
+
+Even the largest extra gain after the initial sweep across the four-, five- and six-label curves is only 2.15 points (five labels, 14 actions). The planned five-point test failed. The matched prefix isolates the value of revising the list again. A stronger initial strategy could use different first tests. This is a counterexample to treating high long-path reward as evidence of repeated hypothesis revision.
+
+[Every orientation and deadline](../results/adaptation/structure/two_stage.csv) · [Executable lists for six labels at twenty steps](../results/adaptation/structure/lists.csv) · [Computation and replay](../mechanism/panel/twostage.py).
