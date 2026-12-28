@@ -8,7 +8,17 @@ Calibrate two dials for an order that no individual instrument can check. The in
 ./mechanism/setup.sh
 source .venv/bin/activate
 python -m mechanism.panel.demo
+python -m mechanism.panel.viewer > lab.html
 ```
+
+Open `lab.html` in a browser. Try a few readings, open **Which action is worth taking next?** and vary the time left. Then try **Transfer replay** to see a recorded policy use a reading from an earlier order.
+
+| Question | [Preset](configs/panel) | Labels | Actions per order | Orders |
+|---|---|---:|---:|---:|
+| How does the hardware work? | tiny.toml | 3 | 8 | 1 |
+| Does the best next experiment depend on feedback? | path.toml | 3 | 9 | 1 |
+| Can the agent combine evidence along a longer path? | long_path.toml | 6 | 20 | 1 |
+| What survives a change of goal? | transfer.toml | 8 | 12 | 6 |
 
 This branch contains development studies. The previous environments and their original commands follow.
 

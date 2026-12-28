@@ -2,6 +2,17 @@
 
 Two dials, several instruments and one public order at a time. The instruments measure combinations of unknown calibrations. The particular combination the order asks for has **no instrument**. Run `python -m mechanism.panel.demo` from the repository root after [setup](../README.md). [What the evidence shows](../../reports/panel.md).
 
+## Try it yourself
+
+Run `python -m mechanism.panel.viewer > lab.html` from the repository root and open lab.html locally. The file embeds all data and works offline. The game and diagnostic aids are for teaching. Policies have no access to the page, its hidden data, decision values, undo or replay buttons.
+
+1. On the first system press **Read AB** and **Read BC**. The first reading lights and the second stays dark. Fourteen of 64 systems remain possible. The bars count how many of those require each delivery. Try to make all remaining systems agree before you produce.
+2. Select **Adaptive plan** and step through the same system. Switch to **Fixed tests** to see which choices have been committed in advance. Even this strategy gets to interpret every reading. The bottom chart uses exact success counts for each budget.
+3. For an example where a reading loses its value, select **Your actions**, try new systems until **Read AB** at 00 gives zero and open **Which action is worth taking next?** Keep the same reading and set the hypothetical time to four actions. Reading BC can solve 16 of 32 cases, two more than its closest alternative. With two actions left it can solve just five. Changing X to one and delivering solves eleven. This slider affects the analysis only.
+4. Open **Transfer replay** and watch the third and fifth actions. Both histories include the same failed delivery, followed by a fresh order. A single earlier reading distinguishes them. This [selected example](../../results/adaptation/transfer/example.csv) illustrates a measured effect. It cannot establish how often it happens.
+
+The browser independently solves the small single-order problem by branching on primitive actions. If Node.js is available, the optional test in test_panel_viewer.py checks its optimal counts against the Python solver for all compatible sets, dials and deadlines. Node.js is unnecessary for normal use.
+
 ## Rules
 
 Each label has a hidden preferred bit for the entire world. The public edge AB means the instrument compares X with A and Y with B, in that order. The result is a single bit. In the clean family every instrument applies AND to those two comparisons. In mixed, each has its own fixed hidden AND, OR or XOR. XOR lights when exactly one match holds. The hardware starts at zero. An untouched dark sensor has not been measured.

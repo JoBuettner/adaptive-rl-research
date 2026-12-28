@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanism Panel · Experiment lab</title>
+<style>
+:root{--ink:#163231;--light:#eff2ed;--teal:#007665;--amber:#fbd177;--rust:#a14926;--muted:#506866;--hair:#d1dcd5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f4ef;font:16px/1.5 system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--hair)}
+main,.top,footer{max-width:1072px;margin:auto;padding:0 24px}
+.flex,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:750;display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.7px}
+.top{min-height:72px}
+nav{display:flex;gap:16px}
+button,select{color:inherit;background:white;font:inherit;font-weight:600;cursor:pointer;padding:9px 14px;border:1px solid #bdcbc4;border-radius:8px}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);background:#ebf8f2;color:#075b50}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d48733;outline-offset:3px}
+nav button{padding:21px 2px 19px;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
+main{padding-top:32px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(36px,4.6vw,52px)/1.1 Georgia,serif;letter-spacing:-1.6px}
+h2{font-size:20px;letter-spacing:-.6px;line-height:1.3}
+h3{font-size:16px}
+.intro{max-width:76ch;color:var(--muted);margin:10px 0 22px}
+small,.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}
+.eyebrow{color:var(--teal);margin-bottom:6px}
+.note,footer,details{font-size:14px;color:var(--muted)}
+.note{margin-top:8px}
+.mono,output,code,.digits{font:600 16px/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.toolbar{margin:18px 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+.toolbar label{display:flex;align-items:center;gap:8px;font-weight:600}
+.toolbar button,.toolbar select{font-size:14px}
+.spacer{flex:1}
+.primary{color:white;background:var(--teal);border-color:var(--teal)}
+.columns{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.card{background:#fff;border-radius:16px;border:1px solid var(--hair);padding:24px;min-width:0}
+.bench{background:linear-gradient(145deg,#173e3b,#12312f);color:#fdfffa;border-color:#183c38;box-shadow:inset 0 0 0 5px #143632}
+.bench small{color:#b4d7cc}
+.meter{display:flex;gap:4px;margin:12px 0 16px}
+.meter i{height:6px;flex:1;border-radius:2px;background:#41605b}
+.meter i.on{background:var(--amber)}
+.dials,.readers,.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dial{background:#0d2826;border:1px solid #38605b;padding:12px;border-radius:10px}
+.digits{display:flex;gap:6px;margin-top:8px}
+.digits button{font-size:22px;border-color:#496b66;color:#cee4d9;background:#213e3b;flex:1;min-width:0;padding:7px}
+.digits button[aria-pressed=true]{background:#bdeddb;color:#122f2a;border-color:#bdeddb}
+.readers{margin:14px 0}
+.readers button{background:#254b47;color:white;border:1px solid #54766e;text-align:left;padding:13px;font-size:16px}
+.readers button span{font-size:13px;display:block;margin-top:3px;font-weight:500;opacity:.85}
+#produce{display:block;width:100%;background:var(--amber);color:#27382f;border-color:#e4be6c;font-size:17px;padding:12px}
+#produce:hover:not(:disabled){background:#ffe5a0}
+.bench .note{color:#bfdcd2;min-height:42px}
+.mini{font-size:13px;padding:5px 9px}
+.count{background:#e5f4ed;padding:4px 10px;border-radius:14px;color:#0b665a;font-size:13px;font-weight:650}
+.bars{margin:18px 0 20px}
+.bar{display:grid;grid-template-columns:26px 1fr 38px;align-items:center;gap:12px;margin:9px 0}
+.bar i{display:block;background:var(--light);height:14px;border-radius:4px;overflow:hidden}
+.bar i b{display:block;height:100%;background:#148678}
+.bar code:last-child{text-align:right}
+#history{max-height:142px;overflow:auto;list-style:none;padding:0;font:14px/1.65 ui-monospace,monospace;margin:8px 0 0}
+#history li{display:flex;justify-content:space-between;border-top:1px solid #edf0ec;padding:3px 0}
+#history li:last-child{color:var(--teal);font-weight:bold}
+.message{background:#fef3da;color:#704d1a;padding:10px 12px;font-size:14px;border-radius:6px;margin-top:10px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details p{max-width:85ch;margin-top:8px}
+.chart{margin-top:18px}
+#choices{padding:16px 20px}
+#choices summary{font-size:16px}
+#choices .bar{grid-template-columns:110px 1fr 62px}
+#choices .bar code{font-size:14px}
+#choices .bar.best{color:#006a55}
+#choices .bar:not(.best) b{background:#a2b3af}
+#choices .flex{margin-top:14px}
+#choices .bar.best code:first-child::before{content:"★ "}
+#budget,#left{accent-color:var(--teal);max-width:100%;width:210px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+.legend div{min-width:105px;flex:1}
+.legend b{display:block;font:600 22px/1.35 ui-monospace,monospace}
+.legend span{font-size:14px;color:var(--muted)}
+#plot{width:100%;display:block;margin-top:12px}
+.transfer-card{margin-top:16px}
+.transfer-card h2{margin-bottom:10px}
+.events{padding:0;list-style:none;line-height:1.5}
+.events li{padding:8px 10px;border-radius:6px;margin:3px 0;display:flex;justify-content:space-between;background:#eff4ef;gap:8px;align-items:center;font:14px/1.4 ui-monospace,monospace}
+.events li:first-child{margin-top:8px}
+.events li.key{background:#fef0cb;color:#765018}
+.events li.later{background:#dff4e9;color:#0d6258}
+.events li.wrong{background:#ffe4d7;color:#853819}
+#commentary{padding:15px 20px;background:#dfefe7;border-left:4px solid var(--teal);margin:16px 0;border-radius:6px}
+#commentary p{max-width:82ch}
+footer{padding-top:24px;padding-bottom:32px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+.columns,.split{grid-template-columns:1fr}
+main,.top,footer{padding-left:14px;padding-right:14px}
+.top{padding-top:15px;gap:0}
+nav{width:100%;gap:20px}
+nav button{padding:13px 0 10px;font-size:14px}
+main{padding-top:20px}
+.card{padding:16px}
+.dials,.readers{gap:8px}
+.dial{padding:9px}
+.readers button{padding:10px}
+.spacer{display:none}
+.toolbar label{flex-wrap:wrap}
+.legend{gap:10px}
+.legend div{flex:1 1 43%}
+}
+</style>
+<header><div class="top">
+<div class="brand"><svg aria-hidden="true" width="34" height="32" viewBox="0 0 34 32"><path d="M7 23L17 7 27 23" stroke="#12665b" stroke-width="3" fill="none"/><g stroke="#fff" stroke-width="2"><circle cx="7" cy="23" r="6.5" fill="#148678"/><circle cx="17" cy="7" r="6.5" fill="#d88f28"/><circle cx="27" cy="23" r="6.5" fill="#148678"/></g></svg>Mechanism Panel</div>
+<nav aria-label="Studies"><button id="panelTab" aria-pressed="true">Try the panel</button><button id="transferTab" aria-pressed="false">Transfer replay</button></nav>
+</div></header>
+<main>
+<section id="lab">
+<p class="eyebrow">01 &nbsp; / &nbsp; Single order</p>
+<h1>Can you deliver AC?</h1>
+<p class="intro">A, B and C each prefer a hidden 0 or 1. Set X to A’s value and Y to C’s. The two instruments test AB and BC. They share B, but neither directly tests AC.</p>
+<details><summary>How to read the instruments</summary>
+<p>READ AB compares X with A and Y with B. READ BC compares X with B and Y with C. Each instrument has one hidden rule. AND lights on two matches, OR on at least one, XOR on exactly one. At most one instrument is XOR. All 64 systems start equally likely.</p>
+<p>Try both readings at 00. Change one dial and repeat a reading. The evidence bars show how many remaining systems require each delivery. Every action costs one step. A wrong delivery ends this order. A correct delivery earns one point.</p></details>
+<div class="toolbar">
+<label>Control <select id="mode"><option value="manual">Your actions</option><option value="adaptive">Adaptive plan</option><option value="fixed">Fixed tests</option><option value="sensor_order">Fixed sensor order</option></select></label>
+<button id="next" class="primary" hidden>Next action</button>
+<button id="undo">Back</button><button id="restart">Restart</button>
+<div class="spacer"></div><button id="shuffle">New system</button>
+</div>
+<div class="columns">
+<section class="card bench">
+<div class="flex"><small>Calibration bench</small><span class="mono" id="clock"></span></div>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div class="dials">
+<div class="dial"><small>Dial X</small><div class="digits"><button data-a="0" aria-label="Set X to 0">0</button><button data-a="1" aria-label="Set X to 1">1</button></div></div>
+<div class="dial"><small>Dial Y</small><div class="digits"><button data-a="3" aria-label="Set Y to 0">0</button><button data-a="4" aria-label="Set Y to 1">1</button></div></div>
+</div>
+<div class="readers">
+<button data-a="8">Read AB<span id="ab"></span></button>
+<button data-a="11">Read BC<span id="bc"></span></button>
+</div>
+<button id="produce" data-a="14"></button>
+<div class="note" role="status" id="status"></div>
+</section>
+<section class="card">
+<div class="flex"><h2>Possible deliveries</h2><span class="count" id="count"></span></div>
+<p class="note">Systems compatible with your readings, by AC setting.</p>
+<div id="bars" class="bars"></div>
+<div class="flex"><h3>Action log</h3><button class="mini" id="reveal">Reveal system</button></div>
+<div id="truth" class="message" hidden></div>
+<ol id="history"></ol>
+</section>
+</div>
+<details class="card" id="choices">
+<summary>Which action is worth taking next?</summary>
+<p>Keep the current evidence and dials. Imagine you have the time below. How many compatible systems could you solve by taking each action now, then following the best possible plan? Stars mark the best choices. This calculation uses only your readings.</p>
+<label class="flex"><strong>Hypothetical time left</strong><input id="left" type="range" min="1" max="17" value="9"><output id="future" for="left"></output></label>
+<div id="options"></div>
+<p class="note">This slider leaves your game unchanged. Taking an action restores the actual time left.</p>
+</details>
+<section class="card chart">
+<div class="flex"><h2>What is an experiment worth?</h2>
+<label class="flex"><span>Budget</span><input id="budget" type="range" min="3" max="17" value="9"><output id="limit" for="budget"></output></label></div>
+<p class="note">Move the deadline to restart the same system. Counts show the best possible result across all 64 systems for each strategy.</p>
+<div id="legend" class="legend"></div>
+<svg id="plot" role="img" aria-label="Success counts by action budget"></svg>
+<p class="note">Fixed tests preselect both the sensor and dial settings. Fixed sensor order leaves the dials flexible. Both can stop early and use all evidence to deliver. Adaptive plans can change the next test. Blind plans ignore feedback.</p>
+</section>
+</section>
+<section id="transfer" hidden>
+<p class="eyebrow">02 &nbsp; / &nbsp; Recorded GRU · seed 201</p>
+<h1>One reading changes the next order.</h1>
+<p class="intro">The agent first tries AD, then BD. In the first order only, flip the calibration of B on the right. The second order is identical on both sides. The agent starts it with fresh hardware and its memory intact. Each instrument lights when both dial settings match its labels.</p>
+<div class="toolbar"><button id="prevPair">Back</button><button class="primary" id="nextPair">Next action</button><button id="resetPair">Restart</button><output id="pairCount"></output></div>
+<div class="split">
+<section class="card transfer-card"><small>Original history</small><h2>B stays at zero</h2><div id="same"></div></section>
+<section class="card transfer-card"><small>Changed history</small><h2>B was one on AD</h2><div id="novel"></div></section>
+</div>
+<div id="commentary" role="status"></div>
+<p class="note">A selected pair of real evaluation trajectories from the four-label, AND-only panel. At the second order both systems have ABCD = 1001. Changing B between orders is a diagnostic intervention. In an ordinary trial it stays fixed. The replay shows a consequence of using earlier evidence. The agent’s reason for seeking it remains open.</p>
+</section>
+</main>
+<footer>Adaptive RL research &nbsp; / &nbsp; Offline demonstration · All case data are embedded for teaching.</footer>
+<script>
+"use strict";
+const D=/*DATA*/;
+const pair=p=>p.toString(2).padStart(2,"0");
+const target=t=>t.abc[0]+t.abc[2];
+// Each node represents the same surviving systems in their original order.
+// A reading leads to two disjoint subsets. Their success counts add.
+const nodes=new Map();
+function node(systems){
+ const key=systems.map(t=>t.id).join(",");
+ if(!nodes.has(key))nodes.set(key,{systems,values:[],splits:[]});
+ return nodes.get(key);
+}
+D.panels.forEach((t,i)=>t.id=i);
+function best(n,xy,h){
+ if(!h||!n.systems.length)return 0;
+ const index=4*h+xy;
+ if(n.values[index]===undefined)n.values[index]=Math.max(...scores(n,xy,h));
+ return n.values[index];
+}
+function scores(n,xy,h){
+ const test=q=>{
+   if(!n.splits[q])n.splits[q]=[0,1].map(bit=>node(n.systems.filter(t=>t.read[q]===bit)));
+   return n.splits[q].reduce((v,b)=>v+best(b,xy,h-1),0);
+ };
+ const dials=[xy&1,2+(xy&1),xy&2,(xy&2)+1];
+ const success=n.systems.filter(t=>target(t)===pair(xy)).length;
+ return [...dials.map(p=>best(n,p,h-1)),test(xy),test(4+xy),success];
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll("[data-a]"));
+const names={0:"SET X=0",1:"SET X=1",3:"SET Y=0",4:"SET Y=1",8:"READ AB",11:"READ BC",14:"PRODUCE"};
+const lines=[["adaptive","Adaptive","#007665"],["sensor_order","Fixed sensor order","#4e619b"],["fixed","Fixed tests","#a14926"],["blind","Blind","#657370"]];
+let system=8,actions=[],phase=0,decision;
+function explain(){
+ if(!$("choices").open||$("choices").hidden)return;
+ const h=+$("left").value, values=scores(decision.n,decision.xy,h);
+ const count=decision.n.systems.length, max=Math.max(...values);
+ $("future").textContent=h+(h===1?" action":" actions");
+ $("options").innerHTML=values.map((v,i)=>{
+   const a=[0,1,3,4,8,11,14][i];
+   return '<div class="bar '+(v===max?'best':'')+'"><code>'+names[a]+'</code><i><b style="width:'+100*v/count+'%"></b></i><code>'+v+'/'+count+'</code></div>';
+ }).join("");
+}
+$("choices").ontoggle=explain;
+$("left").oninput=explain;
+function draw(){
+ const budget=+$("budget").value, t=D.panels[system], mode=$("mode").value;
+ let x=0,y=0,belief=D.panels,log=[],last=["No reading","No reading"],delivered=false,success=false;
+ for(const a of actions){
+   const p=x*2+y;
+   let result="";
+   if(a<2) x=a;
+   else if(a<5) y=a-3;
+   else if(a===14){
+     delivered=true;
+     success=target(t)===pair(p);
+     result=success?"Success":"Failed";
+   }else{
+     const j=a===8?0:1, q=j*4+p, bit=t.read[q];
+     last[j]=bit+" at "+pair(p);
+     result=pair(p)+" → "+bit;
+     belief=belief.filter(u=>u.read[q]===bit);
+   }
+   log.push("<li><span>"+String(log.length+1).padStart(2,"0")+" &nbsp; "+names[a]+"</span><span>"+result+"</span></li>");
+ }
+ const left=budget-actions.length, done=delivered||left===0, manual=mode==="manual";
+ $("clock").textContent=left+" / "+budget+" left";
+ $("meter").innerHTML=Array.from({length:budget},(_,j)=>j<left?'<i class="on"></i>':"<i></i>").join("");
+ $("ab").textContent=last[0]; $("bc").textContent=last[1];
+ $("produce").textContent="Produce AC at "+x+y;
+ $("count").textContent=belief.length+" / 64";
+ $("bars").innerHTML=[0,1,2,3].map(p=>{
+   const n=belief.filter(u=>target(u)===pair(p)).length;
+   return '<div class="bar"><code>'+pair(p)+'</code><i><b style="width:'+100*n/belief.length+'%"></b></i><code>'+n+"</code></div>";
+ }).join("");
+ $("history").innerHTML=log.join("")||'<li>Waiting for the first action</li>';
+ $("history").scrollTop=$("history").scrollHeight;
+ $("undo").disabled=!actions.length;
+ for(const b of buttons){
+   const a=+b.dataset.a;
+   if(a<5)b.setAttribute("aria-pressed",a===x||a===y+3);
+   b.disabled=done||!manual;
+ }
+ $("next").hidden=manual; $("next").disabled=done;
+ $("status").textContent=success?"Success. One point for delivering AC.":delivered?"Wrong setting. The latch locked. Zero points.":done?"Time ran out. Zero points.":manual?"One action per step. Delivery ends this order.":"Use Next action to follow the selected plan.";
+ $("truth").textContent="ABC = "+t.abc+"  ·  AB "+t.ops[0]+"  ·  BC "+t.ops[1];
+ $("choices").hidden=done;
+ decision={n:node(belief),xy:x*2+y};
+ $("left").value=left;
+ explain();
+ chart();
+}
+function restart(){
+ actions=[]; $("truth").hidden=true; $("reveal").textContent="Reveal system"; draw();
+}
+function chart(){
+ const h=+$("budget").value;
+ $("limit").textContent=h+" actions";
+ $("legend").innerHTML=lines.map(([key,label,color])=>'<div><b style="color:'+color+'">'+D.curves[h][key]+' / 64</b><span>'+label+'</span></div>').join("");
+ const W=Math.max(270,$("plot").clientWidth||750),H=155, X=i=>28+(i-3)*(W-46)/14,Y=v=>130-v*1.78;
+ $("plot").setAttribute("viewBox","0 0 "+W+" "+H);
+ let svg="";
+ for(let n=0;n<=64;n+=16){
+   svg+='<path d="M28 '+Y(n)+' H'+(W-18)+'" stroke="#dce4df"/><text x="0" y="'+(Y(n)+4)+'" fill="#48655f" font-size="12">'+n+"</text>";
+ }
+ for(let i=3;i<=17;i+=2)svg+='<text x="'+X(i)+'" y="150" text-anchor="middle" fill="#48655f" font-size="12">'+i+"</text>";
+ svg+='<path d="M'+X(h)+' 9 V132" stroke="#253d38" stroke-dasharray="3 3"/>';
+ lines.slice().reverse().forEach(([key,_,color],i)=>{
+    const points=Array.from({length:15},(_,j)=>X(j+3)+","+Y(D.curves[j+3][key]));
+    svg+='<polyline stroke="'+color+'" stroke-width="2.6" points="'+points.join(" ")+'" fill="none" stroke-linejoin="round"/>';
+    svg+='<circle r="'+(6-i*.65)+'" fill="'+color+'" cx="'+X(h)+'" cy="'+Y(D.curves[h][key])+'"/>';
+ });
+ $("plot").innerHTML=svg;
+}
+function replay(){
+ const notes=[
+   "Both orders begin at 00. AB is an instrument. The first request AD does not require B.",
+   "AB stays dark in both systems. At least one of the dial settings is wrong for AB.",
+   "The agent changes X to one in both histories.",
+   "At 10, AB lights only on the left. The action is identical. The feedback differs.",
+   "Both deliveries fail. The public feedback and new hardware now match, but memory can differ.",
+   "The second request is BD. The first action differs before the agent sees any new reading.",
+   "On the left, the agent tests BC. On the right, it changes X.",
+   "The original history leads to a correct delivery. The other agent is still investigating.",
+   "The agent on the right prepares 11. The actual B setting in this order is zero.",
+   "One earlier reading changed later behavior. The same second order was solved on the left and missed on the right."
+ ];
+ for(const name of ["same","novel"]){
+   let html="";
+   for(let ep=0;ep<2;ep++){
+     if(ep===1&&phase<4)continue;
+     html+="<h3>"+(ep?"Order 2 · BD":"Order 1 · AD")+"</h3><ol class='events'>";
+     D.examples[name].slice(0,phase).forEach(([i,action,result],j)=>{
+       if(i!==ep)return;
+       const output=action==="PRODUCE",kind=output?(result?"later":"wrong"):j===2||j===4?"key":"";
+       html+='<li class="'+kind+'"><span>'+action+'</span><b>'+(result<0?"":output?(result?"Success":"Failed"):"→ "+result)+"</b></li>";
+     });
+     html+="</ol>";
+   }
+   $(name).innerHTML=html;
+ }
+ $("commentary").textContent=notes[phase]; $("pairCount").textContent=phase+" / 9";
+ $("prevPair").disabled=!phase; $("nextPair").disabled=phase===9;
+}
+function page(second){
+ $("lab").hidden=second; $("transfer").hidden=!second;
+ $("transferTab").setAttribute("aria-pressed",second); $("panelTab").setAttribute("aria-pressed",!second);
+ if(second)replay();else draw();
+}
+buttons.forEach(b=>b.onclick=()=>{actions.push(+b.dataset.a);draw();});
+$("mode").onchange=restart; $("budget").oninput=restart; $("restart").onclick=restart;
+$("shuffle").onclick=()=>{system=(system+1+Math.floor(Math.random()*63))%64;restart();};
+$("next").onclick=()=>{actions.push(D.curves[$("budget").value][$("mode").value+"_actions"][system][actions.length]);draw();};
+$("undo").onclick=()=>{actions.pop();draw();};
+$("reveal").onclick=()=>{$("truth").hidden=!$("truth").hidden;$("reveal").textContent=$("truth").hidden?"Reveal system":"Hide system";};
+$("panelTab").onclick=()=>page(false); $("transferTab").onclick=()=>page(true);
+$("prevPair").onclick=()=>{phase--;replay();};$("nextPair").onclick=()=>{phase++;replay();};
+$("resetPair").onclick=()=>{phase=0;replay();};
+window.addEventListener("resize",()=>{if(!$("lab").hidden)chart();});restart();
+</script>
+</html>

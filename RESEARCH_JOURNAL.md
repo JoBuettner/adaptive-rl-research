@@ -246,3 +246,7 @@ Candidate 7d1e04285a12a4c5f5f0f9fe6099312a78d5819e verified on origin. Full vali
 ## 04:37 UTC · replication and analysis entry points
 
 M8 and V2 continue on CPU. Added a CLI switch invoking the same transfer.run and history.study functions with the previously specified V3 seeds and agent. The only history-study change is accepting the seed and agent loops as parameters. Wrote the M8 paired analysis and V2 sensitivity to counting each distinct directed shape once. No study population or objective changed. V3 starts after M8 to keep one JAX trainer on the machine.
+
+## M12 · 05:11 UTC · interactive decision check
+
+Generated an offline lab from the scalar census and the selected M9 replay. The teaching tools can reveal the system or change hypothetical time. They never enter the policy interface. Independently checked the browser's primitive-action planner against the exact Python solver on 1,733 compatible sets × 4 dial positions × 18 deadlines including zero. The test runs if Node.js is available. Local Chromium also reproduced all 2,880 fixed, sensor-order and adaptive traces across budgets, all published initial and post-AB action values, the manual case 8 example and the changed-order replay. Checked the layout down to 320 CSS pixels. CPU suite 82 passed and two accelerator skips. V2 and M8 still running.
