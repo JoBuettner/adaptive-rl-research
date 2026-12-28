@@ -4,6 +4,12 @@
 
 The earlier long tasks could be decomposed into independent calibration problems. On a panel the same hidden calibration appears in several instruments. The agent has to produce a combination it cannot read directly. Two dials and a small set of deterministic gates suffice. No navigation or reward for measuring.
 
+**Where to start**
+
+- [Six labels and 15 actions](#m16--a-harder-test-of-experiment-selection) for a worked example of adaptive experimentation. [The middle instrument](#m19--can-the-task-be-solved-by-concentrating-on-the-two-ends) explains why information from far away matters. [Learning check](#m21--what-did-the-learner-actually-find-out) shows where a standard policy fails.
+- [Learning for future orders](#m13--is-it-worth-learning-something-for-a-later-order) to distinguish a sacrifice today from reusing earlier evidence. [An earlier reading changes behavior](#a-matched-pair-from-a-trained-gru) illustrates what a trained agent can do.
+- [Layout recurrence](#what-is-fresh-about-a-new-seed) and [training shortcuts](#m17--when-the-layout-identifies-the-training-world) for experimental design. The M numbers identify development studies in the [journal](../RESEARCH_JOURNAL.md).
+
 ## A decision a person can check
 
 Suppose AB and BC are the only instruments. The goal is AC. Each label prefers zero or one and each instrument has a hidden AND, OR or XOR rule. At least one instrument provides absolute information, so exclude the double-XOR case. That leaves 8 calibration assignments × 8 operation pairs, all equally likely.
@@ -48,24 +54,6 @@ Each hidden setting defines the eight possible readings and a required productio
 
 [Tests](../tests/mechanism/test_panel_exact.py) replay the selected plans on the scalar hardware for all thirty conditions and check the first-action values against the independent primitive-action solver at budgets three and four. [Generator tests](../tests/mechanism/test_panel.py) cover reset and episode boundaries, unobservable rules, complete readout identifiability and solution witnesses.
 
-## M5 · how far does the evidence have to travel?
-
-Consider an agent that knows the entire truth table of every instrument touching either requested label. Give it all of this information for free. Let it pick the best possible output. How often can it succeed if it never investigates a more distant instrument?
-
-| Labels in a tree | Default mixed | Exactly two absolute references | Exactly one absolute reference |
-|---:|---:|---:|---:|
-| 3 | 100% | 100% | 100% |
-| 6 | 87.9% | 76.7% | 62.9% |
-| 8 | 85.5% | 64.4% | 52.5% |
-| 12 | 84.2% | 51.7% | 42.8% |
-| 24 | 82.5% | 38.4% | 33.9% |
-
-In a connected set of readings, an AND or OR truth table pins down two absolute settings. An XOR truth table says only whether the preferred bits agree. A component containing only XOR sensors leaves two equally likely explanations related by flipping every setting in that component. A target that depends on one such component can be guessed with probability 1/2. With two separate ambiguous components it is 1/4. The [calculation](../mechanism/panel/locality.py) averages these probabilities exactly over hidden gate assignments for each sampled graph. A separate [brute-force test](../tests/mechanism/test_local_ceiling.py) counts identical local tables.
-
-The default eight-label tree allows high local accuracy. With one hidden AND or OR the ceiling drops by 33.0 points (paired approximate 95% interval 32.1 to 33.9). Expanding visibility by one more edge raises that ceiling to 88.0%. Adding seven chords instead raises the first-neighborhood ceiling to 69.4%. This is why the **number of absolute references** is a useful difficulty control. It changes what has to be inferred without changing public wiring, operations available to the agent or reward.
-
-These are single-order, IID ceilings with zero resets. They describe the information available to a restricted observer, without charging for its experiments. They do not measure an agent's performance under a real deadline. [512 paired development layouts per condition](../results/adaptation/structure/layouts.csv) · [all sizes, graph densities and radii](../results/adaptation/structure/ceilings.csv).
-
 ## M4 · do the existing learners take advantage of the experiments?
 
 For each cell train 16 independent policies, seeds 101–116, 4,000 PPO updates of 128 trials each, retaining the final update. The only reward is one point for success. Every test uses the same canonical three-label path. The observation includes previous feedback and the current instrument display. A feedforward agent can therefore use public state to remember things. The learner studies measure difficulty and shortcuts. No model selection or algorithm search.
@@ -89,24 +77,23 @@ The models learned enough to exceed the blind 25% baseline on their main budgets
 
 [Training curves](../results/adaptation/learning/curve.csv) · [Paired greedy results](../results/adaptation/learning/rows.csv) · [Recompute](../mechanism/panel/README.md). CPU run 49m05s, 268,496,097 actions, zero resets, 964 MiB peak process RSS, one process, some diagnostics concurrent. Every greedy trajectory, including memory erasure, replayed against the scalar specification. These finite training supports are exposed development cases.
 
-## M7 · memory across genuinely different goals
+## M5 · how far does the evidence have to travel?
 
-One world now has six different orders. Each target pair is absent from the instrument list and appears only once, even under reversal. The objective, hardware and time budget refresh at each order. The hidden system stays the same. A guessed delivery, including a failed one, can itself teach the controller something. Producing the same setting over and over is insufficient.
+Consider an agent that knows the entire truth table of every instrument touching either requested label. Give it all of this information for free. Let it pick the best possible output. How often can it succeed if it never investigates a more distant instrument?
 
-| Eight labels, one absolute reference | 5 actions | 8 | 12 | 16 | 20 | 24 |
-|---|---:|---:|---:|---:|---:|---:|
-| Fixed sweep with a persistent cursor | 4.27 | 5.00 | 5.31 | 5.46 | 5.66 | 5.83 |
-| Skip predictable readings | 4.32 | 5.16 | 5.40 | 5.62 | 5.83 | 5.90 |
-| Greedy experiment selection | 4.81 | 5.28 | 5.58 | 5.66 | 5.78 | 5.86 |
-| Same greedy controller, erased between orders | 2.03 | 2.63 | 3.45 | 4.12 | 4.72 | 5.07 |
-| Greedy restricted to sensors touching the goal | 4.66 | 4.86 | 5.16 | 5.25 | 5.28 | 5.31 |
-| Delivery feedback alone | 2.50 | 2.50 | 2.50 | 2.50 | 2.50 | 2.50 |
+| Labels in a tree | Default mixed | Exactly two absolute references | Exactly one absolute reference |
+|---:|---:|---:|---:|
+| 3 | 100% | 100% | 100% |
+| 6 | 87.9% | 76.7% | 62.9% |
+| 8 | 85.5% | 64.4% | 52.5% |
+| 12 | 84.2% | 51.7% | 42.8% |
+| 24 | 82.5% | 38.4% | 33.9% |
 
-Mean total reward out of six over 128 paired development worlds in each column. The controllers know the prior. They eliminate incompatible hypotheses and make the highest-probability feasible delivery. The fixed sweep reads all instruments at 00, then 01, 11 and 10, carrying its place to the next episode. Skip omits measurements with known outcomes. Greedy favors expected immediate improvement in delivery accuracy per action, breaking ties by balance of the possible outcomes per action. The local restriction applies to each new acquisition, with prior evidence retained. All policies pay for every dial change, reading and delivery.
+In a connected set of readings, an AND or OR truth table pins down two absolute settings. An XOR truth table says only whether the preferred bits agree. A component containing only XOR sensors leaves two equally likely explanations related by flipping every setting in that component. A target that depends on one such component can be guessed with probability 1/2. With two separate ambiguous components it is 1/4. The [calculation](../mechanism/panel/locality.py) averages these probabilities exactly over hidden gate assignments for each sampled graph. A separate [brute-force test](../tests/mechanism/test_local_ceiling.py) counts identical local tables.
 
-At 12 actions per order the greedy policy earned **2.13 extra points** by retaining knowledge (paired approximate 95% interval 1.86 to 2.41). Both versions solved 59.4% on the first order. They finished at 100% and 53.9% respectively. Yet greedy gained only 0.18 points over skipping predictable readings (0.06 to 0.30), and at 20 actions it trailed that control by 0.05 (−0.14 to +0.05). Even without reading a single instrument, updating from delivery results beats the blind expectation of 1.5. At 12 actions the random legal policy scores 1.02 and the private witness scores six.
+The default eight-label tree allows high local accuracy. With one hidden AND or OR the ceiling drops by 33.0 points (paired approximate 95% interval 32.1 to 33.9). Expanding visibility by one more edge raises that ceiling to 88.0%. Adding seven chords instead raises the first-neighborhood ceiling to 69.4%. This is why the **number of absolute references** is a useful difficulty control. It changes what has to be inferred without changing public wiring, operations available to the agent or reward.
 
-This is strong evidence for the value of carrying information into a changed situation. A fairly mechanical sweep gets close to the maximum after several orders. Late success alone is weak evidence that the agent deliberately chose what to learn. [All 18 conditions and paired intervals](../results/adaptation/orders/summary.csv) · [Raw trials](../results/adaptation/orders) · [Controller](../mechanism/panel/prior.py). Seeds 100000–100127, one process, 23.6 seconds with other work running.
+These are single-order, IID ceilings with zero resets. They describe the information available to a restricted observer, without charging for its experiments. They do not measure an agent's performance under a real deadline. [512 paired development layouts per condition](../results/adaptation/structure/layouts.csv) · [all sizes, graph densities and radii](../results/adaptation/structure/ceilings.csv).
 
 ## M6 · can a fixed script explain a high score on a longer problem?
 
@@ -134,6 +121,113 @@ A subsequent check tightened the bound. A final reading leaving just one step ca
 
 [Full scalar replay audit](../results/adaptation/structure/replay.csv). Both the optimal fixed list and the post-sweep adaptive reference were executed through the public interface on every latent system, orientation and budget. All 1,216 pairs of counts matched. The check covered 1,171,456 trajectories and 14,247,735 paid actions in 26m32s on one CPU process while training ran. The policy caches values only by belief and public layout. It receives no latent index.
 
+## M14 · how often must a plan change?
+
+A stronger shortcut explains almost the entire M6 advantage. On the six-label, twenty-action path, read every sensor at 00. **Once**, after seeing all five responses, select a fixed list of follow-up experiments. Use every reading for stopping and the delivery. Allowing subsequent readings to change the experiment list adds only **30 successes out of 20,480** (0.15 percentage points).
+
+| Six-label actions | Best list chosen at start | One revision after sweep | Free choice after sweep |
+|---:|---:|---:|---:|
+| 12 | 54.06% | 59.84% | 60.06% |
+| 15 | 70.78% | 76.02% | 77.34% |
+| 17 | 78.43% | 84.26% | 85.84% |
+| 20 | 87.40% | 98.30% | 98.45% |
+| 21 | 90.00% | 100% | 100% |
+
+Both post-sweep strategies pay for the same initial tests. For each of the 32 public orientations and each possible sweep result we applied the exact M6 fixed-list method to the remaining hypotheses. Known 00 readings need never be repeated. The twenty-action lists were also replayed through the scalar environment, with 350,760 actions and exactly 20,132 successes. The lists are chosen from the **public** observation history. The control still needs substantial inference to choose and interpret them.
+
+Even the largest extra gain after the initial sweep across the four-, five- and six-label curves is only 2.15 points (five labels, 14 actions). The planned five-point test failed. The matched prefix isolates the value of revising the list again. A stronger initial strategy could use different first tests. This is a counterexample to treating high long-path reward as evidence of repeated hypothesis revision.
+
+[Every orientation and deadline](../results/adaptation/structure/two_stage.csv) · [Executable lists for six labels at twenty steps](../results/adaptation/structure/lists.csv) · [Computation and replay](../mechanism/panel/twostage.py).
+
+## M15 · changing the mix of instruments
+
+Vary the number of hidden absolute references (AND or OR) on the same path. Every other sensor is XOR. Keep the 00 sweep, endpoints, deadline and reward fixed. At the planned 14, 17 and 20 actions on four, five and six labels, **none** of the eight additional conditions gained even one percentage point from repeated revision. The test for a five-point gain failed. On six labels with two references the scores at 20 actions were 99.73% and 100%.
+
+Shorter deadlines give an informative lead. On the six-label, two-reference task, each row covers 32 orientations and all 2,560 hidden assignments per orientation.
+
+| Actions | One revision after sweep | Free choice after sweep | Extra percentage points |
+|---:|---:|---:|---:|
+| 12 | 58.77% | 62.19% | 3.43 |
+| 13 | 65.02% | 71.06% | 6.05 |
+| 14 | 71.05% | 79.30% | 8.25 |
+| 15 | 76.91% | 85.62% | 8.71 |
+| 16 | 83.00% | 91.52% | 8.52 |
+| 17 | 90.30% | 95.89% | 5.58 |
+| 18 | 95.22% | 98.36% | 3.14 |
+
+This is an **exploratory** band selected after looking at the curves. The benefit at 15 actions with one reference was only 1.33 points. The comparison holds the first five measurements fixed. It cannot rule out a better two-stage approach with another initial set. [All 1,944 orientation and budget rows](../results/adaptation/structure/depth.csv) · [Timings](../results/adaptation/structure/depth_runtime.csv) · [Code](../mechanism/panel/depth.py). One process, 40m38s, 73 MiB peak RSS.
+
+## M16 · a harder test of experiment selection
+
+**Try [the six-label, 15-action preset](../configs/panel/path_6x15.toml)** or run `python -m mechanism.panel.demo --long`. This is the strongest small case found in development for checking whether the next experiment depends on feedback. Its selection was informed by M15. It remains exposed.
+
+| Strategy | Successes out of 81,920 | Success rate | Mean readings |
+|---|---:|---:|---:|
+| Blind delivery | 20,480 | 25.00% | 0 |
+| Best fixed list for each layout | 55,552 | 67.81% | 10.08 |
+| One new list after reading every instrument at 00 | 63,008 | 76.91% | 9.95 |
+| Free experimental choices after the same sweep | 70,140 | 85.62% | 10.05 |
+
+A decision tree with a fixed first sweep beats **every fixed list of physical tests** by at least 17.81 points on average. Its advantage ranges from 16.60 to 18.67 points across the 32 orientations. The last two methods choose roughly the same number of readings, and give an 8.71-point contrast for repeated revision after a common prefix. This comparison does not bound all possible two-stage strategies. A simpler adaptive method is much weaker. Skipping predictable readings scores 62.40% and greedy acquisition 68.76%. Both trail the best fixed list at 16 actions.
+
+### An example where the next instrument changes
+
+Take an all-forward path with order AF. At 00 the readings on AB, BC, CD, DE, EF are 1, 1, 0, 0, 0. Of 2,560 possible hidden systems, 88 remain. Change X to one, read CD again and see it light. Change Y to one. The ninth action reads EF at 11. There are now six actions left.
+
+| EF result | Systems left | Best delivery without another reading | Read AB at 11 | Change Y and read DE at 10 |
+|---|---:|---:|---:|---:|
+| Dark | 52 | 16 | **39** | 25 |
+| Lit | 16 | 10 | 14 | **16** |
+
+Entries are achievable wins with optimal play after the indicated choice. An EF light makes paying for a dial change worthwhile. This history occurs on 68 of the 2,560 systems for this orientation and reference policy. The [worked pair](../mechanism/panel/demo.py) illustrates the two branches. Both finish successfully, with different final deliveries. Neither world is revealed to the policy.
+
+The fixed optimum uses the M6 proof with two absolute instruments and the full 15-action budget. We also replayed all three reference strategies through the scalar environment, 245,760 trajectories and 3,471,762 paid steps. All scores matched. Fixed enumeration took 32m14s and scalar verification 38m05s, one CPU process each, overlapping other studies. [All fixed bounds and scripts](../results/adaptation/frontier/bounds.csv) · [Paired masks, readings and costs](../results/adaptation/frontier/replay.csv) · [Replay timing](../results/adaptation/frontier/timing.csv) · [Reproduction](../mechanism/panel/README.md#strong-controls-on-the-shorter-six-label-path).
+
+## M19 · can the task be solved by concentrating on the two ends?
+
+In the six-label, 15-action task, allow an optimal controller to use all instruments **except CD**, the one in the middle. It can select experiments adaptively from step one, with all 15 actions available. It still knows there are two absolute references and that one of them may be CD. It achieves **69.01%**. The unrestricted post-sweep reference achieves **85.62%**, a 16.61-point advantage ranging from 15.51 to 17.42 points over orientations.
+
+There is a short explanation for the ceiling. Removing CD separates ABC from DEF. Among ten equally likely ways to place two absolute references, only four put one in each visible half. For the other six placements, one side has only XOR measurements. Flipping all three preferred bits in that half changes the required delivery and leaves every observable instrument reading unchanged. A blind guess for that endpoint is correct half the time. Even with **all remaining truth tables for free**, the best success rate is 4/10 + 6/10 × 1/2 = **70%**. This assumes IID calibrations, one order, zero resets and no other source of information.
+
+| Actions | Best without CD | Adaptive after full sweep |
+|---:|---:|---:|
+| 10 | 51.30% | 49.24% |
+| 12 | 59.00% | 62.19% |
+| 15 | 69.01% | 85.62% |
+| 17 | 70.00% | 95.89% |
+
+At short deadlines a required sweep can waste time. The comparison is conservative because only the full controller has to begin with the sweep. The result establishes a ceiling for policies that ignore the middle entirely. Other strategies could use it once, and the calculation makes no claim about neural representations.
+
+The restricted recurrence branches on every useful measurement and every reachable final guess. All 16 orientations of accessible edges were enumerated. Changing the missing edge's direction cannot change a permitted sensor reading or delivery. All 40,960 restricted paths at 15 actions replayed in the scalar model (578,155 actions). One process, 34m49s, 1.43 GiB peak RSS. [All counts and times](../results/adaptation/frontier/middle.csv) · [Calculation](../mechanism/panel/middle.py).
+
+## M21 · what did the learner actually find out?
+
+On the [15-action preset](../configs/panel/path_6x15.toml), the GRU achieved **26.89%** on 1,024 IID draws. The fit margin is ±3.85 percentage points, the draw margin ±1.64. Blind guessing gives 25%. Erasing memory at every action reduced success to 10.05%. Losing memory can disrupt the mechanics of acting. The large drop by itself says little about the value of the information collected.
+
+| Same 1,024 systems | Win rate | GRU minus comparison in percentage points | Fit margin | Draw margin |
+|---|---:|---:|---:|---:|
+| Erase every step | 10.05% | +16.85 | 7.62 | 1.14 |
+| Best fixed list for each layout | 68.75% | −41.86 | 3.85 | 3.12 |
+| One revision after sweep | 78.03% | −51.14 | 3.85 | 2.86 |
+| Adaptive after sweep | 86.13% | −59.24 | 3.85 | 2.58 |
+
+These are matched samples from the exposed M16 population. Margins are approximate 95% half-widths across eight paired fits (t) or across draws after averaging fits (normal). The fitted policy clears the five-point erasure criterion and misses the ten-point improvement over blind. The three analytical controls use the exact M16 decisions, with their recorded wins indexed at the same sampled systems.
+
+### Is the failure in collecting or using information?
+
+For each public trajectory count all hidden explanations still possible just after the final reading. Do not use the success signal. The share agreeing with the actual guess estimates its success probability conditional on the readings. The largest share for any still reachable delivery gives the best chance if a perfect decoder takes over. Allow free final dial changes for a further diagnostic of the information content alone.
+
+| Policy | Mean readings | Already predictable | Trials reading CD | Chosen answer | Best feasible answer | Best with free final moves |
+|---|---:|---:|---:|---:|---:|---:|
+| GRU | 3.48 | 1.81 | 5.77% | 27.95% | 29.93% | 31.76% |
+| Greedy information control | 9.21 | 0 | 100% | 68.38% | 68.38% | 69.02% |
+
+Six of eight fits never read the middle instrument in evaluation. The other two did so in 4.8% and 41.4% of trials. Every GRU trajectory contained a reading, yet 52% of all those readings had outcomes already determined by earlier ones. Even granting free final moves, the information collected supports just 31.76% (fit margin 1.57 points, draw margin 0.12). Changing how the last answer is decoded cannot close the gap. This comparison permits no additional measurements. The chosen-answer probabilities and the observed win rates differ slightly due to sampling. The control won 68.16% of these draws.
+
+Train with independent new private assignments on each sampled layout, batch 128, PPO updates 4,000, seeds 101–108. Mean sampled training success rose from 24.96% in the first 500 updates to 30.07% in the last 500. Use final greedy policies on seeds 81000–82023. The trace diagnostic was added after looking at the first fit. All draws and fits retained. Wall time 14m00s on one CPU core with M18 active, 19,170,902 training and 151,697 evaluation actions, no resets, peak process RSS 738 MiB. Every evaluation trace replayed in the scalar model.
+
+[Win masks and training summaries](../results/adaptation/frontier/learning.csv) · [Per-trajectory evidence counts](../results/adaptation/frontier/readout.csv) · [Diagnostic](../mechanism/panel/readout.py) · [Reproduction](../mechanism/panel/README.md#learning-check-on-the-15-action-preset).
+
 ## M10 · when does retrying replace probing?
 
 A retry clears the hardware, consumes one action and keeps both the order and hidden rules. It is different from receiving a new order. The optimal retry-only controller uses feedback from failed production attempts but cannot read instruments. The full controller can read even after a failure, and can reset before a failure to restore both dials in one action.
@@ -151,6 +245,58 @@ A retry clears the hardware, consumes one action and keeps both the order and hi
 Counts out of 64 mixed systems. The last two columns force only the first action and then allow optimal adaptive play. At four actions with one reset, trying to deliver immediately beats measuring. At six the preference reverses. At nine with one reset, readings are still worth 27/64 or 42.2 points over the best retry strategy. With two resets that falls to 17.2 points. Three resets and eleven actions let a blind script try all four settings. Keep resets disabled for the main acquisition test, and vary their allowance separately to study recovery.
 
 [All reset counts and budgets](../results/adaptation/panel/retry.csv) · [Calculation](../mechanism/panel/retry.py) · [Tests](../tests/mechanism/test_retry.py). The dynamic program adds remaining resets and latch damage to the usual observation history. A wrong production attempt removes the proposed target from the posterior. All calculated wins replay in the scalar model for both controllers.
+
+## M7 · memory across genuinely different goals
+
+One world now has six different orders. Each target pair is absent from the instrument list and appears only once, even under reversal. The objective, hardware and time budget refresh at each order. The hidden system stays the same. A guessed delivery, including a failed one, can itself teach the controller something. Producing the same setting over and over is insufficient.
+
+| Eight labels, one absolute reference | 5 actions | 8 | 12 | 16 | 20 | 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed sweep with a persistent cursor | 4.27 | 5.00 | 5.31 | 5.46 | 5.66 | 5.83 |
+| Skip predictable readings | 4.32 | 5.16 | 5.40 | 5.62 | 5.83 | 5.90 |
+| Greedy experiment selection | 4.81 | 5.28 | 5.58 | 5.66 | 5.78 | 5.86 |
+| Same greedy controller, erased between orders | 2.03 | 2.63 | 3.45 | 4.12 | 4.72 | 5.07 |
+| Greedy restricted to sensors touching the goal | 4.66 | 4.86 | 5.16 | 5.25 | 5.28 | 5.31 |
+| Delivery feedback alone | 2.50 | 2.50 | 2.50 | 2.50 | 2.50 | 2.50 |
+
+Mean total reward out of six over 128 paired development worlds in each column. The controllers know the prior. They eliminate incompatible hypotheses and make the highest-probability feasible delivery. The fixed sweep reads all instruments at 00, then 01, 11 and 10, carrying its place to the next episode. Skip omits measurements with known outcomes. Greedy favors expected immediate improvement in delivery accuracy per action, breaking ties by balance of the possible outcomes per action. The local restriction applies to each new acquisition, with prior evidence retained. All policies pay for every dial change, reading and delivery.
+
+At 12 actions per order the greedy policy earned **2.13 extra points** by retaining knowledge (paired approximate 95% interval 1.86 to 2.41). Both versions solved 59.4% on the first order. They finished at 100% and 53.9% respectively. Yet greedy gained only 0.18 points over skipping predictable readings (0.06 to 0.30), and at 20 actions it trailed that control by 0.05 (−0.14 to +0.05). Even without reading a single instrument, updating from delivery results beats the blind expectation of 1.5. At 12 actions the random legal policy scores 1.02 and the private witness scores six.
+
+This is strong evidence for the value of carrying information into a changed situation. A fairly mechanical sweep gets close to the maximum after several orders. Late success alone is weak evidence that the agent deliberately chose what to learn. [All 18 conditions and paired intervals](../results/adaptation/orders/summary.csv) · [Raw trials](../results/adaptation/orders) · [Controller](../mechanism/panel/prior.py). Seeds 100000–100127, one process, 23.6 seconds with other work running.
+
+## M13 · is it worth learning something for a later order?
+
+Carrying evidence is useful. A stricter question is whether an agent should ever accept a **lower chance of success now** to get that evidence. The answer on the four-label path is yes, but rarely enough to change the average appreciably.
+
+Try an order for AC on the path AB, BC, CD with one absolute reference. Three actions per order. Suppose a first reading of BC at 00 stays dark, leaving 48 possible systems, half the support. With two actions left and no later order, change Y to one and produce 01. This solves 14/48. With two further orders after AC, there are 96 equally likely continuations, including both possible future request sequences. Compare two strategies conditional on the same reading.
+
+| Next action | Current wins | Future wins | Total |
+|---|---:|---:|---:|
+| Set Y to one and deliver | 28 | 119 | 147 |
+| Read CD, then deliver 00 | 20 | 128 | 148 |
+
+The extra experiment costs eight early wins and earns nine later ones. CD is useful even though D is absent from the current goal. This decision occurs with probability 1/6 if a policy always starts AC with BC. Another optimal plan starts with CD. The conditional opportunity alone does not force any particular first action.
+
+### How large is the benefit over all trials?
+
+Compare three **optimal** policies. Plan maximizes total reward, favoring current success on ties. First insists on maximizing immediate success on the first order, with the highest possible trial total subject to that constraint. Each applies the same requirement at every order, granting the best future among tied immediate choices. These controls can remember everything, change their experiments and plan for the future on ties.
+
+| Family | Orders | Actions each | Trials | Plan wins | First | Each | Gain per trial over Each |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Clean | 3 | 3 | 96 | 175 | 175 | 174 | 0.0104 |
+| Clean | 3 | 6 | 96 | 262 | 262 | 262 | 0 |
+| One reference | 2 | 7 | 576 | 850 | 848 | 848 | 0.0035 |
+| One reference | 3 | 3 | 576 | 905 | 899 | 897 | 0.0139 |
+| One reference | 3 | 4 | 576 | 1,094 | 1,094 | 1,093 | 0.0017 |
+| One reference | 3 | 6 | 576 | 1,362 | 1,362 | 1,362 | 0 |
+| One reference | 3 | 7 | 576 | 1,426 | 1,424 | 1,424 | 0.0035 |
+
+These are all positive contrasts and the two M8 training settings. At every other combination of two or three orders and three to nine actions the gap is zero. All 28 miss the 0.05-point development target. The M8 settings are useful for measuring **reuse**. Immediate sacrifice is unnecessary there. A zero gap still allows future knowledge to influence tie breaking.
+
+Exact uniform census of the ordered requests AC, AD and BD without replacement and all compatible latent systems. The solver sums over unseen future requests only at boundaries. Every experiment, failed or successful delivery and final-step reading updates the compatible set. Shortest dial moves suffice between triggers. Waiting without information can be replaced by an attempt at production. The search bounds each decision by its best possible immediate score plus perfect future success. All 28,224 trial replays (308,982 actions) matched the scalar model. A separate primitive-action calculation agreed on short tasks including the 905 vs 897 contrast. These are exposed finite populations. No sampling intervals apply.
+
+[Raw trial masks](../results/adaptation/invest/trials.csv) · [Timings](../results/adaptation/invest/timing.csv) · [Solver](../mechanism/panel/invest.py) · [Tests](../tests/mechanism/test_panel_invest.py).
 
 ## M8 · do the learned policies transfer to another request?
 
@@ -215,101 +361,6 @@ Counts of evaluation draws with at least one match in training. The indexed comp
 
 The four-label random condition checks generalization within a small set of recurring structures. The eight-label condition gives a much stronger test of new wiring, although 219/256 draws reuse the same indexed bit vector as a training trial. V2 first-order enumeration covers every hidden assignment on its sampled layouts, so zero sampled full-system matches does not imply disjoint enumerated support. [Audit table](../results/adaptation/transfer/overlap.csv) · [Code](../mechanism/panel/overlap.py) · [Cross-check by enumerating relabelings](../tests/mechanism/test_panel_overlap.py).
 
-## M13 · is it worth learning something for a later order?
-
-Carrying evidence is useful. A stricter question is whether an agent should ever accept a **lower chance of success now** to get that evidence. The answer on the four-label path is yes, but rarely enough to change the average appreciably.
-
-Try an order for AC on the path AB, BC, CD with one absolute reference. Three actions per order. Suppose a first reading of BC at 00 stays dark, leaving 48 possible systems, half the support. With two actions left and no later order, change Y to one and produce 01. This solves 14/48. With two further orders after AC, there are 96 equally likely continuations, including both possible future request sequences. Compare two strategies conditional on the same reading.
-
-| Next action | Current wins | Future wins | Total |
-|---|---:|---:|---:|
-| Set Y to one and deliver | 28 | 119 | 147 |
-| Read CD, then deliver 00 | 20 | 128 | 148 |
-
-The extra experiment costs eight early wins and earns nine later ones. CD is useful even though D is absent from the current goal. This decision occurs with probability 1/6 if a policy always starts AC with BC. Another optimal plan starts with CD. The conditional opportunity alone does not force any particular first action.
-
-### How large is the benefit over all trials?
-
-Compare three **optimal** policies. Plan maximizes total reward, favoring current success on ties. First insists on maximizing immediate success on the first order, with the highest possible trial total subject to that constraint. Each applies the same requirement at every order, granting the best future among tied immediate choices. These controls can remember everything, change their experiments and plan for the future on ties.
-
-| Family | Orders | Actions each | Trials | Plan wins | First | Each | Gain per trial over Each |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Clean | 3 | 3 | 96 | 175 | 175 | 174 | 0.0104 |
-| Clean | 3 | 6 | 96 | 262 | 262 | 262 | 0 |
-| One reference | 2 | 7 | 576 | 850 | 848 | 848 | 0.0035 |
-| One reference | 3 | 3 | 576 | 905 | 899 | 897 | 0.0139 |
-| One reference | 3 | 4 | 576 | 1,094 | 1,094 | 1,093 | 0.0017 |
-| One reference | 3 | 6 | 576 | 1,362 | 1,362 | 1,362 | 0 |
-| One reference | 3 | 7 | 576 | 1,426 | 1,424 | 1,424 | 0.0035 |
-
-These are all positive contrasts and the two M8 training settings. At every other combination of two or three orders and three to nine actions the gap is zero. All 28 miss the 0.05-point development target. The M8 settings are useful for measuring **reuse**. Immediate sacrifice is unnecessary there. A zero gap still allows future knowledge to influence tie breaking.
-
-Exact uniform census of the ordered requests AC, AD and BD without replacement and all compatible latent systems. The solver sums over unseen future requests only at boundaries. Every experiment, failed or successful delivery and final-step reading updates the compatible set. Shortest dial moves suffice between triggers. Waiting without information can be replaced by an attempt at production. The search bounds each decision by its best possible immediate score plus perfect future success. All 28,224 trial replays (308,982 actions) matched the scalar model. A separate primitive-action calculation agreed on short tasks including the 905 vs 897 contrast. These are exposed finite populations. No sampling intervals apply.
-
-[Raw trial masks](../results/adaptation/invest/trials.csv) · [Timings](../results/adaptation/invest/timing.csv) · [Solver](../mechanism/panel/invest.py) · [Tests](../tests/mechanism/test_panel_invest.py).
-
-## M14 · how often must a plan change?
-
-A stronger shortcut explains almost the entire M6 advantage. On the six-label, twenty-action path, read every sensor at 00. **Once**, after seeing all five responses, select a fixed list of follow-up experiments. Use every reading for stopping and the delivery. Allowing subsequent readings to change the experiment list adds only **30 successes out of 20,480** (0.15 percentage points).
-
-| Six-label actions | Best list chosen at start | One revision after sweep | Free choice after sweep |
-|---:|---:|---:|---:|
-| 12 | 54.06% | 59.84% | 60.06% |
-| 15 | 70.78% | 76.02% | 77.34% |
-| 17 | 78.43% | 84.26% | 85.84% |
-| 20 | 87.40% | 98.30% | 98.45% |
-| 21 | 90.00% | 100% | 100% |
-
-Both post-sweep strategies pay for the same initial tests. For each of the 32 public orientations and each possible sweep result we applied the exact M6 fixed-list method to the remaining hypotheses. Known 00 readings need never be repeated. The twenty-action lists were also replayed through the scalar environment, with 350,760 actions and exactly 20,132 successes. The lists are chosen from the **public** observation history. The control still needs substantial inference to choose and interpret them.
-
-Even the largest extra gain after the initial sweep across the four-, five- and six-label curves is only 2.15 points (five labels, 14 actions). The planned five-point test failed. The matched prefix isolates the value of revising the list again. A stronger initial strategy could use different first tests. This is a counterexample to treating high long-path reward as evidence of repeated hypothesis revision.
-
-[Every orientation and deadline](../results/adaptation/structure/two_stage.csv) · [Executable lists for six labels at twenty steps](../results/adaptation/structure/lists.csv) · [Computation and replay](../mechanism/panel/twostage.py).
-
-## M15 · changing the mix of instruments
-
-Vary the number of hidden absolute references (AND or OR) on the same path. Every other sensor is XOR. Keep the 00 sweep, endpoints, deadline and reward fixed. At the planned 14, 17 and 20 actions on four, five and six labels, **none** of the eight additional conditions gained even one percentage point from repeated revision. The test for a five-point gain failed. On six labels with two references the scores at 20 actions were 99.73% and 100%.
-
-Shorter deadlines give an informative lead. On the six-label, two-reference task, each row covers 32 orientations and all 2,560 hidden assignments per orientation.
-
-| Actions | One revision after sweep | Free choice after sweep | Extra percentage points |
-|---:|---:|---:|---:|
-| 12 | 58.77% | 62.19% | 3.43 |
-| 13 | 65.02% | 71.06% | 6.05 |
-| 14 | 71.05% | 79.30% | 8.25 |
-| 15 | 76.91% | 85.62% | 8.71 |
-| 16 | 83.00% | 91.52% | 8.52 |
-| 17 | 90.30% | 95.89% | 5.58 |
-| 18 | 95.22% | 98.36% | 3.14 |
-
-This is an **exploratory** band selected after looking at the curves. The benefit at 15 actions with one reference was only 1.33 points. The comparison holds the first five measurements fixed. It cannot rule out a better two-stage approach with another initial set. [All 1,944 orientation and budget rows](../results/adaptation/structure/depth.csv) · [Timings](../results/adaptation/structure/depth_runtime.csv) · [Code](../mechanism/panel/depth.py). One process, 40m38s, 73 MiB peak RSS.
-
-## M16 · a harder test of experiment selection
-
-**Try [the six-label, 15-action preset](../configs/panel/path_6x15.toml)** or run `python -m mechanism.panel.demo --long`. This is the strongest small case found in development for checking whether the next experiment depends on feedback. Its selection was informed by M15. It remains exposed.
-
-| Strategy | Successes out of 81,920 | Success rate | Mean readings |
-|---|---:|---:|---:|
-| Blind delivery | 20,480 | 25.00% | 0 |
-| Best fixed list for each layout | 55,552 | 67.81% | 10.08 |
-| One new list after reading every instrument at 00 | 63,008 | 76.91% | 9.95 |
-| Free experimental choices after the same sweep | 70,140 | 85.62% | 10.05 |
-
-A decision tree with a fixed first sweep beats **every fixed list of physical tests** by at least 17.81 points on average. Its advantage ranges from 16.60 to 18.67 points across the 32 orientations. The last two methods choose roughly the same number of readings, and give an 8.71-point contrast for repeated revision after a common prefix. This comparison does not bound all possible two-stage strategies. A simpler adaptive method is much weaker. Skipping predictable readings scores 62.40% and greedy acquisition 68.76%. Both trail the best fixed list at 16 actions.
-
-### An example where the next instrument changes
-
-Take an all-forward path with order AF. At 00 the readings on AB, BC, CD, DE, EF are 1, 1, 0, 0, 0. Of 2,560 possible hidden systems, 88 remain. Change X to one, read CD again and see it light. Change Y to one. The ninth action reads EF at 11. There are now six actions left.
-
-| EF result | Systems left | Best delivery without another reading | Read AB at 11 | Change Y and read DE at 10 |
-|---|---:|---:|---:|---:|
-| Dark | 52 | 16 | **39** | 25 |
-| Lit | 16 | 10 | 14 | **16** |
-
-Entries are achievable wins with optimal play after the indicated choice. An EF light makes paying for a dial change worthwhile. This history occurs on 68 of the 2,560 systems for this orientation and reference policy. The [worked pair](../mechanism/panel/demo.py) illustrates the two branches. Both finish successfully, with different final deliveries. Neither world is revealed to the policy.
-
-The fixed optimum uses the M6 proof with two absolute instruments and the full 15-action budget. We also replayed all three reference strategies through the scalar environment, 245,760 trajectories and 3,471,762 paid steps. All scores matched. Fixed enumeration took 32m14s and scalar verification 38m05s, one CPU process each, overlapping other studies. [All fixed bounds and scripts](../results/adaptation/frontier/bounds.csv) · [Paired masks, readings and costs](../results/adaptation/frontier/replay.csv) · [Replay timing](../results/adaptation/frontier/timing.csv) · [Reproduction](../mechanism/panel/README.md#strong-controls-on-the-shorter-six-label-path).
-
 ## M17 · when the layout identifies the training world
 
 Reevaluate the 48 M8 random-tree checkpoints greedily on the original 512 training trials. Keep the public wiring, goal sequence and deadlines identical. First redraw all private factors independently. Separately complement every preferred bit with sensor types unchanged. In a valid training distribution the initial layout alone should give no clue about the required settings. In a finite bank a distinctive layout can identify a particular answer.
@@ -324,20 +375,3 @@ Reevaluate the 48 M8 random-tree checkpoints greedily on the original 512 traini
 All four declines exceed .10 per order. The new-rule scores are close to blind guessing. Complementing the hidden bits makes the familiar answers systematically wrong, and all four policies do worse than blind. Repeating the original fresh-bank evaluation reproduced every M8 mask. This supports a strong dependence on training-specific associations. It does not distinguish exact memorization from interpolation using features of the layout. The same observation space can expose different evidence **after** the first action.
 
 The paired margins are approximate 95% half-widths, separately across 12 fits and across training trials. The latter describe variability within the fitted bank. They are not out-of-sample guarantees. No retraining. [All masks](../results/adaptation/transfer/bank.csv) · [Intervention](../mechanism/panel/banks.py). One CPU core, 2m21s, 575 MiB peak process RSS, 1,312,545 actions, no resets.
-
-## M19 · can the task be solved by concentrating on the two ends?
-
-In the six-label, 15-action task, allow an optimal controller to use all instruments **except CD**, the one in the middle. It can select experiments adaptively from step one, with all 15 actions available. It still knows there are two absolute references and that one of them may be CD. It achieves **69.01%**. The unrestricted post-sweep reference achieves **85.62%**, a 16.61-point advantage ranging from 15.51 to 17.42 points over orientations.
-
-There is a short explanation for the ceiling. Removing CD separates ABC from DEF. Among ten equally likely ways to place two absolute references, only four put one in each visible half. For the other six placements, one side has only XOR measurements. Flipping all three preferred bits in that half changes the required delivery and leaves every observable instrument reading unchanged. A blind guess for that endpoint is correct half the time. Even with **all remaining truth tables for free**, the best success rate is 4/10 + 6/10 × 1/2 = **70%**. This assumes IID calibrations, one order, zero resets and no other source of information.
-
-| Actions | Best without CD | Adaptive after full sweep |
-|---:|---:|---:|
-| 10 | 51.30% | 49.24% |
-| 12 | 59.00% | 62.19% |
-| 15 | 69.01% | 85.62% |
-| 17 | 70.00% | 95.89% |
-
-At short deadlines a required sweep can waste time. The comparison is conservative because only the full controller has to begin with the sweep. The result establishes a ceiling for policies that ignore the middle entirely. Other strategies could use it once, and the calculation makes no claim about neural representations.
-
-The restricted recurrence branches on every useful measurement and every reachable final guess. All 16 orientations of accessible edges were enumerated. Changing the missing edge's direction cannot change a permitted sensor reading or delivery. All 40,960 restricted paths at 15 actions replayed in the scalar model (578,155 actions). One process, 34m49s, 1.43 GiB peak RSS. [All counts and times](../results/adaptation/frontier/middle.csv) · [Calculation](../mechanism/panel/middle.py).

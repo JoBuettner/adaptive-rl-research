@@ -240,3 +240,24 @@ Rows in middle.csv use x for the inaccessible edge's direction. Each h column co
 ## Learning check on the 15-action preset
 
 Run `python -m mechanism.panel.fit_path --root scratch/path-fits --out scratch/path-learning.csv` for the eight-seed M21 study or pass only `--out results/adaptation/frontier/learning.csv` to summarize a completed study. These are standard panel.run calls at 4,000 updates with redraw. Success masks are in order of seeds 81000–82023. The three matched analytical controls come from the complete M16 replay.
+
+### Did the readings contain enough information?
+
+For any completed single-order trial with IID calibrations, a known gate prior and no retries, pass its initial observation and public events to `mechanism.panel.readout.audit`. For example, after setup run this from the repository root in Python.
+
+```python
+from mechanism.panel.core import Config, generate, initialize, observe
+from mechanism.panel.play import play
+from mechanism.panel.prior import controller
+from mechanism.panel.readout import audit
+
+config = Config(6, 15, mixed=True, anchors=2, topology="path")
+trial = generate(config, 81000)
+initial = observe(trial, initialize(trial))
+events = play(trial, controller, mode="greedy", anchors=2)
+print(audit(initial, events, anchors=2))
+```
+
+Pass `mixed=False` for clean gates. The diagnostic ignores production feedback. Divide each of the last three counts by `compatible`, the number of systems consistent with the readings. The result gives the probability of success for the delivered answer (`chosen`, zero on timeout), the best answer reachable from the instant of the final measurement (`feasible`), and the best answer given unlimited time for final dial changes (`free`). With no measurements, use time zero. Only the original trial score counts as reward. Use this to distinguish lack of evidence, running out of time, and mistakes when using the evidence. A predictable reading is one for which all remaining hypotheses already agree.
+
+Run `python -m mechanism.panel.readout --root scratch/path-fits --out scratch/readout.csv` after the M21 fits. Pass just `--out results/adaptation/frontier/readout.csv` to summarize the archived counts. In this preset sensor bit 2 (value 4) denotes the middle instrument. Draw zero is seed 81000.

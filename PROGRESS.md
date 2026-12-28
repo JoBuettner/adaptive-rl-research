@@ -105,3 +105,5 @@ To inspect any milestone without moving the branch, use a separate worktree, for
 - 07:43 UTC. Previously verified 6231dcc. M18, M19 and the clean-clone reproduction are active. Inspect scratch/adapt/m18.log, m19.log and repro_*.log. M20 uses python -m mechanism.panel.banks --instruments --root scratch/adapt/m8 --out results/adaptation/transfer/instruments.csv and the same command with scratch/adapt/m18 and results/adaptation/redraw/instruments.csv after all fits. Time the isolated CPU runs after the other jobs. Deadline 09:50:08 UTC.
 
 - 08:17 UTC. Previously verified 85e91e7. M19 and the M8 instrument substitution results complete. M21 active in scratch/adapt/m21.log alongside M18. M20 still needs the M18 checkpoints after training. Then run isolated timing, final report and clean verification. Deadline 09:50:08 UTC.
+
+- 08:29 UTC. Previously verified 2e0f37b. [M21](reports/panel.md#m21--what-did-the-learner-actually-find-out) and trace diagnostic complete. M18 remains active. Run the M20 instrument audit on its checkpoints, then measure isolated CPU performance. The closing half hour begins at 09:20 UTC.

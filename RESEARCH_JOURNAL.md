@@ -338,3 +338,11 @@ M21 checks whether the existing GRU uses the task signal in the retrospective M1
 ## 08:16 UTC · M19 and M21
 
 M19 completed in 34m49s. Best without CD 69.01% against 85.62% with the sweep and free choice thereafter. The unrestricted-time analytical ceiling of 70% without CD agrees with the exact result from 17 actions onward. Public replay verified all restricted trajectories at 15. M21 began at 08:14:24 on a single spare CPU core. Checked that every sampled fixed-reference outcome matches scalar replay and checked both adaptive controls at four sample indices spanning the bank.
+
+## 08:21 UTC · M21 follow-up on acquisition versus use
+
+The first of eight fits achieved about .25 on evaluation. A single success rate cannot say whether the policy measured anything informative. Add an exploratory public-trace diagnostic to the existing check, without more training. For each greedy trajectory count readings, readings whose outcome was already certain and use of the middle instrument. Under the public IID prior measure the posterior mass on the agent's delivered answer, on the most likely answer reachable immediately after the final reading, and on the most likely answer with unlimited final dial moves. If there are no readings use the initial state. Include timeouts as zero for actual delivery. Contrast with the same diagnostic for the simple greedy information control. These are measurements of the available evidence and the cost of executing a final answer. They do not measure intent. Use all 1,024 development draws, preserve exact per-draw counts and cross-check on a full tiny census.
+
+## 08:29 UTC · M21 complete
+
+From the 2e0f37b fit wrapper, training and paired evaluations finished at 08:28:25 UTC in 840 seconds. All eight fits and every requested draw recorded. 26.89% mean success, 10.05% after erasure, 25% blind. Even with free final dial moves the public histories support only 31.76% for an optimal decoder. Six fits never read the middle. Confirmed every saved reading total and win mask against the public-trace audit. The tiny exhaustive test checks the conditional probabilities against actual wins. Added a deadline chart derived directly from M15, M16 and M19. M18 has two fits remaining.
