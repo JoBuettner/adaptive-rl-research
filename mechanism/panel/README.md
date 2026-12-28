@@ -118,3 +118,16 @@ After the M8 fits, run `python -m mechanism.panel.history --root scratch/transfe
 Use `configs/panel/long_path.toml` for six labels, twenty actions and one hidden absolute reference. Each edge has a random direction. The public goal is always the two endpoints. This is the same distribution as the six-label path census in expectation. Run `python -m mechanism.panel.run --config configs/panel/long_path.toml --updates 100 --out scratch/six-label`. The training and evaluation banks sample this distribution, with possible repeats. Use `topology = "path"` only for a single endpoint order without chords. The default tree mode samples orders from unused pairs.
 
 Run `python -m mechanism.panel.retry > scratch/retry.csv` for a 120-condition reset census. A physical reset consumes one action and one retry. It never advances to a new order. For experiments, add `resets = 1` to a copy of a configuration. The exact reference in retry.py applies to the canonical single-order diagnostic. The multi-order public controls in prior.py assume zero resets.
+
+## Locked validation
+
+See the [sampling plan](../../reports/panel-validation.md). Run V2 with fresh output directories. The command evaluates the full first-order prior for each sampled graph. This is intentionally expensive.
+
+```bash
+python -m mechanism.panel.validation --smoke --root scratch/v2smoke --out scratch/v2check
+python -m mechanism.panel.validation --root scratch/v2blocks --out scratch/v2
+python -m mechanism.panel.results scratch/v2
+python -m mechanism.panel.history --replicate --root scratch/v3fits --out scratch/v3
+```
+
+The V3 switch invokes exactly the M8 training and M9 history routines with fresh GRU seeds 301–316 and saves a separate history.csv. Without `--replicate`, passing only `--out` reads an existing history file. Run `python -m mechanism.panel.results scratch/transfer-results` after the M8 learner command to compute paired seed effects, and paired world effects where worlds were sampled. The two sources of variation are reported separately.

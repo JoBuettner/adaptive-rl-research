@@ -238,3 +238,11 @@ The original sweep treats public sensor indices as a meaningful order. Before fr
 ## Validation lock · 04:10 UTC
 
 The comparator smoke and runtime checks used seeds 120000–120003. Two twelve-label twenty-action pilot layouts took 6.3 and 9.6 seconds to score the library. One-step greedy won on those two, with no inferential claim. Eight focused tests including brute force on all 96 systems of a small graph passed. Lock V2 graphs and V3 training-seed replication in reports/panel-validation.md before running. Keep all earlier evidence as development.
+
+## V2 start · 04:10:17 UTC
+
+Candidate 7d1e04285a12a4c5f5f0f9fe6099312a78d5819e verified on origin. Full validation begins on its first fresh layout. Use the same candidate for V3. V2 one process and existing M8 one process share this CPU.
+
+## 04:37 UTC · replication and analysis entry points
+
+M8 and V2 continue on CPU. Added a CLI switch invoking the same transfer.run and history.study functions with the previously specified V3 seeds and agent. The only history-study change is accepting the seed and agent loops as parameters. Wrote the M8 paired analysis and V2 sensitivity to counting each distinct directed shape once. No study population or objective changed. V3 starts after M8 to keep one JAX trainer on the machine.

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 from collections import Counter, defaultdict
 from dataclasses import replace
 from pathlib import Path
@@ -11,7 +12,7 @@ import numpy as np
 
 from mechanism.panel.core import build, initialize, step
 from mechanism.panel.run import greedy, load
-from mechanism.panel.transfer import SEEDS, TASKS, encode, trials
+from mechanism.panel.transfer import SEEDS, TASKS, encode, run, trials
 
 MODES = ("same", "novel", "irrelevant", "shared")
 
@@ -105,13 +106,13 @@ def diagnose(data, rewards, traces):
     return result
 
 
-def study(root, out):
+def study(root, out, *, seeds=SEEDS, agents=("gru", "mlp")):
     out.mkdir(exist_ok=True, parents=True)
     records = []
     for task in ("clean", "anchor"):
         data = list(variants(task))
-        for agent in ("gru", "mlp"):
-            for seed in SEEDS:
+        for agent in agents:
+            for seed in seeds:
                 folder = root / f"{task}-{agent}-{seed}"
                 c, cfg, state, _, updates, split = load(folder)
                 assert (c, cfg.agent, cfg.seed, updates, split) == (
@@ -156,7 +157,8 @@ def summarize(path):
         for r in csv.DictReader(f):
             groups[r["task"], r["agent"]].append(r)
     for name, rows in groups.items():
-        assert len(rows) == 12
+        n = len(rows)
+        critical = {12: 2.201, 16: 2.131}[n]
         values = [float(r["delta"]) for r in rows]
         print(
             *name,
@@ -168,7 +170,7 @@ def summarize(path):
         matched = sum(int(r["matched_last"]) for r in rows)
         print(
             "half_width",
-            2.201 * stdev(values) / 12**0.5,
+            critical * stdev(values) / n**0.5,
             "matched",
             matched,
             "difference",
@@ -178,11 +180,46 @@ def summarize(path):
         )
 
 
+def replicate(root, out):
+    """Run the preregistered V3 replication with unchanged M8 and M9 methods."""
+    seeds = range(301, 317)
+    out.mkdir(exist_ok=True, parents=True)
+    for task in ("clean", "anchor"):
+        run(root, task, "gru", seeds)
+    study(root, out, seeds=seeds, agents=("gru",))
+    with (out / "runs.csv").open("w") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["task", "seed", "updates", "steps", "wall_s", "peak_kib"])
+        for task in ("clean", "anchor"):
+            for seed in seeds:
+                r = json.loads((root / f"{task}-gru-{seed}" / "run.json").read_text())
+                writer.writerow(
+                    [
+                        task,
+                        seed,
+                        r["updates"],
+                        sum(x["steps"] for x in r["curve"]),
+                        r["wall_s"],
+                        r["peak_kib"],
+                    ]
+                )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--replicate", action="store_true", help="Train the 32 V3 fits from scratch"
+    )
     args = p.parse_args()
-    if args.root:
+    if args.replicate:
+        if not args.root:
+            p.error("--replicate requires a checkpoint root")
+        import jax
+
+        with jax.default_device(jax.devices("cpu")[0]):
+            replicate(args.root, args.out)
+    elif args.root:
         study(args.root, args.out)
     summarize(args.out / "history.csv")

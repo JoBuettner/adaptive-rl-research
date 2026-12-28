@@ -59,3 +59,13 @@ class Validation(unittest.TestCase):
         self.assertEqual(
             once["greedy"] - once["library"], once["greedy_only"] - once["library_only"]
         )
+
+    def test_scoring_helpers(self):
+        from mechanism.panel.results import decode, paired
+
+        self.assertEqual(
+            decode({"draws": "3", "masks": "0x6 0x3"}), [(0, 1), (1, 1), (1, 0)]
+        )
+        self.assertEqual(paired([1, 1, 1], 2), [1, 0])
+        with self.assertRaises(ValueError):
+            decode({"draws": "2", "masks": "0x4"})
