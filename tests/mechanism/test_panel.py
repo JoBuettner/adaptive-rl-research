@@ -104,3 +104,19 @@ class Panel(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 build(c, bad, (order,), (0,) * 4, (op,) * 3)
+
+    def test_long_path(self):
+        c = Config(6, 20, mixed=True, anchors=1, topology="path")
+        layouts = set()
+        for seed in range(512):
+            t = generate(c, seed)
+            self.assertEqual(t.orders, ((0, 5),))
+            self.assertEqual(
+                [sorted(e) for e in t.edges], [[i, i + 1] for i in range(5)]
+            )
+            layouts.add(t.edges)
+        self.assertEqual(len(layouts), 32)
+        with self.assertRaises(ValueError):
+            replace(c, episodes=2)
+        with self.assertRaises(ValueError):
+            replace(c, extra_edges=1)

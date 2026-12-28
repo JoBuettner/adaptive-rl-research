@@ -1,0 +1,5 @@
+labels = 6
+horizon = 20
+mixed = true
+anchors = 1
+topology = "path"

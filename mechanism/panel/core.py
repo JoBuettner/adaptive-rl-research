@@ -21,6 +21,7 @@ class Config:
     extra_edges: int = 0
     canonical: bool = False  # fixed path and order for the tiny census
     anchors: int | None = None  # optional known count of hidden AND/OR edges
+    topology: str = "tree"
 
     def __post_init__(self):
         n = self.labels
@@ -32,6 +33,14 @@ class Config:
             not self.mixed or not 1 <= self.anchors <= self.sensors
         ):
             raise ValueError("specify 1 to S anchors only in mixed mode")
+        if self.topology not in ("path", "tree"):
+            raise ValueError("unknown topology")
+        if self.topology == "path" and (
+            self.extra_edges or self.episodes != 1 or self.canonical
+        ):
+            raise ValueError(
+                "directed path uses one endpoint order, no chords or fixed orientation"
+            )
         if self.canonical and n != 3:
             raise ValueError("canonical is for the three-label diagnostic")
 
@@ -102,6 +111,11 @@ def build(c, edges, orders, settings, ops):
         raise ValueError("unexpected number of anchors")
     if not c.mixed and any(op != Op.AND for op in ops):
         raise ValueError("unexpected operation")
+    if c.topology == "path" and (
+        orders != ((0, c.labels - 1),)
+        or any(sorted(e) != [i, i + 1] for i, e in enumerate(edges))
+    ):
+        raise ValueError("expected an oriented path and its endpoint order")
     if c.canonical and (edges != ((0, 1), (1, 2)) or orders != ((0, 2),)):
         raise ValueError("unexpected canonical layout")
 
@@ -132,6 +146,11 @@ def layout(c, seed):
     if c.canonical:
         return ((0, 1), (1, 2)), ((0, 2),)
     rng = Random(f"panel/layout/{seed}")
+    if c.topology == "path":
+        edges = tuple(
+            (j, j + 1) if rng.randrange(2) else (j + 1, j) for j in range(c.labels - 1)
+        )
+        return edges, ((0, c.labels - 1),)
     labels = list(range(c.labels))
     rng.shuffle(labels)
     tree = {

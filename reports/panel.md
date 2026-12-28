@@ -131,3 +131,49 @@ A fixed list specifies the physical instrument and both dial values at each read
 A subsequent check tightened the bound. A final reading leaving just one step cannot help. Production at the current dials is the only remaining way to win, and skipping that reading already allows it. Requiring at least two actions after the last useful reading lowers the bound to 87.8%. To get the exact result, observe that with three actions left, every target is still reachable. It is always possible to ignore an extra observation, so no earlier stopping decision can improve on reading up to that point. With precisely two actions left, three targets remain reachable. For each possible last reading on a shortest tour, maximize separately for each prefix history between committing beforehand and taking that reading followed by a feasible delivery. If a shorter route can save even one action, the full-information guess is already attainable. Repetitions and detours add no information.
 
 [All 1,216 orientation and deadline combinations, including original bounds and optimal fixed scripts](../results/adaptation/structure/paths.csv) · [Subset calculation](../mechanism/panel/bounds.py) · [Attainable strategy](../mechanism/panel/continuation.py) · [Tests](../tests/mechanism/test_panel_bounds.py). The exact refinement was made after seeing the initial curves. The tiny fixed values agree with the independent permutation search. The ceiling applies to physical tests. A policy that predetermines sensor identities but chooses dial values using evidence is already outside this class.
+
+[Full scalar replay audit](../results/adaptation/structure/replay.csv). Both the optimal fixed list and the post-sweep adaptive reference were executed through the public interface on every latent system, orientation and budget. All 1,216 pairs of counts matched. The check covered 1,171,456 trajectories and 14,247,735 paid actions in 26m32s on one CPU process while training ran. The policy caches values only by belief and public layout. It receives no latent index.
+
+## M10 · when does retrying replace probing?
+
+A retry clears the hardware, consumes one action and keeps both the order and hidden rules. It is different from receiving a new order. The optimal retry-only controller uses feedback from failed production attempts but cannot read instruments. The full controller can read even after a failure, and can reset before a failure to restore both dials in one action.
+
+| Actions | Resets | Best without instruments | Best with instruments | Produce first | Read AB first |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 1 | 32 | 32 | 32 | 25 |
+| 6 | 1 | 32 | 42 | 38 | 42 |
+| 7 | 2 | 48 | 48 | 48 | 44 |
+| 9 | 0 | 16 | 53 | 16 | 53 |
+| 9 | 1 | 32 | 59 | 50 | 59 |
+| 9 | 2 | 48 | 59 | 55 | 59 |
+| 11 | 3 | 64 | 64 | 64 | 64 |
+
+Counts out of 64 mixed systems. The last two columns force only the first action and then allow optimal adaptive play. At four actions with one reset, trying to deliver immediately beats measuring. At six the preference reverses. At nine with one reset, readings are still worth 27/64 or 42.2 points over the best retry strategy. With two resets that falls to 17.2 points. Three resets and eleven actions let a blind script try all four settings. Keep resets disabled for the main acquisition test, and vary their allowance separately to study recovery.
+
+[All reset counts and budgets](../results/adaptation/panel/retry.csv) · [Calculation](../mechanism/panel/retry.py) · [Tests](../tests/mechanism/test_retry.py). The dynamic program adds remaining resets and latch damage to the usual observation history. A wrong production attempt removes the proposed target from the posterior. All calculated wins replay in the scalar model for both controllers.
+
+## M9 · did an earlier measurement change a decision about a new label?
+
+Use the four-label path and hold the entire second order and machine fixed. Consider only sequences where exactly one label is shared between the first two orders. The other requested label is new. The fourth label is irrelevant to both requests. Intervene on one hidden setting **during the first order only**, then compare what the already-trained policy does on the second order.
+
+| Family and policy | Unchanged | Flip shared | Flip newly needed | Flip irrelevant | Erase at boundary |
+|---|---:|---:|---:|---:|---:|
+| Clean GRU | 78.8% | 27.7% | 48.6% | 72.7% | 54.9% |
+| Clean MLP | 58.2% | 54.0% | 56.4% | 57.3% | 56.0% |
+| One reference GRU | 41.9% | 18.0% | 38.7% | 39.7% | 25.1% |
+| One reference MLP | 34.4% | 20.6% | 34.6% | 34.6% | 25.7% |
+
+The shared label could be learned directly from delivery. Neither the newly needed label nor the irrelevant one is checked by the first delivery. A flip of either can affect the agent only through readings and their consequences. The clean GRU scored **24.1 points higher after the irrelevant flip than after the novel flip** (paired approximate 95% interval 15.9–32.3 across 12 fits). Even when the last action, reading and reward matched, the pooled difference was 18.5 points across 508 paired episodes. This subset is selected by behavior. With one hidden absolute reference the full contrast was just 0.9 points (−1.0 to +2.8). Those GRUs were much more sensitive to the earlier value of the shared label.
+
+There is also a difference in the information the policies collected. On the clean path an ideal decoder of the GRU's first public history and order identities could predict the novel bit 75.8% of the time. For the one-reference GRU this was 57.0%. The corresponding ceilings using just the last transition and current request were 59.2% and 50.4%. These counts measure available evidence in the complete census, without fitting a predictor. The experiment establishes that earlier instrument information can change later behavior in a useful way. It cannot establish that the policy sought this reading in anticipation of a future request.
+
+### A matched pair from a trained GRU
+
+Seed 201, clean path. The preferred settings ABCD are 1001. First request AD, then BD. In both histories the agent reads AB at 00, sets X to one, reads AB again and fails to deliver AD. Its actions, timing, final reward and final display after the boundary are identical. The **only different reading** is the second AB measurement.
+
+- With B=0 the second AB reading lights. On BD the agent sets Y to one, reads BC and produces 01 successfully.
+- With B flipped to one during the first order, the second AB reading stays dark. On the identical BD task, it first reads CD, eventually tries 11 and fails.
+
+This is a selected illustration from [the recorded actions](../results/adaptation/transfer/example.csv), not an independently sampled success. The intervention deliberately breaks stationarity in the first episode. [All 48 fits](../results/adaptation/transfer/history.csv) · [Method](../mechanism/panel/history.py). The unmodified and erased subsets match the original evaluation runs.
+
+Across the clean GRU runs, 76 episode pairs had identical earlier actions and final transitions but at least one different reading between the unmodified and novel-flip histories. The first decision on the next order changed in 12 of these pairs. The unmodified histories produced 39 more second-order successes across all 76. The corresponding counts were 160 changed first decisions and 106 extra wins among 1,480 matched pairs on the harder task. These are selected subsets of overlapping histories. The feedforward policy gave identical second-order behavior in both matched subsets.

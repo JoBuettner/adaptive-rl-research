@@ -137,3 +137,16 @@ class DevicePanel(unittest.TestCase):
                     self.assertEqual(len(scores), c.episodes)
                     self.assertLessEqual(steps, c.horizon * c.episodes)
                     self.assertGreaterEqual(steps, tests + c.episodes)
+
+    def test_history_intervention(self):
+        from mechanism.panel.history import available, labels, variants
+
+        t, new, other, shared = list(variants("clean"))[:4]
+        self.assertEqual(len(set(labels(t))), 3)
+        for v in (new, other, shared):
+            self.assertEqual(t.worlds[1:], v.worlds[1:])
+            self.assertNotEqual(t.worlds[0], v.worlds[0])
+            self.assertEqual(t.orders, v.orders)
+        self.assertEqual(new.worlds[0].rules[-1], other.worlds[0].rules[-1])
+        self.assertNotEqual(new.worlds[0].rules[-1], shared.worlds[0].rules[-1])
+        self.assertEqual(available([0, 1, 0, 1], ["a", "b", "a", "a"]), 0.75)
