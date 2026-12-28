@@ -324,3 +324,20 @@ Reevaluate the 48 M8 random-tree checkpoints greedily on the original 512 traini
 All four declines exceed .10 per order. The new-rule scores are close to blind guessing. Complementing the hidden bits makes the familiar answers systematically wrong, and all four policies do worse than blind. Repeating the original fresh-bank evaluation reproduced every M8 mask. This supports a strong dependence on training-specific associations. It does not distinguish exact memorization from interpolation using features of the layout. The same observation space can expose different evidence **after** the first action.
 
 The paired margins are approximate 95% half-widths, separately across 12 fits and across training trials. The latter describe variability within the fitted bank. They are not out-of-sample guarantees. No retraining. [All masks](../results/adaptation/transfer/bank.csv) · [Intervention](../mechanism/panel/banks.py). One CPU core, 2m21s, 575 MiB peak process RSS, 1,312,545 actions, no resets.
+
+## M19 · can the task be solved by concentrating on the two ends?
+
+In the six-label, 15-action task, allow an optimal controller to use all instruments **except CD**, the one in the middle. It can select experiments adaptively from step one, with all 15 actions available. It still knows there are two absolute references and that one of them may be CD. It achieves **69.01%**. The unrestricted post-sweep reference achieves **85.62%**, a 16.61-point advantage ranging from 15.51 to 17.42 points over orientations.
+
+There is a short explanation for the ceiling. Removing CD separates ABC from DEF. Among ten equally likely ways to place two absolute references, only four put one in each visible half. For the other six placements, one side has only XOR measurements. Flipping all three preferred bits in that half changes the required delivery and leaves every observable instrument reading unchanged. A blind guess for that endpoint is correct half the time. Even with **all remaining truth tables for free**, the best success rate is 4/10 + 6/10 × 1/2 = **70%**. This assumes IID calibrations, one order, zero resets and no other source of information.
+
+| Actions | Best without CD | Adaptive after full sweep |
+|---:|---:|---:|
+| 10 | 51.30% | 49.24% |
+| 12 | 59.00% | 62.19% |
+| 15 | 69.01% | 85.62% |
+| 17 | 70.00% | 95.89% |
+
+At short deadlines a required sweep can waste time. The comparison is conservative because only the full controller has to begin with the sweep. The result establishes a ceiling for policies that ignore the middle entirely. Other strategies could use it once, and the calculation makes no claim about neural representations.
+
+The restricted recurrence branches on every useful measurement and every reachable final guess. All 16 orientations of accessible edges were enumerated. Changing the missing edge's direction cannot change a permitted sensor reading or delivery. All 40,960 restricted paths at 15 actions replayed in the scalar model (578,155 actions). One process, 34m49s, 1.43 GiB peak RSS. [All counts and times](../results/adaptation/frontier/middle.csv) · [Calculation](../mechanism/panel/middle.py).

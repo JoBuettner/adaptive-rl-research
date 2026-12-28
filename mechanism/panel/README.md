@@ -236,3 +236,7 @@ python -m mechanism.panel.banks --instruments --root scratch/redraw-fits --out s
 ```
 
 Rows in middle.csv use x for the inaccessible edge's direction. Each h column counts attainable successes at that deadline. For the instrument intervention the final two columns printed by banks give paired 95% margins across fits and evaluation trials. Rows ending in order-1 or order-2 refer only to that request. Other rows compare trial totals.
+
+## Learning check on the 15-action preset
+
+Run `python -m mechanism.panel.fit_path --root scratch/path-fits --out scratch/path-learning.csv` for the eight-seed M21 study or pass only `--out results/adaptation/frontier/learning.csv` to summarize a completed study. These are standard panel.run calls at 4,000 updates with redraw. Success masks are in order of seeds 81000–82023. The three matched analytical controls come from the complete M16 replay.
