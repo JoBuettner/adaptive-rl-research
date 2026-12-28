@@ -4,6 +4,10 @@
 
 [Try it](../mechanism/panel/README.md) · [Walk through two worlds](panel.md#an-example-where-the-next-instrument-changes) · [Public validation](panel-results.md) · [Earlier Relay report](relay.md)
 
+## Matched learned baselines
+
+[Phases 1–3](baselines.md) now cover 144 deadline and path conditions, matched fixed and adaptive planners, separate inference and selection controls, and a demonstration lookup test. The 15-action advantage persists across all 32 layouts. Holding out hidden configurations still permits reuse of familiar observation histories.
+
 ## Follow-up on deadline pressure
 
 [Memory, experiment choice and memorization](pressure.md) compares matched deadlines, interventions on recurrent state and replacement of the training rules. At nine actions, an optimal controller gains 12.5 percentage points over a fixed list. None of the 20 GRUs tested gains from branching over its own best list with matched stopping and delivery. Keep redraw enabled for studies of generalization.

@@ -1,6 +1,6 @@
 # Mechanism Panel · active experiments and changed goals
 
-[Research report](reports/benchmark.md) · [When does probing help?](reports/pressure.md) · [Run an experiment](mechanism/panel/README.md) · [Public validation](reports/panel-results.md) · [Development studies](reports/panel.md)
+[Fixed vs adaptive policies](reports/baselines.md) · [Research report](reports/benchmark.md) · [When does probing help?](reports/pressure.md) · [Run an experiment](mechanism/panel/README.md) · [Public validation](reports/panel-results.md) · [Development studies](reports/panel.md)
 
 Calibrate two dials for an order that no individual instrument can check. The instruments share hidden settings. Each action costs time. Only correct delivery pays a point.
 
@@ -12,6 +12,7 @@ source .venv/bin/activate
 python -m mechanism.panel.demo
 python -m mechanism.panel.evaluate
 python -m mechanism.panel.viewer > lab.html
+python -m mechanism.panel.baseline_view > selection-lab.html
 ```
 
 See [measured CPU costs and GPU setup](reports/panel-cost.md) for baseline training. The [paired evaluation](mechanism/panel/README.md#run-a-paired-experiment) runs on CPU and accepts your own policy. The quick command compares simple policies, including a sweep. See the [full study](reports/panel.md#m16--a-harder-test-of-experiment-selection) for the optimal fixed list. Open `lab.html` in a browser. Try a few readings, open **Which action is worth taking next?** and vary the time left. Then try **Transfer replay** to see a recorded policy use a reading from an earlier order.

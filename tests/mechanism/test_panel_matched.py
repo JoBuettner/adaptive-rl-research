@@ -275,3 +275,32 @@ class TranscriptChecks(unittest.TestCase):
                     if r["budget"] == "15" and r["planner"] == row["planner"]
                 ]
                 self.assertEqual(sum(int(r["wins"]) for r in group), int(row["wins"]))
+
+
+@unittest.skipIf(flax is None, "run mechanism/setup.sh for the fit metadata")
+class RecordedStudy(unittest.TestCase):
+    def test_paired_contrasts(self):
+        from mechanism.panel.baseline_results import effects
+
+        root = Path("results/baselines")
+        results = read(root / "effects.csv")
+        for recorded, computed in zip(results, effects(root), strict=True):
+            for k, v in computed.items():
+                if isinstance(v, str):
+                    self.assertEqual(v, recorded[k])
+                else:
+                    self.assertAlmostEqual(v, float(recorded[k]))
+        with np.load(root / "paired.npz") as packed:
+            for r in read(root / "scores.csv"):
+                for k in ("win", "ideal", "donor_win", "donor_ideal"):
+                    if r[k]:
+                        key = f"{r['arm']}-{r['seed']}-{r['budget']}-{k}"
+                        self.assertEqual(np.unpackbits(packed[key]).mean(), float(r[k]))
+                if not r["arm"].startswith("adaptive"):
+                    self.assertEqual(float(r["branching"]), 0)
+
+    def test_branching_allows_stopping(self):
+        from mechanism.panel.baseline_results import branching
+
+        traces = np.array([[[0, 4, 20], [0, 21, -1], [0, 5, 21], [20, -1, -1]]])
+        self.assertEqual(branching(traces), 0.25)

@@ -120,6 +120,36 @@ For zero-reset canonical paths the training and evaluation banks cover all setti
 
 Use `--device gpu` with a compatible installation to require GPU execution. The batched simulator in device.py exposes pack, init_batch, observe_batch and step_batch. Keep sensor and episode counts fixed per batch. Invalid or completed lanes freeze for JIT padding. Check masks before acting. The scalar simulator remains authoritative.
 
+### Compare fixed and adaptive experiment selection
+
+[Study report](../../reports/baselines.md) · [Data, estimators and complete rebuild](../../results/baselines/README.md)
+
+Render the offline comparison, inspect the contrasts and run a matched pair from the repository root.
+
+```bash
+python -m mechanism.panel.baseline_view > selection-lab.html
+python -m mechanism.panel.baseline_results
+python -m mechanism.panel.fit_matched --out scratch/pair --arms fixed adaptive --seeds 501
+```
+
+Try a fitted controller on the scalar hardware. Both use the same observation interface and count every dial change, read and delivery. A fresh policy generator starts each trial.
+
+```python
+from pathlib import Path
+from mechanism.panel.core import Config, generate
+from mechanism.panel.fit_matched import actor
+from mechanism.panel.play import describe, play
+
+c = Config(6, 15, mixed=True, anchors=2, topology="path")
+trial = generate(c, 314159)
+for name in ("fixed", "adaptive"):
+    policy = actor(Path("scratch/pair") / f"{name}-501")
+    for e in play(trial, policy):
+        print(name, e.steps_left, describe(trial.edges, e.action), e.reading, e.reward)
+```
+
+The matched controls specialize in this path preset. Keep training and evaluation splits separate when reporting generalization. The example seed above only illustrates usage. The complete comparison withholds the same 512 hidden assignments across all 32 layouts. Use `lessons.partition()` and `lessons.trial()` for those exact indices.
+
 ### Vary the deadline and inspect a policy
 
 Run paired deadlines without training, or score one or more trained Panel checkpoints. Use an empty output directory per invocation. Both suites use one order, zero resets and the usual binary delivery reward. See [results and interpretation](../../reports/pressure.md).

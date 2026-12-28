@@ -2,6 +2,8 @@
 
 **Mechanism Panel · needs revision before release.** [Current research report](reports/benchmark.md) · [Run the environment](mechanism/panel/README.md) · [Investigation log](#eight-hour-mechanism-investigation--log)
 
+**Phases 1–3 complete · [Matched baselines and learnability](reports/baselines.md)** · [Rebuild the study](results/baselines/README.md). Code checkpoint 9eaae25 on `codex/mechanism-adaptation`. Last verified remote 88b01a0e64fadd0e270899dc2da8b90681f4d5a2, later work local. All 28 fits, 144 deadline conditions, 2,688 independent scalar replays and package checks completed. 125 tests passed on CPU, two GPU skips. Run `python -m mechanism.panel.baseline_view > selection-lab.html` for the offline viewer. The six-label 5/15/24 contrast is supported for the references and for imitation with exact public readout. End-to-end reward learning misses the effect. History lookup is a strong shortcut. Before a release, check new wiring patterns and history overlap. No private test used.
+
 **Follow-up · [deadline and policy diagnostics](reports/pressure.md).** Code checkpoint 371ce3f on the same branch. Last verified remote 88b01a0e64fadd0e270899dc2da8b90681f4d5a2. Follow-up commits local. Reproduce both suites with the [checkpoint and training instructions](results/pressure/README.md). Eight new CPU runs, 110 tests passed, two GPU skips. All eight raw evaluation files reproduced exactly from an extracted code snapshot and the 48 packaged fits. The learned policies retained evidence but failed to gain from contingent experiments at nine actions. No final evaluation.
 
 The eight-hour investigation ran on `codex/mechanism-adaptation`, branched from `codex/mechanism` at fd942f453a3515a1de3a59353b6fa456b35c87cb. Window 2026-12-28 01:50:08–09:50:08 UTC, including final recovery and verification. Previously verified remote revision f852479ec3864e0b2d3174fbfa2a5daadc3b0ff3. Use `python3 tools/verify_checkpoint.py` for the checkout's exact remote status. No changes to main.
@@ -144,3 +146,7 @@ Started 10:54 UTC at 0e87464 on codex/mechanism-adaptation. User requests comple
 ## 11:08 UTC · progress on the three phases
 
 09ebd56 contains the complete 144-cell deadline study (2,528 layout rows). New code runs paired fixed and adaptive fits, decoder controls, imitation and lookup. Under scratch/phases, fits holds training state and scored holds evaluation summaries and trajectories. The combined report will distinguish the exact generator, disjoint development systems and the smaller number of training seeds. No release decision or private evaluation.
+
+## 11:15 UTC · completed phases 1–3
+
+All training and evaluations finished. The packed scores, per-fit metrics and paired contrasts matched a rebuild from the download byte for byte. A complete CPU training rerun reproduced fixed seed 501 exactly. The report and data index at the top supersede earlier next-step notes.

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechanism Panel · Experiment selection</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#183541;background:#f1f3f1;max-width:1080px;padding:26px 22px 65px;margin:auto}
+h1,h2,p{margin:0 0 12px}h1{font:clamp(35px,5vw,55px)/1.07 Georgia,serif;letter-spacing:-.03em}h2{font-size:23px}
+header{border-top:5px solid #197c72;padding:20px 0 4px}header p{max-width:810px}b{color:#165e58}
+section{margin-top:16px;background:white;border-radius:12px;padding:24px;border:1px solid #d5dadb}
+.k{display:block;color:#47636c;letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:700;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:25px;align-items:center}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+button,select{cursor:pointer;border:1px solid #aebebe;padding:7px 10px;background:white;color:#183541;font:inherit;border-radius:6px}
+button[aria-pressed=true]{background:#194958;color:#fff}input{accent-color:#14766c;width:100%;margin:12px 0}
+svg{display:block;width:100%;overflow:visible}svg text{font:14px system-ui;fill:#34525d}
+.box{padding:18px;border-radius:10px;background:#edf5f2}.big{font-size:32px;letter-spacing:-.035em;color:#0b665a;font-weight:700}
+.note,small{font-size:14px;color:#425b60}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;margin-bottom:14px;font-size:14px;text-align:right}
+td,th{border-bottom:1px solid #dee4e2;padding:10px 6px}th:first-child,td:first-child{text-align:left}
+#map td,#map th{border:2px solid #fff;text-align:center;padding:0;font-size:12px}#map button{border:0;width:100%;border-radius:1px;padding:5px 3px;color:inherit;background:transparent;min-width:32px}
+#map button.active{outline:2px solid #0e2634;outline-offset:-2px;box-shadow:inset 0 0 0 4px #ffcf83}
+#map th:first-child{min-width:78px;text-align:left}section p:last-child{margin:0}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:12px}body{padding:18px 10px}section{padding:16px}svg text{font-size:17px}}
+</style>
+<header><span class=k>Mechanism Panel · Phases 1–3 · Development evidence</span>
+<h1>When is it worth changing the next test?</h1>
+<p>Choose a deadline to see when a fixed sequence is enough. Then compare what trained policies achieved on previously unseen hidden systems. Each dial change, measurement and delivery consumes one action.</p></header>
+<section><span class=k>01 · Complete generator</span><h2>The opportunity to adapt</h2>
+<div class=controls><label>Labels <select id=size><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
+<label>Absolute references <select id=refs><option>1</option><option selected>2</option></select></label></div>
+<div class=grid><div><svg id=plot viewBox="0 0 560 280" role=img aria-label="Success against action budget"></svg>
+<div class=note><b>● Adaptive reference</b> &nbsp; <strong style="color:#b05027">● Best fixed list</strong> &nbsp; <strong style="color:#617692">⋯ Greedy</strong></div>
+<label for=h>Action budget <b id=budget></b></label><input id=h type=range min=3 max=26 value=15></div>
+<div class=box aria-live=polite id=detail></div></div>
+<p class=note>A fixed list specifies both the instrument and dial positions. Its controller may use every result to stop and deliver. The adaptive reference can change future tests. Larger tasks use the strongest established lower bound when the optimum is unknown. Each absolute reference is a hidden AND or OR among XOR instruments.</p>
+<h2>How much does adaptation add?</h2>
+<div class=scroll><table id=map aria-label="Percentage point gain by labels, references and deadline"></table></div>
+<p class=note>Select a cell. Rows give labels and absolute references, columns give action budgets. Numbers are guaranteed gains in percentage points, rounded to the nearest point. Darker cells mean larger gains. A rounded zero can hide a small gain. The panel above shows precision and whether the value is exact.</p></section>
+<section><span class=k>02 · Withheld combinations · Six labels, two references</span><h2>Did the policies capture that advantage?</h2>
+<p>Each comparison uses the same 512 hidden assignments across 32 layouts. Both planners see which tests have been run. Only the adaptive planner receives the results when choosing its next experiment. Both interpreters receive all the evidence.</p>
+<div class=controls id=budgets></div><div class=scroll><table><thead><tr><th>Training or control</th><th>Fixed</th><th>Adaptive</th><th>Difference</th><th>± seeds</th><th>± systems</th></tr></thead><tbody id=results></tbody></table></div>
+<p class=note>Differences and approximate 95% half-widths in percentage points. Four training seeds and 512 hidden assignments are summarized separately. Assignment intervals average all orientations and fits first. Imitation + ideal answer keeps the learned stopping time and replaces only the final answer. The reference row uses the same teacher at the two endpoints. Demonstrations are extra training information.</p>
+<h2>Where does success break down?</h2>
+<div class=scroll><table><thead><tr><th>Source of experiments</th><th>Reads</th><th>Success</th><th>Ideal answer</th><th>Unrelated planner readings</th></tr></thead><tbody id=diagnostics></tbody></table></div>
+<p class=note>Ideal answer replaces delivery at the original stopping time, with the same remaining budget. The last column changes readings only for the experiment planner. Its interpreter keeps real evidence. The supplied list uses the reference's stopping rule.</p></section>
+<section><span class=k>03 · History lookup · 15 actions</span><h2>Can memorizing demonstrations look adaptive?</h2>
+<p>Store the teacher’s decision after every observed history. At the first missing history, deliver at the current dials. Adjust the number of training systems per layout.</p>
+<label for=count>Demonstrations per layout &nbsp;<b id=n></b></label><input id=count type=range min=0 max=6 value=6>
+<div class=scroll><table><thead><tr><th>Teacher</th><th>Whole history known</th><th>Success</th><th>Ideal answer</th></tr></thead><tbody id=lookup></tbody></table></div>
+<p class=note>New hidden systems can share public histories with training systems. A decision tree learned by lookup can branch on evidence without learning to infer the underlying mechanism.</p></section>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(2)+'%',points=x=>(100*x).toFixed(2),sign=x=>(x>0?'+':'')+points(x);
+const mean=(rows,k)=>rows.reduce((s,r)=>s+Number(r[k]),0)/rows.length;
+function cellTable(id,rows){el(id).replaceChildren();for(const row of rows){let tr=el(id).insertRow();for(let val of row)tr.insertCell().textContent=val}}
+const curves=data.curves;
+function draw(){
+ const n=+el('size').value,k=+el('refs').value;
+ const all=curves.filter(r=>+r.labels===n&&+r.anchors===k);
+ el('h').max=all.at(-1).budget;
+ const h=+el('h').value,r=all.find(r=>+r.budget===h);
+ el('budget').textContent=h;
+ const x=h=>52+485*(h-3)/(all.length-1),y=v=>242-225*v;
+ let svg='';
+ for(let v of [0,.25,.5,.75,1])svg+='<path stroke="#d4dddd" d="M52 '+y(v)+'h485"/><text x="44" text-anchor="end" y="'+(y(v)+5)+'">'+100*v+'%</text>';
+ for(let a of all)if((a.budget-3)%3===0)svg+='<text x="'+x(a.budget)+'" text-anchor="middle" y="265">'+Number(a.budget)+'</text>';
+ svg+='<path stroke="#819493" d="M'+x(h)+' 15V242"/>';
+ for(let [key,color] of [['greedy','#617692'],['lower','#148072'],['fixed','#be5928']]){
+ let line=all.map(a=>x(a.budget)+','+y(a[key])).join(' ');
+ svg+='<polyline stroke="'+color+'" stroke-width="'+(key==='greedy'?2:3)+'" stroke-dasharray="'+(key==='greedy'?'4 4':'none')+'" fill="none" points="'+line+'"/><circle fill="'+color+'" cx="'+x(h)+'" cy="'+y(r[key])+'" r="5"/>';
+ }
+ el('plot').innerHTML=svg;
+ el('detail').innerHTML='<span class=k>'+Number(r.layouts)+' layouts · '+h+' actions</span><div class=big>'+(+r.exact?'':'≥ ')+sign(r.gap)+' pp</div><p>'+(+r.exact?'Exact advantage':'Certified minimum advantage')+'</p><p>Best fixed list &nbsp; <b>'+pct(r.fixed)+'</b><br>Adaptive reference &nbsp; <b>'+pct(r.lower)+'</b><br>Greedy &nbsp; <b>'+pct(r.greedy)+'</b></p><p class=note>Gain by layout ranges from '+points(r.minimum)+' to '+points(r.maximum)+' points for these strategies.</p>';
+ for(let btn of el('map').querySelectorAll('button'))btn.classList.toggle('active',btn.id==='c'+n+k+h)
+}
+const map=el('map');
+for(let h=2,tr=map.insertRow();h<=26;h++){let th=document.createElement('th');th.textContent=h===2?'Labels / refs':h;tr.append(th)}
+for(let n of [3,4,5,6])for(let k of [1,2]){
+ let tr=map.insertRow(),th=document.createElement('th');th.textContent=n+' / '+k;tr.append(th);
+ for(let r of curves.filter(r=>+r.labels===n&&+r.anchors===k)){
+ let td=tr.insertCell(),btn=document.createElement('button');td.append(btn);
+ let v=+r.gap;td.style.background='hsl(173,43%,'+(95-345*v)+'%)';td.style.color=v>.137?'white':'#133a3b';
+ btn.id='c'+n+k+r.budget;btn.textContent=Math.round(100*v);btn.title=n+' labels, '+k+' references, '+r.budget+' actions · '+points(v)+' pp';
+ btn.onclick=()=>{el('size').value=n;el('refs').value=k;el('h').max=4*n+2;el('h').value=r.budget;draw()}
+ }}
+for(let id of ['size','refs','h'])el(id).oninput=draw;draw();
+function compare(h){
+ for(let btn of el('budgets').children)btn.setAttribute('aria-pressed',+btn.value===h);
+ const rows=data.effects.filter(r=>+r.budget===h),names={'adaptive-vs-fixed':'Terminal reward (PPO)','adaptive_ideal-vs-fixed_ideal':'PPO with ideal interpreter','adaptive_clone-vs-fixed_clone':'Neural imitation','adaptive_clone-vs-fixed_clone-rescored':'Imitation + ideal answer','lookup-win':'History lookup','lookup-teacher':'Reference policies'};
+ cellTable('results',Object.entries(names).map(([id,name])=>{let r=rows.find(a=>a.contrast===id);return [name,pct(r.b),pct(r.a),sign(+r.difference),r.seed_half?points(r.seed_half):'—',points(r.assignment_half)]}));
+ cellTable('diagnostics',Object.entries({fixed:'Fixed PPO',adaptive:'Adaptive PPO',decoder:'Supplied list + learned answer',fixed_clone:'Fixed imitation',adaptive_clone:'Adaptive imitation',adaptive_ideal:'Adaptive PPO + ideal answer'}).map(([arm,name])=>{
+ let a=data.scores.filter(r=>+r.budget===h&&r.arm===arm);
+ return [name,mean(a,'reads').toFixed(2),pct(mean(a,'win')),pct(mean(a,'ideal')),a[0].donor_win?pct(mean(a,'donor_win')):'—']
+ }))
+}
+for(let h of [5,15,24]){let btn=document.createElement('button');btn.textContent=h+' actions';btn.value=h;btn.onclick=()=>compare(h);el('budgets').append(btn)}compare(15);
+function exposure(){let n=[1,8,32,128,512,1024,2048][el('count').value];el('n').textContent=n;cellTable('lookup',['fixed','adaptive'].map(name=>{let r=data.exposure.filter(a=>+a.count===n&&a.planner===name);return [name,...['known','wins','ideal'].map(k=>pct(mean(r,k)/16384))]}))}
+el('count').oninput=exposure;exposure();
+</script></html>
