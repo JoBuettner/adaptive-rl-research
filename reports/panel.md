@@ -152,6 +152,29 @@ Counts out of 64 mixed systems. The last two columns force only the first action
 
 [All reset counts and budgets](../results/adaptation/panel/retry.csv) · [Calculation](../mechanism/panel/retry.py) · [Tests](../tests/mechanism/test_retry.py). The dynamic program adds remaining resets and latch damage to the usual observation history. A wrong production attempt removes the proposed target from the posterior. All calculated wins replay in the scalar model for both controllers.
 
+## M8 · do the learned policies transfer to another request?
+
+Each policy got 4,000 PPO updates of 128 trials with three training passes per batch. Only terminal success earns a reward. Twelve fits per condition and architecture (201–212), all final checkpoints, greedy evaluation. Small paths use the full support in both training and evaluation. Random trees use 512 training trials and 256 evaluation trials with different generator seeds. The question is whether these tasks are learnable under an inexpensive baseline protocol.
+
+| Family | Orders | Agent | Mean score | Erased at boundary | Gain ± fit margin | Mean readings per trial | Success by order |
+|---|---:|---|---:|---:|---:|---:|---|
+| Clean path | 3 | GRU | 2.188 | 1.663 | .524 ± .167 | 6.78 | .556 .762 .870 |
+| Clean path | 3 | MLP | 1.734 | 1.635 | .099 ± .069 | 6.76 | .564 .582 .589 |
+| One reference path | 3 | GRU | 1.293 | .755 | .538 ± .040 | 4.70 | .251 .405 .636 |
+| One reference path | 3 | MLP | .930 | .778 | .152 ± .023 | 1.77 | .256 .331 .342 |
+| Four-label trees | 3 | GRU | .715 | .687 | .028 ± .029 | .24 | .235 .249 .231 |
+| Four-label trees | 3 | MLP | .736 | .718 | .019 ± .013 | .28 | .238 .264 .234 |
+| Eight-label trees | 6 | GRU | 1.436 | 1.420 | .017 ± .041 | 16.69 | .228 .217 .239 .254 .244 .254 |
+| Eight-label trees | 6 | MLP | 1.467 | 1.463 | .004 ± .014 | 1.74 | .222 .231 .251 .249 .251 .264 |
+
+The fit margins are paired 95% t half-widths across seeds. On trees, separate 95% normal half-widths over paired evaluation draws after averaging fits are .043, .025, .040 and .015 in table order. Clearing removes memory and the most recent transition when the next order starts. Even the feedforward policy can be affected by losing that transition.
+
+- **Both path GRUs** exceed the development criteria of .10 per order above blind guessing (.25) and .05 per order from retaining feedback. Reversing the public label IDs without changing any required physical actions reduces the clean GRU to 1.414 and the one-reference GRU to .943. The MLPs fall to 1.307 and .815. The drops expose dependence on a familiar encoding.
+- **Neither architecture clears both thresholds on fresh trees.** In the last 500 training updates the GRU averaged 2.155/3 and 3.565/6 on the two tree sizes. The MLP averaged 1.576/3 and 3.947/6. Those are sampled training actions on familiar trials. The table uses greedy actions on different trials. The eight-label GRU takes many readings and still scores close to blind guessing.
+- A public controller that updates only from deliveries scores 1.042/3 on both paths, .973/3 on small trees and 2.340/6 on large trees. Relative to this control, the GRU gains 1.146 and .251 on paths, then loses .258 and .904 on trees. The respective fit margins are .088, .035, .020 and .045. The additional tree draw margins are .118 and .172. Greedy analytical probing scores 2.729, 2.259, 2.246 and 5.570 respectively. The information is useful even in the conditions the learners failed.
+
+[96 training curves](../results/adaptation/transfer/curve.csv) · [Evaluation masks](../results/adaptation/transfer/rows.csv) · [Per-trial controls](../results/adaptation/transfer/controls.csv) · [Recompute](../mechanism/panel/README.md#changed-order-learner-diagnostic). One training process, 190m29s, 631,715,046 paid training steps and 809,528 neural evaluation actions, no physical resets. Peak process RSS 1,016 MiB. Other CPU studies were running. Every evaluation trace replayed through the scalar environment.
+
 ## M9 · did an earlier measurement change a decision about a new label?
 
 Use the four-label path and hold the entire second order and machine fixed. Consider only sequences where exactly one label is shared between the first two orders. The other requested label is new. The fourth label is irrelevant to both requests. Intervene on one hidden setting **during the first order only**, then compare what the already-trained policy does on the second order.

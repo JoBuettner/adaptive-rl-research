@@ -288,3 +288,13 @@ Used a spare process for the fixed ceiling. Added the three-way scalar replay at
 ## 06:14 UTC · V4 lock
 
 After the library comparison, check an unrestricted fixed ceiling on independent layouts and ask separately if a flexible continuation and the V2 greedy policy can beat it. The optional native helper agrees with the existing solver at every deadline from 3–12 on four small cases. The count of 2,091,199 subsets agrees with an independent sum of binomial coefficients. One development smoke on the V2 pilot seeds took 43 seconds while other jobs ran. [Locked protocol](reports/fixed-validation.md). Full run queued after the M16 fixed-list worker to limit simultaneous CPU use.
+
+## 06:26 UTC · M8 complete, V3 started
+
+All 96 M8 fits completed in 190m29s. Both path GRUs pass both practical thresholds. Neither learner meets both on either random tree task. Eight-label MLP averaged 3.95/6 in the last training block but 1.47/6 in greedy evaluation on fresh worlds. A confound is the pairing of each public training layout with one hidden assignment. V3 began at 06:25:56 UTC using the recorded seed range and prior routines. M16 continues, then V4 candidate 63f674d44fe6f716c5709497f83e762e452b3ffa.
+
+## M17 and M18 development plan
+
+M17. Replay all 48 M8 tree fits greedily on the original 512 training trials, the same public layouts with independently drawn hidden bits and gates (seeds 400000–400511) and a diagnostic where every preferred bit flips with gate types unchanged. Also check that original fresh evaluation masks match. If performance falls by over .10 per order when redrawing the hidden system while holding layout constant, fixed world banks are a material shortcut. Retain all outcomes. These are exposed training instances.
+
+M18. Offer fresh private settings and instrument types per training trial with unchanged public layout bank. Keep those rules constant within a trial. Evaluate the environmental intervention by repeating the M8 random tree GRUs on both sizes and all twelve seeds with only the training sampling protocol changed. Compare the same 256 evaluation draws, costs, early and late episode scores, erasure and readings. Keep the M8 thresholds. A failure to learn would still leave a useful protocol for avoiding training-bank leakage. No changes to network, loss, hyperparameters or reward. Reserve the last hour for verification and costs. Stop new runs by 08:50 UTC if necessary and disclose any incomplete arms.
