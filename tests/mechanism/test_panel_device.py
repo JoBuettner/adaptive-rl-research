@@ -213,3 +213,21 @@ class TrainingSampler(unittest.TestCase):
                 [rule.op for rule in t.worlds[0].rules],
                 [rule.op for rule in f.worlds[0].rules],
             )
+
+    def test_instrument_swap(self):
+        from mechanism.panel.banks import instruments
+
+        data = instruments("tree")
+        changed = 0
+        for t, u, f in zip(
+            data["eval"], data["unrelated"], data["first_only"], strict=True
+        ):
+            self.assertEqual(t.orders, u.orders)
+            self.assertEqual(t.edges, u.edges)
+            self.assertEqual(t.witnesses, u.witnesses)
+            self.assertEqual((u.worlds[0], *t.worlds[1:]), f.worlds)
+            for x, y in zip(t.worlds, u.worlds, strict=True):
+                changed += x.rules[:-1] != y.rules[:-1]
+                self.assertEqual(x.rules[-1], y.rules[-1])
+                self.assertEqual(y.rules[:-1], u.worlds[0].rules[:-1])
+        self.assertGreater(changed, 0)

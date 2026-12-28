@@ -15,7 +15,7 @@ from mechanism.panel.prior import Prior, deploy
 from mechanism.types import set_input, trigger
 
 
-def planner(prior, targets, limit):
+def planner(prior, targets, limit, *, excluded=()):
     @cache
     def best(b):
         # Rows indexed by starting dial position, columns by remaining steps.
@@ -25,6 +25,8 @@ def planner(prior, targets, limit):
         v[:, 1:] = np.asarray(counts)[:, None]
         if max(counts) != sum(counts):
             for q, mask in enumerate(prior.queries):
+                if q // 4 in excluded:
+                    continue
                 yes = b & mask
                 if yes and yes != b:
                     p = q % 4
@@ -41,15 +43,17 @@ def planner(prior, targets, limit):
     return best
 
 
-def controller(o, *, cached=None, anchors=1):
+def controller(o, *, cached=None, anchors=1, initial_sweep=True, excluded=()):
     """Public version of the post-sweep plan for a single small path."""
     if len(o.edges) > 5 or o.episodes != 1 or o.machine.state.resets:
         raise ValueError("use a small single-order panel without resets")
     prior = Prior(o.edges, anchors=anchors)
     targets = prior.targets(o.order)
-    best = cached or planner(prior, targets, o.machine.state.steps)
+    best = cached or planner(prior, targets, o.machine.state.steps, excluded=excluded)
     b = prior.all
-    for j in range(len(o.edges)):
+    for j in range(len(o.edges)) if initial_sweep else ():
+        if j in excluded:
+            continue
         o = yield trigger(j + 2)
         yes = b & prior.queries[4 * j]
         b = yes if o.last_reading else b ^ yes
@@ -62,6 +66,8 @@ def controller(o, *, cached=None, anchors=1):
         point = -neg
         if guess < value:
             for j, mask in enumerate(prior.queries):
+                if j // 4 in excluded:
+                    continue
                 left = h - 1 - (xy ^ (j % 4)).bit_count()
                 yes = b & mask
                 if left <= 0 or not yes or yes == b:

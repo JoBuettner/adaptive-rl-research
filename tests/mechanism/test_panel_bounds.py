@@ -1,6 +1,6 @@
 import unittest
 from collections import Counter, defaultdict
-from itertools import product
+from itertools import pairwise, product
 
 try:
     import numpy as np
@@ -178,3 +178,18 @@ class TwoStage(unittest.TestCase):
             [r["wins"] for r in result],
             [fixed[-2], expected["two_stage"], expected["adaptive"]],
         )
+
+
+class MissingInstrument(unittest.TestCase):
+    def test_middle_direction_and_local_ceiling(self):
+        from mechanism.panel.middle import audit
+
+        c = Config(4, 9, mixed=True, anchors=2, topology="path")
+        values, n, _, _ = audit(c, (1, 0, 1), 20)
+        swapped = audit(c, (1, 1, 1), 20)
+        self.assertEqual(values, swapped[0])
+        self.assertEqual(values[1], n // 4)
+        # AB and CD are disconnected. Both are absolute with probability
+        # 1/3. Otherwise one endpoint bit remains unknowable.
+        self.assertEqual(values[-1] * 3, 2 * n)
+        self.assertTrue(all(x <= y for x, y in pairwise(values)))

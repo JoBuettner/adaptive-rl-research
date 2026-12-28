@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import resource
+from dataclasses import replace as changed
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
@@ -38,10 +39,36 @@ def variants(task):
     }
 
 
-def audit(root, out, *, tasks=("tree", "large"), agents=("gru", "mlp"), seeds=SEEDS):
+def instruments(task):
+    """Diagnostic only. Supply readings from an unrelated hidden system."""
+    c = TASKS[task]
+    ordinary = trials(task)
+    swapped, first = [], []
+    for i, t in enumerate(ordinary):
+        source = generate(c, 410000 + i)
+        ops = [r.op for r in source.worlds[0].rules[2:-1]]
+        separate = build(c, t.edges, t.orders, source.settings, ops)
+        worlds = tuple(
+            changed(w, rules=alt.rules[:-1] + w.rules[-1:])
+            for w, alt in zip(t.worlds, separate.worlds, strict=True)
+        )
+        swapped.append(changed(t, worlds=worlds))
+        first.append(changed(t, worlds=worlds[:1] + t.worlds[1:]))
+    return {"eval": ordinary, "unrelated": swapped, "first_only": first}
+
+
+def audit(
+    root,
+    out,
+    *,
+    tasks=("tree", "large"),
+    agents=("gru", "mlp"),
+    seeds=SEEDS,
+    source=variants,
+):
     rows = []
     for task in tasks:
-        blocks = variants(task)
+        blocks = source(task)
         bank = [t for block in blocks.values() for t in block]
         for agent in agents:
             for seed in seeds:
@@ -86,16 +113,22 @@ def summarize(path):
         groups = {}
         for r in rows:
             groups.setdefault(r["condition"], {})[int(r["seed"])] = decode(r)
-        for k in ("new_rules", "flipped"):
+        if "train" in groups:
+            ref = "train"
+            contrasts = [("new_rules", None), ("flipped", None)]
+        else:
+            ref = "eval"
+            contrasts = [("unrelated", 0), ("unrelated", None), ("first_only", 1)]
+        for k, episode in contrasts:
+            arrays = [np.array([groups[key][s] for s in SEEDS]) for key in (ref, k)]
             train, test = [
-                np.array([group[s] for s in SEEDS]).sum(-1)
-                for group in (groups["train"], groups[k])
+                a.sum(-1) if episode is None else a[:, :, episode] for a in arrays
             ]
             delta = train - test
             print(
                 task,
                 agent,
-                k,
+                k if episode is None else f"{k}-order-{episode + 1}",
                 mean(train.mean(1)),
                 mean(test.mean(1)),
                 paired(delta.mean(1), 2.201)[1],
@@ -107,8 +140,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--instruments",
+        action="store_true",
+        help="Swap the GRU evaluation readings only",
+    )
     args = p.parse_args()
     if args.root:
         with jax.default_device(jax.devices("cpu")[0]):
-            audit(args.root, args.out)
+            if args.instruments:
+                audit(args.root, args.out, agents=("gru",), source=instruments)
+            else:
+                audit(args.root, args.out)
     summarize(args.out)

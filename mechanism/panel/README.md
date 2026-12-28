@@ -224,3 +224,15 @@ python -m mechanism.panel.results scratch/redraw-results
 ```
 
 The M17 masks are in training-bank order except for eval, which uses the M8 evaluation order. The new_rules arm pairs the training layouts with new private draws at seeds 400000–400511. The flipped arm complements every calibration without changing the types or positions of the gates. Call banks with just `--out` to read a saved file. Each printed row gives the task, model, intervention, training and intervention means, then interval half-widths on the difference across seeds and across trials.
+
+## Restricting observations
+
+M19 computes the best possible result without measuring the central instrument in path_6x15. Every other choice remains adaptive. M20 uses the M8 and M18 tree checkpoints. It keeps delivery requirements intact but supplies unrelated readings from another hidden system, either throughout the trial or in the first order only. These interventions are diagnostics. They deliberately break the shared-calibration assumption.
+
+```bash
+python -m mechanism.panel.middle --root scratch/middle --out scratch/middle.csv
+python -m mechanism.panel.banks --instruments --root scratch/transfer --out scratch/m8-readings.csv
+python -m mechanism.panel.banks --instruments --root scratch/redraw-fits --out scratch/m18-readings.csv
+```
+
+Rows in middle.csv use x for the inaccessible edge's direction. Each h column counts attainable successes at that deadline. For the instrument intervention the final two columns printed by banks give paired 95% margins across fits and evaluation trials. Rows ending in order-1 or order-2 refer only to that request. Other rows compare trial totals.
