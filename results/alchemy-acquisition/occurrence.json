@@ -1,0 +1,54 @@
+{
+  "support": [
+    719,
+    479
+  ],
+  "future_subset": [
+    96,
+    81
+  ],
+  "alive_start": [
+    65,
+    65
+  ],
+  "reached": [
+    854,
+    527
+  ],
+  "alive_reached": [
+    66,
+    66
+  ],
+  "only_vial": [
+    0,
+    0
+  ],
+  "only_vial_alive": [
+    0,
+    0
+  ],
+  "strict": [
+    0,
+    0
+  ],
+  "selected": [
+    18,
+    18
+  ],
+  "beneficial_next": [
+    72,
+    70
+  ],
+  "net_next": [
+    19,
+    19
+  ],
+  "equivalence": {
+    "view_sets": 32,
+    "max_multiplicity": 1,
+    "labeled_train": 3924,
+    "labeled_held": 1308,
+    "common_transitions": 0
+  },
+  "seconds": 0.5176390490087215
+}

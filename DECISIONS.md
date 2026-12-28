@@ -63,3 +63,19 @@ Use paired deadlines with the same hidden systems. Include a short budget, an in
 ## D014 · 2026-12-28 · Evaluate behavior separately from how it was learned
 
 Keep H=5/15/24 on the six-label, two-reference path as controls and primary contrast. Match learned planners on explicit working memory and physical action costs. Route results to both interpreters and only the adaptive query head. Supply exact interpretation at evaluation or throughout training in separate diagnostics. Distinguish exposure to demonstrations from sparse-reward competence. Withholding assignments across layouts does not exclude familiar public histories. Report decision lookup coverage alongside success and distinguish a policy that branches from evidence for inference on unfamiliar histories.
+
+## D015 · 2026-12-28 · Keep the fixed and single-revision checks separate
+
+Use terminal success on an announced decision to evaluate acquisition. Reuse an existing decision-aware task as a comparison. Retain the Panel and the seven-test interpolation example for diagnostics. Keep Load Test provisional. Its strongest observed advantage over fixed selection at equal weights was largely matched by ranking once. Check held-out workload and test mixtures, and stronger single-revision plans, before committing to a larger benchmark. See reports/environment-selection.md.
+
+## D016 · 2026-12-28 · Retain Symbolic Alchemy for measuring adaptation
+
+Keep the standard rotated random-bottleneck distribution and separate controlled variants. Score the benefit of memory separately from the value of choosing informative actions. The opening test and a two-hypothesis diagnostic show why point gains alone are insufficient. Require a stronger learned exploitation baseline before interpreting acquisition failures. [Report](reports/alchemy-learning.md).
+
+## D017 · 2026-12-28 · Separate ordinary play and conditional experiment choice
+
+Retain the standard rotated random-bottleneck distribution for the main return task. Add [controlled trials](reports/alchemy-choice.html) as a separate outcome with the useful, redundant and short conditions. Use the fixed target with adaptive exploitation and check what the policy can decode when supplied the informative observation. The frozen episodic readout cannot distinguish the two targets. Require broader histories and transfer beyond simple lookup for claims of reasoning.
+
+## D018 · 2026-12-28 · Use variable Alchemy inventories as an acquisition diagnostic
+
+Retain the [fixed, one-revision and fully adaptive comparisons](reports/alchemy-series.md). Give every selector ideal use of the evidence during upgrades. Score upgrades separately against a list optimized for them. The seven-test distribution supports adaptive acquisition but a single revision captures nearly all of its value. Do not equate beating a fixed list with needing repeated reasoning. Keep the prior costly test choice for studying whether to probe. Test interleaved high-stakes choices before expanding the training program.

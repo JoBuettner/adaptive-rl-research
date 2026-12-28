@@ -1,0 +1,30 @@
+goal (4, 3, 2, 1, 1) sd by optimal count [1.      0.44954 0.20432 0.14459 0.02098 0.     ]
+budget 1 best fixed counts/accuracy ((0, 0, 0, 1), np.float64(0.3913)) upper mean 0.39429 once 0.3865
+budget 4 best fixed counts/accuracy ((1, 1, 1, 1), np.float64(0.7314)) upper mean 0.74873 once 0.7314
+budget 8 best fixed counts/accuracy ((2, 2, 2, 2), np.float64(0.8811)) upper mean 0.88671 once 0.8811
+budget 12 best fixed counts/accuracy ((2, 2, 4, 4), np.float64(0.9243)) upper mean 0.92527 once 0.9202
+budget 16 best fixed counts/accuracy ((4, 4, 4, 4), np.float64(0.9881)) upper mean 0.98902 once 0.9881
+budget 19 best fixed counts/accuracy ((4, 5, 5, 5), np.float64(0.996)) upper mean 0.99618 once 0.9995
+budget 20 best fixed counts/accuracy ((5, 5, 5, 5), np.float64(1.0)) upper mean 1.0 once 1.0
+adaptive 1 0.3865 vs fixed -0.0048 vs once 0.0 simultaneous gap lower -0.04633
+adaptive 4 0.7412 vs fixed 0.0098 vs once 0.0098 simultaneous gap lower -0.04607
+adaptive 8 0.9054 vs fixed 0.0243 vs once 0.0243 simultaneous gap lower -0.01985
+adaptive 12 0.9836 vs fixed 0.0593 vs once 0.0634 simultaneous gap lower 0.01979
+adaptive 16 0.9996 vs fixed 0.0115 vs once 0.0115 simultaneous gap lower -0.02796
+adaptive 19 1.0 vs fixed 0.004 vs once 0.0005 simultaneous gap lower -0.03472
+adaptive 20 1.0 vs fixed 0.0 vs once 0.0 simultaneous gap lower -0.03854
+goal (1, 1, 1, 1, 1) sd by optimal count [1.      0.78964 0.49705 0.31793 0.24173 0.     ]
+budget 1 best fixed counts/accuracy ((0, 0, 0, 1), np.float64(0.3379)) upper mean 0.34592 once 0.3418
+budget 4 best fixed counts/accuracy ((0, 1, 1, 2), np.float64(0.5197)) upper mean 0.52949 once 0.5178
+budget 8 best fixed counts/accuracy ((2, 2, 2, 2), np.float64(0.7196)) upper mean 0.72058 once 0.7196
+budget 12 best fixed counts/accuracy ((3, 3, 3, 3), np.float64(0.821)) upper mean 0.82675 once 0.821
+budget 16 best fixed counts/accuracy ((3, 3, 5, 5), np.float64(0.884)) upper mean 0.88853 once 0.8641
+budget 19 best fixed counts/accuracy ((4, 5, 5, 5), np.float64(0.9528)) upper mean 0.95421 once 0.9753
+budget 20 best fixed counts/accuracy ((5, 5, 5, 5), np.float64(1.0)) upper mean 1.0 once 1.0
+adaptive 1 0.3418 vs fixed 0.0039 vs once 0.0 simultaneous gap lower -0.04266
+adaptive 4 0.5566 vs fixed 0.0369 vs once 0.0388 simultaneous gap lower -0.01143
+adaptive 8 0.7632 vs fixed 0.0436 vs once 0.0436 simultaneous gap lower 0.00408
+adaptive 12 0.8729 vs fixed 0.0519 vs once 0.0519 simultaneous gap lower 0.00761
+adaptive 16 0.9772 vs fixed 0.0932 vs once 0.1131 simultaneous gap lower 0.05013
+adaptive 19 0.9982 vs fixed 0.0454 vs once 0.0229 simultaneous gap lower 0.00545
+adaptive 20 1.0 vs fixed 0.0 vs once 0.0 simultaneous gap lower -0.03854

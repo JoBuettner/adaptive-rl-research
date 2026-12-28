@@ -1,0 +1,13 @@
+Seven probes. Exact fixed 0.85 rank lower (Bonferroni, 9 budgets) 0.9539464722962933
+Projection, replay, decoding and quadrature checks passed.
+(4, 3, 2, 1, 1) 12 switch after 4 0.9382 sequential gain and paired 95% half-width 0.0454 0.00491
+(4, 3, 2, 1, 1) 12 switch after 8 0.9366 sequential gain and paired 95% half-width 0.047 0.00455
+(4, 3, 2, 1, 1) 16 switch after 4 0.9883 sequential gain and paired 95% half-width 0.0113 0.00214
+(4, 3, 2, 1, 1) 16 switch after 8 0.9982 sequential gain and paired 95% half-width 0.0014 0.00083
+(4, 3, 2, 1, 1) 16 switch after 12 0.9933 sequential gain and paired 95% half-width 0.0063 0.00162
+(1, 1, 1, 1, 1) 12 switch after 4 0.8089 sequential gain and paired 95% half-width 0.064 0.00867
+(1, 1, 1, 1, 1) 12 switch after 8 0.8488 sequential gain and paired 95% half-width 0.0241 0.00652
+(1, 1, 1, 1, 1) 16 switch after 4 0.9302 sequential gain and paired 95% half-width 0.047 0.00538
+(1, 1, 1, 1, 1) 16 switch after 8 0.9563 sequential gain and paired 95% half-width 0.0209 0.00382
+(1, 1, 1, 1, 1) 16 switch after 12 0.9688 sequential gain and paired 95% half-width 0.0084 0.00282
+160 scalar test traces passed.

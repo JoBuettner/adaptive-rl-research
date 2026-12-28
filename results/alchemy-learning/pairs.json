@@ -1,0 +1,32 @@
+{
+  "map": {
+    "n": 1024,
+    "unavailable": 15,
+    "costly": 42,
+    "ties": 312,
+    "profitable": 9871,
+    "better": 0,
+    "gain": 0.0,
+    "half95": 0.0,
+    "maximum": 0.0,
+    "myopic": 288.55859375,
+    "preview": 288.55859375,
+    "oracle": 288.6376953125
+  },
+  "graph": {
+    "n": 1024,
+    "unavailable": 2764,
+    "costly": 749,
+    "ties": 1915,
+    "profitable": 4812,
+    "better": 2,
+    "gain": 0.0126953125,
+    "half95": 0.017586203739490006,
+    "maximum": 6.5,
+    "myopic": 289.98681640625,
+    "preview": 289.99951171875,
+    "oracle": 290.1728515625
+  },
+  "seconds": 11.897363993004547,
+  "child_peak_kib": 96736
+}

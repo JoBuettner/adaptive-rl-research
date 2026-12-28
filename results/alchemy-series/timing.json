@@ -1,0 +1,11 @@
+{
+  "resets": 5000,
+  "decisions": 40000,
+  "batch": 1,
+  "workers": 1,
+  "cold": 0.009105335004278459,
+  "seconds": 0.5675763449980877,
+  "decisions_per_second": 70475.10057899747,
+  "mean_return": 16.2876,
+  "peak_kib": 28404
+}

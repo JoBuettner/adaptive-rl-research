@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which stone is worth testing?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#162f32;font:16px/1.48 system-ui,sans-serif}
+main{width:min(980px,94%);margin:3vh auto;padding-bottom:24px}header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c6d1c9;padding:12px 0}.tag,small{font:700 .75rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px;color:#09675c}
+h1{font:normal clamp(1.95rem,5vw,3.4rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 15px}
+h2{font:normal 1.65rem/1.18 Georgia,serif;margin:10px 0}p{margin:10px 0}
+button,select{font:inherit;font-weight:600;cursor:pointer;background:#fff;color:#103e3e;border:1px solid #adc5b9;padding:10px 14px;border-radius:9px}
+button:hover,select:hover{border-color:#087568;background:#d3f0e2}button:focus-visible,select:focus-visible{outline:3px solid #d87b30}
+button.primary{color:white;background:#09675c;border-color:#09675c}button.primary:hover{background:#004940}
+.grid{display:grid;grid-template-columns:1.52fr 1fr;gap:16px;margin:20px 0}.panel{padding:22px;border-radius:15px;background:#fff;border:1px solid #d4dfd6}
+.dark{color:#f5fff7;background:#143f40;border:0}.dark small{color:#9fe0c6}.dark b{color:#f4c778}
+.stones{display:flex;gap:12px;margin:21px 0 14px}.stone{flex:1;padding:16px 8px;display:grid;justify-items:center;gap:12px;background:#f6faf8}
+.bits{display:inline-flex;gap:4px;vertical-align:middle}.chip{padding:4px 7px;border-radius:5px;background:#cff0dd;color:#145545;font-weight:700;font-size:.88rem}.off{background:#ffe5cb;color:#87420f}
+.gem{width:74px;height:63px}.amount{color:#076d62;font-weight:700}#cue{padding:19px;border-left:4px solid #cc823e;background:#fff7e6;border-radius:6px;margin-top:18px}
+#log{padding:10px 0;border-top:1px solid #58807b;margin-top:18px}summary{cursor:pointer;font-weight:700}details{margin-top:15px}
+.bars{display:grid;grid-template-columns:minmax(104px,1fr) 2fr 48px;align-items:center;gap:9px;margin:14px 0}
+.track{border-radius:8px;background:#e6eeea}.fill{height:13px;border-radius:8px;background:#738b93}.win{background:#087567}
+label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}footer{margin-top:14px;font-size:.85rem;color:#436263}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.panel{padding:16px}.stone{font-size:.92em}.chip{font-size:.79rem;padding:3px 5px}.stones{gap:7px}.actions{gap:6px}}
+</style>
+<main><header><span class="tag">Adaptive RL &nbsp; / &nbsp; Symbolic Alchemy</span><button id="new">New world ↻</button></header>
+<h1>Which stone is worth testing?</h1>
+<div class="row"><label>Future use <select id="mode"><option value="useful">Two different stones</option><option value="redundant">Two identical stones</option><option value="short">No final trial</option></select></label><span id="score" class="amount"></span></div>
+<div id="cue"></div>
+<div class="grid"><section id="stage" class="panel" aria-live="polite"></section><aside class="panel dark">
+<small>Rules of this world</small>
+<p>One of X and Y is <b>free</b>. The other axis and Z can change only when the free axis is already high (+).</p>
+<p>The test potion lowers either X or Y. Its partner raises that same axis. They work on any stone, subject to the rule above.</p>
+<p>Two high attributes pay <b>1 point</b>. Three pay <b>15</b>. We bank positive stones automatically after your choice.</p>
+<div id="log"></div></aside></div>
+<section class="panel"><div class="row"><h2>Expected score across worlds</h2><small>Exact averages</small></div><div id="bars"></div>
+<p id="why"></p><details><summary>How the comparison works</summary>
+<p>The test may consume the only vial on either stone. A fixed strategy picks one target before seeing the earlier outcome. It can still interpret the result and use it in the final trial. Both target orders and all hidden rules are equally likely. The adaptive strategy chooses where to test from the earlier outcome and banks when learning cannot pay. The free answer is an upper bound.</p>
+<p>This is a controlled distribution with small inventories. The first experiment is played for you. The scores include it. Each new world independently draws the free axis, the potion axis, the initial cue and both stone orders. Switching the future replays the same world.</p></details></section>
+<footer>Research demonstration · Built from the three-trial diagnostic in alchemy/choice.py. The opening example is fixed. Use New world to randomize.</footer></main>
+<script>
+const $=id=>document.getElementById(id), ax=i=>'XY'[i], bit=()=>Math.floor(2*Math.random());
+let free=0,axis=1,cue=1,order=0,final=1,phase,total,target,note;
+function bits(x,y,z){return '<span class="bits">'+[x,y,z].map((v,i)=>'<span class="chip '+(v?'':'off')+'">'+'XYZ'[i]+(v?'+':'−')+'</span>').join('')+'</span>'}
+function gem(i){const c=i?['#cb8231','#f7be69','#914941']:['#118e84','#82d9c2','#225c6b'];return '<svg class="gem" aria-hidden="true" viewBox="0 0 90 75"><path fill="'+c[0]+'" d="M5 26L22 4H68L85 26L45 72Z"/><path fill="'+c[1]+'" d="M5 26L22 4L34 26L45 4L56 26L68 4L85 26Z"/><path fill="'+c[2]+'" d="M5 26L45 72L34 26ZM56 26L45 72L85 26Z"/><path fill="#fff" opacity=".35" d="M34 26L45 72L56 26Z"/></svg>'}
+function stone(i,k){return '<button class="stone" data-missing="'+i+'" data-slot="'+k+'">'+gem(k)+bits(i===1,i===0,true)+'<span>'+(phase===1?'Test':'Upgrade')+' stone '+(k+1)+'</span></button>'}
+function reset(){phase=1;total=Number(free===cue);target=null;note='';render()}
+function render(){
+ const m=$('mode').value, useful=m==='useful',last=m==='short',hit=free===cue;
+ $('score').textContent='Banked   '+total+' pts';
+ $('cue').innerHTML='<small>Trial 1 &nbsp; · &nbsp; observed evidence</small><p>You tried to raise Z on '+bits(cue===0,cue===1,false)+'. It '+(hit?'worked. You banked 1 point.':'had no effect. You banked 0 points.')+'</p>';
+ $('log').innerHTML='<small>Experiment log</small><p>'+(note||'No test yet.')+'</p>';
+ let content='';
+ if(phase===1||phase===2){
+ const first=phase===1?order:final,second=phase===2&&!useful?first:1-first;
+ content='<small>Trial '+(phase+1)+' &nbsp; / &nbsp; '+(last?2:3)+'</small><h2>'+(phase===1?'Spend the test potion?':'Use the upgrade potion')+'</h2><p>'+(phase===1?(last?'This is your last trial.':useful?'The next trial offers an upgrade and two stones missing different attributes.':'The next trial offers an upgrade and two identical stones.'):'The potion raises its hidden axis. Pick the stone that needs it.')+'</p><div class="stones">'+stone(first,0)+stone(second,1)+'</div><button id="bank">Bank both for 2 points</button>';
+ if(phase===1) content+='<details><summary>Show a hint</summary><p>The free axis is '+ax(free)+'. On the stone with '+ax(free)+' low, neither axis can be lowered. Only the other stone reveals the potion axis.</p></details>';
+ }else{
+ content='<small>World complete</small><h2>'+total+' points banked</h2><p>The free axis was <b>'+ax(free)+'</b>. The potion pair affected <b>'+ax(axis)+'</b>.</p><p>'+(last||!useful?'Banking both stones was safest. The experiment could not improve a later choice.':'The useful test was the stone with '+ax(free)+' high. A drop identifies '+ax(free)+'. No change on that stone identifies '+ax(1-free)+'.')+'</p><div class="actions"><button id="again">Replay</button><button class="primary" id="next">New world ↻</button></div>';
+ }
+ $('stage').innerHTML=content;
+ document.querySelectorAll('[data-missing]').forEach(b=>b.onclick=()=>play(+b.dataset.missing));
+ if($('bank'))$('bank').onclick=()=>play(null);
+ if($('next')){$('next').onclick=newWorld;$('again').onclick=reset}
+ const vals=useful?[11.5,14.75,18,18.5]:last?[2.5,2.25,2.5,2.5]:[11.5,11.25,11.5,11.5];
+ $('bars').innerHTML=vals.map((v,i)=>'<div class="bars"><span>'+['Bank both','Fixed test','Adaptive','Free answer'][i]+'</span><div class="track"><div class="fill '+(i===2?'win':'')+'" style="width:'+100*v/Math.max(...vals)+'%"></div></div><strong>'+v+'</strong></div>').join('');
+ $('why').textContent=useful?'A well-chosen test costs half a point on average and gains seven later. A fixed target supplies the right evidence in half the worlds.':'Information has no value for the later choice here. The adaptive strategy banks both stones.';
+}
+function play(i){
+ if(phase===1){
+ target=i;const drop=i!==null&&i!==free&&axis===free;
+ total+=drop?1:2;
+ note=(i===null?'You banked both.':'You tested the stone missing '+ax(i)+'. '+(drop?'Its value dropped.':'Nothing changed.'))+' Earned '+(drop?1:2)+' points.';
+ phase=$('mode').value==='short'?3:2;
+ }else{const points=i===axis?16:2;total+=points;note+=' Final payout '+points+' points.';phase=3}
+ render()
+}
+function newWorld(){[free,axis,cue,order,final]=Array.from({length:5},bit);reset()}
+$('mode').onchange=reset;$('new').onclick=newWorld;reset()
+</script></html>

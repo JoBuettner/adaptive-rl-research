@@ -1,0 +1,29 @@
+{
+  "useful": {
+    "X": 14.75,
+    "Y": 14.75,
+    "adaptive": 18.0,
+    "always": 18.0,
+    "bank": 11.5,
+    "first": 14.75,
+    "supplied": 18.5
+  },
+  "redundant": {
+    "X": 11.25,
+    "Y": 11.25,
+    "adaptive": 11.5,
+    "always": 11.0,
+    "bank": 11.5,
+    "first": 11.25,
+    "supplied": 11.5
+  },
+  "short": {
+    "X": 2.25,
+    "Y": 2.25,
+    "adaptive": 2.5,
+    "always": 2.0,
+    "bank": 2.5,
+    "first": 2.25,
+    "supplied": 2.5
+  }
+}

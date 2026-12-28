@@ -1,0 +1,11 @@
+{
+  "seed": 41,
+  "updates": 1500,
+  "worlds": 96000,
+  "decisions": 10148743,
+  "elapsed": 268.1130270270005,
+  "first_update": 11.887084925998352,
+  "peak_kib": 610248,
+  "jax": "0.8.3",
+  "platform": "cpu"
+}

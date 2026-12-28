@@ -1,0 +1,24 @@
+fixed 0 0000 0.24718 0.25
+summary 0 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.24718 0.24718 0.0 0.0 -0.018535
+fixed 1 1000 0.3519 0.357487
+summary 1 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.3519 0.3519 0.0 0.0 -0.021302
+fixed 2 2000 0.40582 0.407227
+fixed 2 1100 0.44412 0.448397
+summary 2 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.44412 0.44412 0.0 0.0 -0.019991
+fixed 3 2100 0.50336 0.506241
+fixed 3 1110 0.52498 0.527925
+summary 3 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.52498 0.52498 0.0 0.0 -0.01866
+fixed 4 2200 0.58194 0.584273
+fixed 4 2110 0.58724 0.590017
+fixed 4 1111 0.584 0.587985
+summary 4 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.58724 0.584 -0.00324 0.004598 -0.021732
+fixed 5 2210 0.67006 0.672538
+fixed 5 2111 0.64856 0.651575
+summary 5 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.67006 0.69128 0.02122 0.004994 0.003028
+fixed 6 2220 0.77966 0.78223
+fixed 6 2211 0.73452 0.736029
+summary 6 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.77966 0.853 0.07334 0.004601 0.055055
+fixed 7 2221 0.85066 0.849391
+summary 7 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 0.85066 0.95632 0.10566 0.003349 0.091214
+fixed 8 2222 1.0 1.0
+summary 8 best-list estimate, ranking, paired gap, descriptive 95% half-width, simultaneous gap lower bound 1.0 1.0 0.0 0.0 -0.015715

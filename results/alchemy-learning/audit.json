@@ -1,0 +1,400 @@
+{
+  "41": {
+    "play_total": 144.189453125,
+    "play_first": 13.9296875,
+    "play_later": 130.259765625,
+    "play_last": 14.91796875,
+    "play_potions": 97.28125,
+    "play_declines": 17.96875,
+    "play_known_bad": 43.2275390625,
+    "play_opening_pairs": 1.11328125,
+    "play_first_good": 4.4970703125,
+    "play_first_used": 8.98046875,
+    "replace_total": 144.0107421875,
+    "replace_first": 13.9296875,
+    "replace_later": 130.0810546875,
+    "replace_last": 15.056640625,
+    "replace_potions": 97.2802734375,
+    "replace_declines": 18.0185546875,
+    "replace_known_bad": 43.2294921875,
+    "replace_opening_pairs": 1.11328125,
+    "replace_first_good": 4.4892578125,
+    "replace_first_used": 8.9794921875,
+    "reset_total": 143.9033203125,
+    "reset_first": 13.9296875,
+    "reset_later": 129.9736328125,
+    "reset_last": 14.986328125,
+    "reset_potions": 98.1494140625,
+    "reset_declines": 18.1103515625,
+    "reset_known_bad": 43.6279296875,
+    "reset_opening_pairs": 1.11328125,
+    "reset_first_good": 4.517578125,
+    "reset_first_used": 8.9814453125,
+    "yoked_total": 142.892578125,
+    "yoked_first": 12.6064453125,
+    "yoked_later": 130.2861328125,
+    "yoked_last": 14.9619140625,
+    "yoked_potions": 97.4462890625,
+    "yoked_declines": 18.0107421875,
+    "yoked_known_bad": 43.3291015625,
+    "yoked_opening_pairs": 1.1142578125,
+    "yoked_first_good": 4.490234375,
+    "yoked_first_used": 8.9794921875,
+    "changed": 0.6640625,
+    "vs_reset_total": [
+      0.2861328125,
+      0.7498167976080282
+    ],
+    "vs_reset_first": [
+      0.0,
+      0.0
+    ],
+    "vs_reset_later": [
+      0.2861328125,
+      0.7498167976080282
+    ],
+    "vs_reset_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_total": [
+      0.1787109375,
+      0.5665620417241705
+    ],
+    "vs_replace_first": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_later": [
+      0.1787109375,
+      0.5665620417241705
+    ],
+    "vs_replace_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_yoked_total": [
+      1.296875,
+      0.4457453019960933
+    ],
+    "vs_yoked_first": [
+      1.3232421875,
+      0.3980616993214901
+    ],
+    "vs_yoked_later": [
+      -0.0263671875,
+      0.20502363821324937
+    ],
+    "vs_yoked_opening_pairs": [
+      -0.0009765625,
+      0.033443945002732456
+    ],
+    "levels": {
+      "0": 168.22388059701493,
+      "1": 145.82264150943396,
+      "2": 136.61111111111111,
+      "3": 123.418410041841
+    },
+    "n": 1024,
+    "unique": 993
+  },
+  "42": {
+    "play_total": 143.412109375,
+    "play_first": 14.1591796875,
+    "play_later": 129.2529296875,
+    "play_last": 14.9189453125,
+    "play_potions": 88.998046875,
+    "play_declines": 17.0849609375,
+    "play_known_bad": 38.9853515625,
+    "play_opening_pairs": 1.119140625,
+    "play_first_good": 4.5029296875,
+    "play_first_used": 8.9755859375,
+    "replace_total": 143.0400390625,
+    "replace_first": 14.1591796875,
+    "replace_later": 128.880859375,
+    "replace_last": 14.9189453125,
+    "replace_potions": 89.10546875,
+    "replace_declines": 17.1025390625,
+    "replace_known_bad": 39.083984375,
+    "replace_opening_pairs": 1.119140625,
+    "replace_first_good": 4.486328125,
+    "replace_first_used": 8.9755859375,
+    "reset_total": 145.5986328125,
+    "reset_first": 14.1591796875,
+    "reset_later": 131.439453125,
+    "reset_last": 15.072265625,
+    "reset_potions": 94.0087890625,
+    "reset_declines": 17.7119140625,
+    "reset_known_bad": 41.4892578125,
+    "reset_opening_pairs": 1.119140625,
+    "reset_first_good": 4.4716796875,
+    "reset_first_used": 8.9794921875,
+    "yoked_total": 142.1240234375,
+    "yoked_first": 13.03125,
+    "yoked_later": 129.0927734375,
+    "yoked_last": 14.9482421875,
+    "yoked_potions": 89.0263671875,
+    "yoked_declines": 17.119140625,
+    "yoked_known_bad": 39.1259765625,
+    "yoked_opening_pairs": 1.1123046875,
+    "yoked_first_good": 4.5068359375,
+    "yoked_first_used": 8.9755859375,
+    "changed": 0.6708984375,
+    "vs_reset_total": [
+      -2.1865234375,
+      0.7841147184724467
+    ],
+    "vs_reset_first": [
+      0.0,
+      0.0
+    ],
+    "vs_reset_later": [
+      -2.1865234375,
+      0.7841147184724467
+    ],
+    "vs_reset_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_total": [
+      0.3720703125,
+      0.5581791225930407
+    ],
+    "vs_replace_first": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_later": [
+      0.3720703125,
+      0.5581791225930407
+    ],
+    "vs_replace_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_yoked_total": [
+      1.2880859375,
+      0.49065821487723904
+    ],
+    "vs_yoked_first": [
+      1.1279296875,
+      0.44582958623094326
+    ],
+    "vs_yoked_later": [
+      0.16015625,
+      0.19256666208419165
+    ],
+    "vs_yoked_opening_pairs": [
+      0.0068359375,
+      0.035360222726855434
+    ],
+    "levels": {
+      "0": 165.58955223880596,
+      "1": 150.57735849056604,
+      "2": 132.9206349206349,
+      "3": 121.66108786610879
+    },
+    "n": 1024,
+    "unique": 993
+  },
+  "43": {
+    "play_total": 145.38671875,
+    "play_first": 13.603515625,
+    "play_later": 131.783203125,
+    "play_last": 15.470703125,
+    "play_potions": 92.0732421875,
+    "play_declines": 16.7666015625,
+    "play_known_bad": 40.4658203125,
+    "play_opening_pairs": 1.0869140625,
+    "play_first_good": 4.4794921875,
+    "play_first_used": 8.9609375,
+    "replace_total": 144.8046875,
+    "replace_first": 13.603515625,
+    "replace_later": 131.201171875,
+    "replace_last": 15.1982421875,
+    "replace_potions": 92.1982421875,
+    "replace_declines": 16.8291015625,
+    "replace_known_bad": 40.6005859375,
+    "replace_opening_pairs": 1.0869140625,
+    "replace_first_good": 4.4912109375,
+    "replace_first_used": 8.9580078125,
+    "reset_total": 145.6298828125,
+    "reset_first": 13.603515625,
+    "reset_later": 132.0263671875,
+    "reset_last": 15.5048828125,
+    "reset_potions": 91.12890625,
+    "reset_declines": 16.865234375,
+    "reset_known_bad": 39.8642578125,
+    "reset_opening_pairs": 1.0869140625,
+    "reset_first_good": 4.4912109375,
+    "reset_first_used": 8.9638671875,
+    "yoked_total": 144.044921875,
+    "yoked_first": 12.57421875,
+    "yoked_later": 131.470703125,
+    "yoked_last": 15.4423828125,
+    "yoked_potions": 92.1865234375,
+    "yoked_declines": 16.767578125,
+    "yoked_known_bad": 40.6416015625,
+    "yoked_opening_pairs": 1.0771484375,
+    "yoked_first_good": 4.4833984375,
+    "yoked_first_used": 8.9609375,
+    "changed": 0.7158203125,
+    "vs_reset_total": [
+      -0.2431640625,
+      1.0897506062446036
+    ],
+    "vs_reset_first": [
+      0.0,
+      0.0
+    ],
+    "vs_reset_later": [
+      -0.2431640625,
+      1.0897506062446036
+    ],
+    "vs_reset_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_total": [
+      0.58203125,
+      0.7440970491231841
+    ],
+    "vs_replace_first": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_later": [
+      0.58203125,
+      0.7440970491231841
+    ],
+    "vs_replace_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_yoked_total": [
+      1.341796875,
+      0.554861714458164
+    ],
+    "vs_yoked_first": [
+      1.029296875,
+      0.46999492674023163
+    ],
+    "vs_yoked_later": [
+      0.3125,
+      0.3163284210528464
+    ],
+    "vs_yoked_opening_pairs": [
+      0.009765625,
+      0.036731152347307366
+    ],
+    "levels": {
+      "0": 169.1417910447761,
+      "1": 148.64150943396226,
+      "2": 136.78968253968253,
+      "3": 124.2050209205021
+    },
+    "n": 1024,
+    "unique": 993
+  },
+  "average": {
+    "play_total": 144.32942708333334,
+    "play_first": 13.897460937500002,
+    "play_later": 130.43196614583334,
+    "play_last": 15.1025390625,
+    "play_potions": 92.7841796875,
+    "play_declines": 17.2734375,
+    "play_known_bad": 40.89290364583333,
+    "play_opening_pairs": 1.1064453125,
+    "play_first_good": 4.4931640625,
+    "play_first_used": 8.972330729166668,
+    "replace_total": 143.95182291666669,
+    "replace_first": 13.897460937500002,
+    "replace_later": 130.05436197916669,
+    "replace_last": 15.057942708333332,
+    "replace_potions": 92.861328125,
+    "replace_declines": 17.316731770833336,
+    "replace_known_bad": 40.97135416666667,
+    "replace_opening_pairs": 1.1064453125,
+    "replace_first_good": 4.488932291666667,
+    "replace_first_used": 8.971028645833334,
+    "reset_total": 145.0439453125,
+    "reset_first": 13.897460937500002,
+    "reset_later": 131.146484375,
+    "reset_last": 15.187825520833336,
+    "reset_potions": 94.42903645833334,
+    "reset_declines": 17.5625,
+    "reset_known_bad": 41.66048177083333,
+    "reset_opening_pairs": 1.1064453125,
+    "reset_first_good": 4.493489583333333,
+    "reset_first_used": 8.974934895833332,
+    "yoked_total": 143.0205078125,
+    "yoked_first": 12.7373046875,
+    "yoked_later": 130.283203125,
+    "yoked_last": 15.117513020833334,
+    "yoked_potions": 92.88639322916666,
+    "yoked_declines": 17.299153645833336,
+    "yoked_known_bad": 41.0322265625,
+    "yoked_opening_pairs": 1.1012369791666665,
+    "yoked_first_good": 4.493489583333333,
+    "yoked_first_used": 8.972005208333332,
+    "changed": 0.68359375,
+    "vs_reset_total": [
+      -0.714518229166667,
+      0.5204152645661865
+    ],
+    "vs_reset_first": [
+      0.0,
+      0.0
+    ],
+    "vs_reset_later": [
+      -0.7145182291666672,
+      0.5204152645661865
+    ],
+    "vs_reset_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_total": [
+      0.37760416666666624,
+      0.3659366176921258
+    ],
+    "vs_replace_first": [
+      0.0,
+      0.0
+    ],
+    "vs_replace_later": [
+      0.37760416666666646,
+      0.3659366176921258
+    ],
+    "vs_replace_opening_pairs": [
+      0.0,
+      0.0
+    ],
+    "vs_yoked_total": [
+      1.3089192708333335,
+      0.2823462088249052
+    ],
+    "vs_yoked_first": [
+      1.16015625,
+      0.24831680236657008
+    ],
+    "vs_yoked_later": [
+      0.14876302083333331,
+      0.1398123927249751
+    ],
+    "vs_yoked_opening_pairs": [
+      0.0052083333333333304,
+      0.02078015267592142
+    ],
+    "levels": {
+      "0": 167.65174129353233,
+      "1": 148.34716981132075,
+      "2": 135.4404761904762,
+      "3": 123.09483960948396
+    },
+    "n": 1024,
+    "unique": 993
+  },
+  "seconds": 11.632809302995156,
+  "peak_kib": 430104
+}
